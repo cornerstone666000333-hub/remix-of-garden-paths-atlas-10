@@ -31,6 +31,8 @@ use the editor.
 
 ## Application architecture
 
+- Keep the Library floating install action in the shared root, hidden by the installation hook, and offset install surfaces by the bottom-navigation height; this avoids crowded headers and obscured prompts.
+
 - Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
 - Bundle catalogs but resolve static media from the external Assets repository at presentation boundaries; keep TMDB server-only so source stays lightweight without changing catalog or playback identities.
 - Partition search by local movie/series identity before grouping by VJ; this prevents local TV entries from leaking into movie or remote-trailer filters.

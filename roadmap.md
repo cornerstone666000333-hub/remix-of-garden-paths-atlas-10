@@ -1,5 +1,10 @@
 # Restore repository app
 
+## Static migration and installation follow-up
+- [ ] Keep install reminders above bottom navigation and move Library installation above WhatsApp
+- [ ] Verify installed-state hiding and phone/desktop placement
+- [ ] Check missing FreshFlix static entry pages and empty series-stream behavior
+
 ## External media cleanup
 - [x] Verify all local media exists in the external Assets repository
 - [x] Redirect all app media references while preserving bundled movie and series JSON (all six catalog hashes unchanged)
