@@ -25,7 +25,7 @@ import appleIcon from '@/assets/apple-touch-icon.png.asset.json';
 import { adsenseBootstrap } from '@/lib/adsense';
 import { themeBootstrap } from '@/lib/theme';
 import { RouteProgressBar } from '@/components/route-progress-bar';
-import { AppBottomNav, isEntertainmentPath } from '@/components/app-bottom-nav';
+import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
 import { useLocation } from '@tanstack/react-router';
 import { appIdentities } from '@/lib/pwa-identity';
 
@@ -122,9 +122,10 @@ const staleChunkReloadScript = `(function(){var K='ft-chunk-reload';function r()
 
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
-  const entertainment = useLocation({ select: location => isEntertainmentPath(location.pathname) });
+  const section = useLocation({ select: location => appSection(location.pathname) });
+  const entertainment = section === 'television';
   return (
-    <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : 'library'}>
+    <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : section}>
       <head>
         <style href="site-import-inline" precedence="imported-inline">{"@layer imported-inline;"}</style>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
@@ -160,14 +161,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const entertainment = useLocation({ select: location => isEntertainmentPath(location.pathname) });
+  const section = useLocation({ select: location => appSection(location.pathname) });
+  const entertainment = section === 'television';
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {entertainment ? <Outlet /> : <LibraryShell><Outlet /></LibraryShell>}
+      {section === 'library' ? <LibraryShell><Outlet /></LibraryShell> : <Outlet />}
       <WhatsAppChat />
-      {!entertainment && <FloatingLibraryInstallButton />}
+      {section === 'library' && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
