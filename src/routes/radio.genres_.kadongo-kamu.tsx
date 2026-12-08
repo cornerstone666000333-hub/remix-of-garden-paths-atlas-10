@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/radio/genres_/kadongo-kamu")({
+export const Route = createFileRoute("/radio/genres_/kadongo-kamu")({ staticData: { sitemap: false },
   beforeLoad: () => {
     throw redirect({
       to: "/radio/mix/$mixId",

@@ -8,7 +8,7 @@ import { Artwork, TrackRow, CatalogError, MissingMusic, Pager, PAGE_SIZE } from 
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/radio/mix/$mixId')({
+export const Route = createFileRoute('/radio/mix/$mixId')({ staticData: { sitemap: false },
   validateSearch: (search: { page?: unknown }) => ({ page: search.page === undefined ? undefined : pageNumber(search.page) }),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(mixOptions(params.mixId)),
   head: ({ loaderData, params }) => musicHead(

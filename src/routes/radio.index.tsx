@@ -10,7 +10,7 @@ import { HomeShelf, HomeCountdown, HomeDiscovery, QuickPick, HomeMix } from '@/c
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/radio/')({
+export const Route = createFileRoute('/radio/')({ staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(homeOptions()),
   head: ({ loaderData }) => musicHead('Discover Ugandan music', 'Explore Binyanyanyanya editorial picks, Ugandan icons, Lugaflow, gospel, dancehall and thousands of songs to discover.', loaderData?.featured[0]?.cover, '/'),
   component: Discover, errorComponent: CatalogError, notFoundComponent: MissingMusic,

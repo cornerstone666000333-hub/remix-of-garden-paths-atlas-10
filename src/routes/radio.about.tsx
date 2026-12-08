@@ -3,7 +3,7 @@ import { musicHead } from '@/lib/music/catalog';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/radio/about')({
+export const Route = createFileRoute('/radio/about')({ staticData: { sitemap: false },
   head: () => musicHead('About Binyanyanyanya', 'Learn how Binyanyanyanya helps listeners discover artists and songs from its Ugandan music collection.', undefined, '/about'),
   component: AboutPage,
 });

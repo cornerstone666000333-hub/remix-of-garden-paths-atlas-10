@@ -7,7 +7,7 @@ import { ArtistCard, CatalogError, MissingMusic, SearchForm } from '@/components
 import { Button } from '@/components/ui/button';
 
 const letters = ['All', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
-export const Route = createFileRoute('/radio/artists')({
+export const Route = createFileRoute('/radio/artists')({ staticData: { sitemap: false },
   validateSearch: (search: { letter?: unknown; page?: unknown; q?: unknown }) => ({
     letter: typeof search.letter === 'string' && letters.includes(search.letter) ? search.letter : 'All',
     page: pageNumber(search.page),

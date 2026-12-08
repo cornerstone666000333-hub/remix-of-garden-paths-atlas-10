@@ -12,7 +12,7 @@ import { ShareButton } from '@/components/music/ShareButton';
 import { DownloadButton } from '@/components/music/DownloadButton';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/radio/song/$artistId/$songId')({
+export const Route = createFileRoute('/radio/song/$artistId/$songId')({ staticData: { sitemap: false },
   loader: async ({ context, params }) => {
     const [artist] = await Promise.all([
       context.queryClient.ensureQueryData(artistOptions(params.artistId)),

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { musicHead } from '@/lib/music/catalog';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 
-export const Route = createFileRoute('/radio/terms')({
+export const Route = createFileRoute('/radio/terms')({ staticData: { sitemap: false },
   head: () => musicHead('Terms of Use', 'Read the terms for browsing, listening, sharing and using the Binyanyanyanya music collection.', undefined, '/terms'),
   component: TermsPage,
 });

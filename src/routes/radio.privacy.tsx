@@ -3,7 +3,7 @@ import { musicHead } from '@/lib/music/catalog';
 import { PUBLIC_CONTACT_EMAIL } from '@/lib/music/site';
 import { InfoPage, InfoSection } from '@/components/music/InfoPage';
 
-export const Route = createFileRoute('/radio/privacy')({
+export const Route = createFileRoute('/radio/privacy')({ staticData: { sitemap: false },
   head: () => musicHead('Privacy Policy', 'Learn what information Binyanyanyanya uses for music playback, device preferences and third-party media delivery.', undefined, '/privacy'),
   component: PrivacyPage,
 });

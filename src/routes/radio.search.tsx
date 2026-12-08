@@ -13,7 +13,7 @@ type Filter = 'all' | 'songs' | 'artists';
 const FILTERS: Array<{ id: Filter; label: string }> = [{ id: 'all', label: 'All' }, { id: 'songs', label: 'Songs' }, { id: 'artists', label: 'Artists' }];
 const RECENT_KEY = 'ugatunes-recent-searches';
 
-export const Route = createFileRoute('/radio/search')({
+export const Route = createFileRoute('/radio/search')({ staticData: { sitemap: false },
   validateSearch: (search: { q?: unknown; page?: unknown; type?: unknown }): { q: string; page: number; type?: 'songs' | 'artists' } => ({
     q: typeof search.q === 'string' ? search.q : '',
     page: pageNumber(search.page),

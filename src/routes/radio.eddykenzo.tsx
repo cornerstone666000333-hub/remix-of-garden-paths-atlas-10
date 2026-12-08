@@ -12,5 +12,5 @@ export const Route = createFileRoute("/radio/eddykenzo")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  staticData: { importedDocument: { html: { className: "i5sUPG_variable", lang: "en" }, body: { className: "min-h-dvh" } } },
+  staticData: { sitemap: false, importedDocument: { html: { className: "i5sUPG_variable", lang: "en" }, body: { className: "min-h-dvh" } } },
 });

@@ -8,7 +8,7 @@ import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { ShareButton } from '@/components/music/ShareButton';
 import { Button } from '@/components/ui/button';
 
-export const Route = createFileRoute('/radio/artist/$artistId')({
+export const Route = createFileRoute('/radio/artist/$artistId')({ staticData: { sitemap: false },
   loader: ({ context, params }) => context.queryClient.ensureQueryData(artistOptions(params.artistId)),
   head: ({ loaderData: artist, params }) => {
     const path = `/artist/${params.artistId}`;
