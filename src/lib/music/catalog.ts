@@ -133,9 +133,9 @@ export function musicHead(title:string,description:string,image?:string,path?:st
  const url = absoluteUrl(radioPath(path));
  return {
   meta:[
-   {title:`${title} — Binyanyanyanya`},
+   {title:`${title} — Fresh Radio`},
    {name:'description',content:description},
-   {property:'og:title',content:`${title} — Binyanyanyanya`},
+   {property:'og:title',content:`${title} — Fresh Radio`},
    {property:'og:description',content:description},
    {property:'og:type',content:type},
    {name:'twitter:card',content:'summary_large_image'},

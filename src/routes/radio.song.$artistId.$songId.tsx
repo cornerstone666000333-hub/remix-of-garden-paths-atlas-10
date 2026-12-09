@@ -26,7 +26,7 @@ export const Route = createFileRoute('/radio/song/$artistId/$songId')({ staticDa
     const path = `/song/${params.artistId}/${params.songId}`;
     const head = musicHead(
       track ? `${track.title} · ${track.artist}` : 'Song unavailable',
-      track ? `Listen to ${track.title} by ${track.artist}, explore more songs and share the track on Binyanyanyanya.` : 'This song is unavailable on Binyanyanyanya.',
+      track ? `Listen to ${track.title} by ${track.artist}, explore more songs and share the track on Fresh Radio.` : 'This song is unavailable on Fresh Radio.',
       track?.cover,
       path,
       'music.song',
@@ -108,12 +108,12 @@ function SongPage() {
       <div>
         <p className="section-eyebrow">Listen and discover</p>
         <h2 id="about-song">About this song</h2>
-        <p>“{track.title}” is a track by {artist.name} in the Binyanyanyanya listening collection. Start it here without leaving the page, then continue browsing while the music plays.</p>
+        <p>“{track.title}” is a track by {artist.name} in the Fresh Radio listening collection. Start it here without leaving the page, then continue browsing while the music plays.</p>
       </div>
       <dl className="song-facts">
         <div><dt>Artist</dt><dd><Link to="/radio/artist/$artistId" params={{ artistId }}>{artist.name}</Link></dd></div>
         <div><dt>Media</dt><dd>{track.audioUrl ? 'Audio stream' : 'Audio unavailable'}</dd></div>
-        <div><dt>Collection</dt><dd>Binyanyanyanya music catalog</dd></div>
+        <div><dt>Collection</dt><dd>Fresh Radio music catalog</dd></div>
       </dl>
     </section>
 

@@ -1,6 +1,6 @@
 import { createContext, useContext, useRef, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
-import { Link } from '@tanstack/react-router';
-import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge } from 'lucide-react';
+import { Link, useLocation } from '@tanstack/react-router';
+import { Play, Pause, SkipBack, SkipForward, VolumeX, ListMusic, X, Shuffle, Repeat, Repeat1, ChevronDown, Music2, Gauge, Radio, RefreshCw, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Content as DialogSurface, Overlay as DialogBackdrop } from '@radix-ui/react-dialog';
 import { Dialog, DialogPortal, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -11,6 +11,7 @@ import { DownloadButton } from './DownloadButton';
 import { EqualizerBars } from './EqualizerBars';
 import { QueueDialog } from './QueueDialog';
 import { artworkFallback, resolveArtwork } from '@/lib/music/artwork';
+import { playbackFeatures } from '@/lib/music/playback-policy';
 export type { MusicTrack };
 interface Player {
  queue: MusicTrack[]; currentTrack: MusicTrack | undefined; nextTrack: MusicTrack | undefined; currentIndex: number; isPlaying: boolean; isLoading: boolean;
@@ -71,11 +72,13 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
  const history = useRef<number[]>([]);
  const [remaining, setRemaining] = useState<number[]>([]);
  const currentTrack = queue[index];
+ const liveRef = useRef(false);
+ liveRef.current = playbackFeatures(currentTrack).live;
  const nextIndex = shuffle ? remaining[0] : index + 1 < queue.length ? index + 1 : undefined;
  const nextTrack = currentTrack ? repeat ? currentTrack : nextIndex === undefined ? undefined : queue[nextIndex] : undefined;
  const fail = useCallback(() => {
   wantsPlayback.current = false;
-  setError('This audio is unavailable. Try another song.');
+  setError(liveRef.current ? 'This station is currently unavailable. Retry or choose another station.' : 'This audio is unavailable. Try another song.');
   setPlaying(false);
   setLoading(false);
  }, []);
@@ -104,9 +107,11 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   setQueue(tracks); setIndex(selected); setSelection(value => value + 1);
  }, []);
  const playTrack = useCallback((track: MusicTrack, list?: MusicTrack[]) => {
-  const tracks = (list ?? [track]).filter(song => song.audioUrl);
+  const live = playbackFeatures(track).live;
+  const tracks = (live ? [track] : list ?? [track]).filter(song => song.audioUrl && song.kind === track.kind);
   const selected = tracks.findIndex(song => song.id === track.id && song.artistId === track.artistId);
   if (selected < 0) return;
+  if (live) { setShuffleState(false); setRepeat(false); setPlaybackRateState(1); }
   history.current = [];
   setRemaining(shuffleIndices(tracks.length, selected));
   select(tracks, selected);
@@ -125,6 +130,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   select(queue, selected);
  }, [currentTrack, queue, nextIndex, shuffle, index, remaining, select]);
  const seek = useCallback((value: number) => {
+  if (liveRef.current) return;
   const audio = ref.current;
   const length = durationRef.current;
   if (!audio || !Number.isFinite(value) || !Number.isFinite(length) || length <= 0) return;
@@ -144,8 +150,20 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   if (wantsPlayback.current || !audio.paused) {
    wantsPlayback.current = false; ++request.current;
    audio.pause(); setPlaying(false); setLoading(false);
-  } else start();
+  } else { if (liveRef.current) audio.load(); start(); }
  }, [currentTrack, start]);
+ // Watching TV or a movie pauses music/radio so the two never play over each other.
+ useEffect(() => {
+  const onPlay = (event: Event) => {
+   const audio = ref.current;
+   if (!(event.target instanceof HTMLVideoElement) || !audio) return;
+   if (!wantsPlayback.current && audio.paused) return;
+   wantsPlayback.current = false; ++request.current;
+   audio.pause(); setPlaying(false); setLoading(false);
+  };
+  document.addEventListener('play', onPlay, true);
+  return () => document.removeEventListener('play', onPlay, true);
+ }, []);
  const close = useCallback(() => {
   wantsPlayback.current = false; ++request.current;
   const audio = ref.current;
@@ -154,6 +172,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   history.current = []; setRemaining([]);
  }, []);
  const setShuffle = useCallback((value: boolean) => {
+  if (liveRef.current) return;
   history.current = []; setRemaining(shuffleIndices(queue.length, index)); setShuffleState(value);
  }, [queue.length, index]);
  const moveQueueTrack = useCallback((from: number, to: number) => {
@@ -168,7 +187,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   history.current = []; setRemaining([]); setShuffleState(false);
  }, [queue, index]);
  const setVolume = useCallback((value: number) => { if (Number.isFinite(value)) setVolumeState(Math.max(0, Math.min(1, value))); }, []);
- const setPlaybackRate = useCallback((value: number) => { if ([.5, .75, 1, 1.25, 1.5, 2].includes(value)) setPlaybackRateState(value); }, []);
+ const setPlaybackRate = useCallback((value: number) => { if (!liveRef.current && [.5, .75, 1, 1.25, 1.5, 2].includes(value)) setPlaybackRateState(value); }, []);
  const updateBuffer = (audio: HTMLAudioElement) => {
   const ranges: PlayerTimeline['buffered'] = [];
   if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -183,12 +202,18 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
  useEffect(() => {
   const audio = ref.current;
   if (!audio || !currentTrack || !wantsPlayback.current) return;
-  audio.load(); audio.playbackRate = playbackRate; start();
+  audio.load(); audio.playbackRate = liveRef.current ? 1 : playbackRate; start();
  }, [currentTrack?.audioUrl, selection, start]);
  // A loudness taper makes each slider step audible instead of crowding the loud end.
  useEffect(() => { if (ref.current) ref.current.volume = volume ** 2; }, [volume]);
- useEffect(() => { if (ref.current) ref.current.playbackRate = playbackRate; }, [playbackRate]);
+ useEffect(() => { if (ref.current) ref.current.playbackRate = liveRef.current ? 1 : playbackRate; }, [playbackRate]);
+ useEffect(() => {
+  if (!currentTrack || currentTrack.kind !== 'radio' || !isLoading) return;
+  const timeout = window.setTimeout(fail, 20000);
+  return () => window.clearTimeout(timeout);
+ }, [currentTrack, selection, isLoading, fail]);
  const addToQueue = useCallback((track: MusicTrack) => {
+  if (liveRef.current || track.kind === 'radio') return;
   if (track.audioUrl) { setQueue(tracks => [...tracks, track]); setRemaining(pending => [...pending, queue.length]); }
  }, [queue.length]);
  const next = useCallback(() => advance(), [advance]);
@@ -215,6 +240,7 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
    onError={() => { if (ref.current?.getAttribute('src')) fail(); }}
    onEnded={() => {
     setLoading(false);
+    if (liveRef.current) { fail(); return; }
     if (repeat) { if (ref.current) ref.current.currentTime = 0; setTime(0); start(); }
     else advance(true);
    }} />
@@ -245,7 +271,11 @@ export function GlobalMusicPlayer() {
  const [queueOpen, setQueueOpen] = useState(false);
  const [volumeOpen, setVolumeOpen] = useState(false);
  const expandRef = useRef<HTMLButtonElement>(null);
+ // Outside Fresh Radio the player carries its own scope so radio styling still applies.
+ const onRadio = useLocation({ select: location => location.pathname === '/radio' || location.pathname.startsWith('/radio/') });
+ const [scope, setScope] = useState<HTMLDivElement | null>(null);
  const track = p.currentTrack;
+ const features = playbackFeatures(track);
  useEffect(() => {
   if (!track) { setExpanded(true); setQueueOpen(false); setVolumeOpen(false); }
  }, [track]);
@@ -255,43 +285,46 @@ export function GlobalMusicPlayer() {
   return () => window.removeEventListener(EXPAND_EVENT, open);
  }, []);
  if (!track) return null;
+ if (!onRadio && !scope) return <div ref={setScope} className="music-player-scope" />;
  const minimise = () => { setExpanded(false); setQueueOpen(false); setVolumeOpen(false); };
  const pauseLabel = p.isPlaying || p.isLoading ? 'Pause' : 'Play';
  const playIcon = p.isLoading ? <EqualizerBars /> : p.isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />;
- const artwork = track.cover ? <img key={track.cover} src={resolveArtwork(track.cover)} alt={`${track.title} cover`} className="now-playing-art" onError={event => { const fallback=artworkFallback(track.cover,event.currentTarget.getAttribute('src')??''); if(fallback) event.currentTarget.src=fallback; else event.currentTarget.hidden=true; }} /> : null;
- return <>
-  {!expanded && <Button ref={expandRef} className="player-floating" aria-label="Expand music player" title={`Open player: ${track.title}`} onClick={() => setExpanded(true)}>
+ const artwork = track.cover ? <img key={track.cover} src={resolveArtwork(track.cover)} alt={`${track.title} ${features.live ? 'logo' : 'cover'}`} className="now-playing-art" onError={event => { const fallback=artworkFallback(track.cover,event.currentTarget.getAttribute('src')??''); if(fallback) event.currentTarget.src=fallback; else event.currentTarget.hidden=true; }} /> : null;
+ const content = <>
+  {!expanded && <Button ref={expandRef} className="player-floating" aria-label={features.live ? 'Expand radio player' : 'Expand music player'} title={`Open player: ${track.title}`} onClick={() => setExpanded(true)}>
    <EqualizerBars active={p.isPlaying || p.isLoading} />
   </Button>}
   <Dialog open={expanded} onOpenChange={value => { if (!value) minimise(); else setExpanded(true); }}>
-   <DialogPortal>
+   <DialogPortal {...(!onRadio && scope ? { container: scope } : {})}>
     <DialogBackdrop className="now-playing-backdrop" />
-    <DialogSurface className={`now-playing-dialog ${p.isPlaying ? 'is-playing' : ''}`} onCloseAutoFocus={event => { event.preventDefault(); expandRef.current?.focus(); }}>
+    <DialogSurface className={`now-playing-dialog ${features.live ? 'is-live-radio' : ''} ${p.isPlaying ? 'is-playing' : ''}`} onCloseAutoFocus={event => { event.preventDefault(); expandRef.current?.focus(); }}>
      <header className="now-playing-header">
       <Button variant="ghost" className="player-control now-playing-header-control" aria-label="Minimise player" title="Minimise player" onClick={minimise}><ChevronDown /><span>Minimise</span></Button>
-      <section className="now-playing-up-next" aria-label="Next song" aria-live="polite" aria-atomic="true"><span className="now-playing-up-next-label">Next Song</span>{p.nextTrack ? <><p key={`${p.nextTrack.artistId}-${p.nextTrack.id}`} className="now-playing-up-next-title">{p.nextTrack.title}</p><span className="now-playing-up-next-artist">{p.nextTrack.artist}{p.repeat ? ' · Repeat song' : ''}</span></> : <p className="text-muted-foreground">End of queue</p>}</section>
+      {features.live ? <div className="now-playing-up-next"><span className="now-playing-up-next-label">Fresh Radio</span><span className="radio-air-status" role="status">{p.isPlaying && !p.isLoading && <span className="radio-live-dot" aria-hidden="true" />}{p.error ? 'Offline' : p.isLoading ? 'Connecting' : p.isPlaying ? 'Live' : 'Paused'}</span></div> : <section className="now-playing-up-next" aria-label="Next song" aria-live="polite" aria-atomic="true"><span className="now-playing-up-next-label">Next Song</span>{p.nextTrack ? <><p key={`${p.nextTrack.artistId}-${p.nextTrack.id}`} className="now-playing-up-next-title">{p.nextTrack.title}</p><span className="now-playing-up-next-artist">{p.nextTrack.artist}{p.repeat ? ' · Repeat song' : ''}</span></> : <p className="text-muted-foreground">End of queue</p>}</section>}
       <Button variant="ghost" className="player-control now-playing-header-control" aria-label="Close player" title="Stop and close player" onClick={p.close}><X /><span>Close</span></Button>
      </header>
      <div className="now-playing-body">
       <div className="now-playing-cover">
-       {<><Music2 className="now-playing-placeholder" aria-hidden="true" />{artwork}</>}
+       {features.live ? <Radio className="now-playing-placeholder" aria-hidden="true" /> : <Music2 className="now-playing-placeholder" aria-hidden="true" />}{artwork}
       </div>
       <div className="now-playing-details">
-       <DialogTitle asChild><h1><Link to="/radio/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} onClick={minimise}>{track.title}</Link></h1></DialogTitle>
-       <DialogDescription asChild><p><Link to="/radio/artist/$artistId" params={{ artistId: track.artistId }} onClick={minimise}>{track.artist}</Link></p></DialogDescription>
+       <DialogTitle asChild><h1>{features.live ? track.title : <Link to="/radio/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} onClick={minimise}>{track.title}</Link>}</h1></DialogTitle>
+       <DialogDescription asChild><p>{features.live ? track.artist : <Link to="/radio/artist/$artistId" params={{ artistId: track.artistId }} onClick={minimise}>{track.artist}</Link>}</p></DialogDescription>
+       {features.live && <p className="radio-station-detail">{track.station?.language} · {track.station?.location}</p>}
        {p.isLoading && <PlayerLoadingStatus />}{p.error && <p role="alert" className="text-xs text-destructive">{p.error}</p>}
       </div>
-      <PlayerSeek />
+      {features.seek ? <PlayerSeek /> : <div className="radio-live-wave"><EqualizerBars wide active={p.isPlaying && !p.isLoading} /></div>}
       <div className="now-playing-transport">
-       <Button variant="ghost" size="icon" className={p.shuffle ? 'text-primary' : 'text-muted-foreground'} title="Shuffle" aria-label="Shuffle" aria-pressed={p.shuffle} onClick={() => p.setShuffle(!p.shuffle)}><Shuffle /></Button>
-       <Button variant="ghost" size="icon" className="now-playing-skip" title="Previous song" aria-label="Previous song" onClick={p.previous}><SkipBack fill="currentColor" /></Button>
+       {features.shuffle && <Button variant="ghost" size="icon" className={p.shuffle ? 'text-primary' : 'text-muted-foreground'} title="Shuffle" aria-label="Shuffle" aria-pressed={p.shuffle} onClick={() => p.setShuffle(!p.shuffle)}><Shuffle /></Button>}
+       {features.skip && <Button variant="ghost" size="icon" className="now-playing-skip" title="Previous song" aria-label="Previous song" onClick={p.previous}><SkipBack fill="currentColor" /></Button>}
        <Button className="now-playing-play" size="icon" title={pauseLabel} aria-label={pauseLabel} onClick={p.toggle}>{playIcon}</Button>
-       <Button variant="ghost" size="icon" className="now-playing-skip" title="Next song" aria-label="Next song" onClick={p.next}><SkipForward fill="currentColor" /></Button>
-       <Button variant="ghost" size="icon" className={p.repeat ? 'text-primary' : 'text-muted-foreground'} title={p.repeat ? 'Repeat song: on' : 'Repeat song: off'} aria-label="Repeat song" aria-pressed={p.repeat} onClick={() => p.setRepeat(!p.repeat)}>{p.repeat ? <Repeat1 /> : <Repeat />}</Button>
+       {features.skip && <Button variant="ghost" size="icon" className="now-playing-skip" title="Next song" aria-label="Next song" onClick={p.next}><SkipForward fill="currentColor" /></Button>}
+       {features.repeat && <Button variant="ghost" size="icon" className={p.repeat ? 'text-primary' : 'text-muted-foreground'} title={p.repeat ? 'Repeat song: on' : 'Repeat song: off'} aria-label="Repeat song" aria-pressed={p.repeat} onClick={() => p.setRepeat(!p.repeat)}>{p.repeat ? <Repeat1 /> : <Repeat />}</Button>}
       </div>
       <footer className="now-playing-tools">
-       <DownloadButton key={`${track.artistId}-${track.id}`} track={track} player />
-       <Button variant="ghost" className={`player-control ${queueOpen ? 'text-primary' : ''}`} aria-label="Queue" title="Play queue" aria-expanded={queueOpen} onClick={() => setQueueOpen(!queueOpen)}><ListMusic /><span>Queue</span></Button>
+       {features.download && <DownloadButton key={`${track.artistId}-${track.id}`} track={track} player />}
+       {features.queue && <Button variant="ghost" className={`player-control ${queueOpen ? 'text-primary' : ''}`} aria-label="Queue" title="Play queue" aria-expanded={queueOpen} onClick={() => setQueueOpen(!queueOpen)}><ListMusic /><span>Queue</span></Button>}
+       {features.live && <Button variant="ghost" className="player-control" title="Reconnect to live broadcast" aria-label="Reconnect to live broadcast" onClick={() => p.playTrack(track)}><RefreshCw /><span>Reconnect</span></Button>}
        <Popover open={volumeOpen} onOpenChange={setVolumeOpen}>
         <PopoverTrigger asChild><Button variant="ghost" className="player-control" title={`Adjust volume: ${Math.round(p.volume * 100)}%`} aria-label="Adjust volume"><VolumeIcon volume={p.volume} /><span>Volume</span></Button></PopoverTrigger>
         <PopoverContent side="top" align="center" sideOffset={12} className="z-[80] w-56" aria-label="Volume controls">
@@ -299,17 +332,20 @@ export function GlobalMusicPlayer() {
          <input id="player-volume" aria-label="Volume" aria-valuetext={`${Math.round(p.volume * 100)} percent`} type="range" min="0" max="100" step="1" value={Math.round(p.volume * 100)} onChange={event => p.setVolume(Number(event.target.value) / 100)} className="h-6 w-full" />
         </PopoverContent>
        </Popover>
-       <Select value={String(p.playbackRate)} onValueChange={value => p.setPlaybackRate(Number(value))}>
+       {features.speed && <Select value={String(p.playbackRate)} onValueChange={value => p.setPlaybackRate(Number(value))}>
         <SelectTrigger id="player-speed" className="player-control now-playing-speed" aria-label="Playback speed" title="Playback speed"><Gauge /><span>Speed {p.playbackRate}×</span></SelectTrigger>
         <SelectContent side="top" align="end" className="z-[90]">{[.5, .75, 1, 1.25, 1.5, 2].map(rate => <SelectItem key={rate} value={String(rate)}>{rate === 1 ? '1× (Normal)' : `${rate}×`}</SelectItem>)}</SelectContent>
-       </Select>
+       </Select>}
+       {features.live && track.station && <Button asChild variant="ghost" className="player-control"><a href={track.station.website} target="_blank" rel="noopener noreferrer" aria-label={`${track.title} official website`}><ExternalLink /><span>Station</span></a></Button>}
        </footer>
-      <QueueDialog open={queueOpen} onOpenChange={setQueueOpen} queue={p.queue} currentIndex={p.currentIndex} onPlay={song => p.playTrack(song, p.queue)} onMove={p.moveQueueTrack} />
+      {features.queue && <QueueDialog open={queueOpen} onOpenChange={setQueueOpen} queue={p.queue} currentIndex={p.currentIndex} onPlay={song => p.playTrack(song, p.queue)} onMove={p.moveQueueTrack} />}
       </div>
      </DialogSurface>
    </DialogPortal>
   </Dialog>
  </>;
+ // Off Fresh Radio the scope stays mounted so the player follows visitors across every section.
+ return onRadio ? content : <div ref={setScope} className="music-player-scope">{content}</div>;
 }
 
 function PlayerLoadingStatus() {

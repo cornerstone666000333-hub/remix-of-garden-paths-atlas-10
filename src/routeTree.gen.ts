@@ -25,6 +25,7 @@ import { Route as FreshflixIndexRouteImport } from './routes/freshflix.index'
 import { Route as FreshflixAboutRouteImport } from './routes/freshflix.about'
 import { Route as FreshflixDisclaimerRouteImport } from './routes/freshflix.disclaimer'
 import { Route as FreshflixDmcaRouteImport } from './routes/freshflix.dmca'
+import { Route as FreshflixLiveRouteImport } from './routes/freshflix.live'
 import { Route as FreshflixPrivacyRouteImport } from './routes/freshflix.privacy'
 import { Route as FreshflixSearchRouteImport } from './routes/freshflix.search'
 import { Route as FreshflixSeriesRouteImport } from './routes/freshflix.series'
@@ -37,6 +38,7 @@ import { Route as RadioArtistsRouteImport } from './routes/radio.artists'
 import { Route as RadioCopyrightRouteImport } from './routes/radio.copyright'
 import { Route as RadioDiscoverRouteImport } from './routes/radio.discover'
 import { Route as RadioEddykenzoRouteImport } from './routes/radio.eddykenzo'
+import { Route as RadioLiveRouteImport } from './routes/radio.live'
 import { Route as RadioPrivacyRouteImport } from './routes/radio.privacy'
 import { Route as RadioSearchRouteImport } from './routes/radio.search'
 import { Route as RadioTermsRouteImport } from './routes/radio.terms'
@@ -131,6 +133,11 @@ const FreshflixDmcaRoute = FreshflixDmcaRouteImport.update({
   path: '/dmca',
   getParentRoute: () => FreshflixRoute,
 } as any)
+const FreshflixLiveRoute = FreshflixLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => FreshflixRoute,
+} as any)
 const FreshflixPrivacyRoute = FreshflixPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -189,6 +196,11 @@ const RadioDiscoverRoute = RadioDiscoverRouteImport.update({
 const RadioEddykenzoRoute = RadioEddykenzoRouteImport.update({
   id: '/eddykenzo',
   path: '/eddykenzo',
+  getParentRoute: () => RadioRoute,
+} as any)
+const RadioLiveRoute = RadioLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
   getParentRoute: () => RadioRoute,
 } as any)
 const RadioPrivacyRoute = RadioPrivacyRouteImport.update({
@@ -273,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
   '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/live': typeof FreshflixLiveRoute
   '/freshflix/privacy': typeof FreshflixPrivacyRoute
   '/freshflix/search': typeof FreshflixSearchRoute
   '/freshflix/series': typeof FreshflixSeriesRoute
@@ -284,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/radio/copyright': typeof RadioCopyrightRoute
   '/radio/discover': typeof RadioDiscoverRoute
   '/radio/eddykenzo': typeof RadioEddykenzoRoute
+  '/radio/live': typeof RadioLiveRoute
   '/radio/privacy': typeof RadioPrivacyRoute
   '/radio/search': typeof RadioSearchRoute
   '/radio/terms': typeof RadioTermsRoute
@@ -314,6 +328,7 @@ export interface FileRoutesByTo {
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
   '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/live': typeof FreshflixLiveRoute
   '/freshflix/privacy': typeof FreshflixPrivacyRoute
   '/freshflix/search': typeof FreshflixSearchRoute
   '/freshflix/series': typeof FreshflixSeriesRoute
@@ -325,6 +340,7 @@ export interface FileRoutesByTo {
   '/radio/copyright': typeof RadioCopyrightRoute
   '/radio/discover': typeof RadioDiscoverRoute
   '/radio/eddykenzo': typeof RadioEddykenzoRoute
+  '/radio/live': typeof RadioLiveRoute
   '/radio/privacy': typeof RadioPrivacyRoute
   '/radio/search': typeof RadioSearchRoute
   '/radio/terms': typeof RadioTermsRoute
@@ -358,6 +374,7 @@ export interface FileRoutesById {
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
   '/freshflix/dmca': typeof FreshflixDmcaRoute
+  '/freshflix/live': typeof FreshflixLiveRoute
   '/freshflix/privacy': typeof FreshflixPrivacyRoute
   '/freshflix/search': typeof FreshflixSearchRoute
   '/freshflix/series': typeof FreshflixSeriesRoute
@@ -369,6 +386,7 @@ export interface FileRoutesById {
   '/radio/copyright': typeof RadioCopyrightRoute
   '/radio/discover': typeof RadioDiscoverRoute
   '/radio/eddykenzo': typeof RadioEddykenzoRoute
+  '/radio/live': typeof RadioLiveRoute
   '/radio/privacy': typeof RadioPrivacyRoute
   '/radio/search': typeof RadioSearchRoute
   '/radio/terms': typeof RadioTermsRoute
@@ -403,6 +421,7 @@ export interface FileRouteTypes {
     | '/freshflix/about'
     | '/freshflix/disclaimer'
     | '/freshflix/dmca'
+    | '/freshflix/live'
     | '/freshflix/privacy'
     | '/freshflix/search'
     | '/freshflix/series'
@@ -414,6 +433,7 @@ export interface FileRouteTypes {
     | '/radio/copyright'
     | '/radio/discover'
     | '/radio/eddykenzo'
+    | '/radio/live'
     | '/radio/privacy'
     | '/radio/search'
     | '/radio/terms'
@@ -444,6 +464,7 @@ export interface FileRouteTypes {
     | '/freshflix/about'
     | '/freshflix/disclaimer'
     | '/freshflix/dmca'
+    | '/freshflix/live'
     | '/freshflix/privacy'
     | '/freshflix/search'
     | '/freshflix/series'
@@ -455,6 +476,7 @@ export interface FileRouteTypes {
     | '/radio/copyright'
     | '/radio/discover'
     | '/radio/eddykenzo'
+    | '/radio/live'
     | '/radio/privacy'
     | '/radio/search'
     | '/radio/terms'
@@ -487,6 +509,7 @@ export interface FileRouteTypes {
     | '/freshflix/about'
     | '/freshflix/disclaimer'
     | '/freshflix/dmca'
+    | '/freshflix/live'
     | '/freshflix/privacy'
     | '/freshflix/search'
     | '/freshflix/series'
@@ -498,6 +521,7 @@ export interface FileRouteTypes {
     | '/radio/copyright'
     | '/radio/discover'
     | '/radio/eddykenzo'
+    | '/radio/live'
     | '/radio/privacy'
     | '/radio/search'
     | '/radio/terms'
@@ -646,6 +670,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreshflixDmcaRouteImport
       parentRoute: typeof FreshflixRoute
     }
+    '/freshflix/live': {
+      id: '/freshflix/live'
+      path: '/live'
+      fullPath: '/freshflix/live'
+      preLoaderRoute: typeof FreshflixLiveRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
     '/freshflix/privacy': {
       id: '/freshflix/privacy'
       path: '/privacy'
@@ -728,6 +759,13 @@ declare module '@tanstack/react-router' {
       path: '/eddykenzo'
       fullPath: '/radio/eddykenzo'
       preLoaderRoute: typeof RadioEddykenzoRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/radio/live': {
+      id: '/radio/live'
+      path: '/live'
+      fullPath: '/radio/live'
+      preLoaderRoute: typeof RadioLiveRouteImport
       parentRoute: typeof RadioRoute
     }
     '/radio/privacy': {
@@ -828,6 +866,7 @@ interface FreshflixRouteChildren {
   FreshflixAboutRoute: typeof FreshflixAboutRoute
   FreshflixDisclaimerRoute: typeof FreshflixDisclaimerRoute
   FreshflixDmcaRoute: typeof FreshflixDmcaRoute
+  FreshflixLiveRoute: typeof FreshflixLiveRoute
   FreshflixPrivacyRoute: typeof FreshflixPrivacyRoute
   FreshflixSearchRoute: typeof FreshflixSearchRoute
   FreshflixSeriesRoute: typeof FreshflixSeriesRoute
@@ -843,6 +882,7 @@ const FreshflixRouteChildren: FreshflixRouteChildren = {
   FreshflixAboutRoute: FreshflixAboutRoute,
   FreshflixDisclaimerRoute: FreshflixDisclaimerRoute,
   FreshflixDmcaRoute: FreshflixDmcaRoute,
+  FreshflixLiveRoute: FreshflixLiveRoute,
   FreshflixPrivacyRoute: FreshflixPrivacyRoute,
   FreshflixSearchRoute: FreshflixSearchRoute,
   FreshflixSeriesRoute: FreshflixSeriesRoute,
@@ -864,6 +904,7 @@ interface RadioRouteChildren {
   RadioCopyrightRoute: typeof RadioCopyrightRoute
   RadioDiscoverRoute: typeof RadioDiscoverRoute
   RadioEddykenzoRoute: typeof RadioEddykenzoRoute
+  RadioLiveRoute: typeof RadioLiveRoute
   RadioPrivacyRoute: typeof RadioPrivacyRoute
   RadioSearchRoute: typeof RadioSearchRoute
   RadioTermsRoute: typeof RadioTermsRoute
@@ -882,6 +923,7 @@ const RadioRouteChildren: RadioRouteChildren = {
   RadioCopyrightRoute: RadioCopyrightRoute,
   RadioDiscoverRoute: RadioDiscoverRoute,
   RadioEddykenzoRoute: RadioEddykenzoRoute,
+  RadioLiveRoute: RadioLiveRoute,
   RadioPrivacyRoute: RadioPrivacyRoute,
   RadioSearchRoute: RadioSearchRoute,
   RadioTermsRoute: RadioTermsRoute,

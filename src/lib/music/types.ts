@@ -1,4 +1,4 @@
-export interface MusicTrack { id: string; title: string; artist: string; artistId: string; audioUrl: string; cover: string }
+export interface MusicTrack { id: string; title: string; artist: string; artistId: string; audioUrl: string; cover: string; kind?: 'radio'; station?: { frequency: string; location: string; language: string; website: string; region?: string; genre?: string } }
 export interface ArtistSummary { id: string; name: string; sourceSlug: string; trackCount: number; data: string; imageUrl: string }
 export interface RawArtist { artist: { name: string; slug: string; image_url?: string; verified?: boolean }; tracks: Array<{ song_id?: string; title?: string; cover?: string; audio_url?: string }> }
 export interface ArtistData { id: string; name: string; image: string; tracks: MusicTrack[] }

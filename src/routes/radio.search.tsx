@@ -21,7 +21,7 @@ export const Route = createFileRoute('/radio/search')({ staticData: { sitemap: f
   }),
   loaderDeps: ({ search }) => ({ q: search.q, page: search.page }),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(searchOptions(deps.q, deps.page)),
-  head: () => musicHead('Search music', 'Find artists and songs in the Binyanyanyanya music collection.', undefined, '/search'),
+  head: () => musicHead('Search music', 'Find artists and songs in the Fresh Radio music collection.', undefined, '/search'),
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: SearchPage,

@@ -16,7 +16,7 @@ const COPY: Record<AppIdentity, { title: string; text: string; benefits: string[
     benefits: ['Opens straight from your home screen', 'Full-screen, no browser bars', 'Free — no app store needed'],
   },
   freshflix: {
-    title: 'Get FRESHFLIX',
+    title: 'Get Fresh TV',
     text: 'Keep translated movies one tap away, right from your home screen.',
     benefits: ['Launch movies in one tap', 'Full-screen cinema view', 'Free — no app store needed'],
   },

@@ -1,4 +1,4 @@
-/* ===== Radio (Binyanyanyanya) — imported from the uga-melody-market repository, scoped to /radio pages ===== */
+/* ===== Radio (Fresh Radio) — imported from the uga-melody-market repository, scoped to /radio pages ===== */
 @theme inline {
  --color-highlight: var(--highlight); --color-overlay: var(--overlay); --color-mix-foreground: var(--mix-foreground);
 }
@@ -13,7 +13,7 @@
 :where(html[data-app="radio"]) a { text-decoration:none; }
 :where(html[data-app="radio"]) button, :where(html[data-app="radio"])  a, :where(html[data-app="radio"])  input { -webkit-tap-highlight-color:transparent; }
 :where(html[data-app="radio"]) ::selection { background:var(--primary); color:var(--primary-foreground); }
-html[data-app="radio"] {
+html[data-app="radio"], .music-player-scope {
 & {
  color-scheme: dark;
  --brand-tomato: oklch(0.62 0.22 25);
@@ -87,8 +87,8 @@ html[data-app="radio"] {
 .header-search > button { width:38px; height:38px; flex-shrink:0; }
 .header-search.is-open .search-toggle { display:none; }
 .app-main { max-width:1280px; margin:auto; padding:24px 0 140px; }
-.site-footer { display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--border); padding-top:24px; margin-top:64px; font-size:12px; color:var(--muted-foreground); }
-.site-footer span { margin-right:auto; }
+.radio-legacy-footer { display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--border); padding-top:24px; margin-top:64px; font-size:12px; color:var(--muted-foreground); }
+.radio-legacy-footer span { margin-right:auto; }
 .side-navigation { z-index:70; width:340px; max-width:calc(100vw - 24px); overflow-y:auto; display:flex; flex-direction:column; gap:0; padding:64px 20px 24px; background:var(--chrome); }
 .side-brand-title { margin:0 0 24px; }
 .side-brand { gap:10px; width:fit-content; }
@@ -199,7 +199,7 @@ input[type=range] { accent-color:var(--primary); cursor:pointer; }
 .spotlight-caption button { width:48px; height:48px; }
 .profile-header > .artwork { align-self:center; }
 .profile-header h1 { font-size:30px; }
-.site-footer { gap:16px; }
+.radio-legacy-footer { gap:16px; }
 .app-header { margin-bottom:28px; gap:12px; }
 .music-shelf { grid-auto-columns:144px; gap:16px; }
 .artist-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 16px; }
@@ -335,7 +335,7 @@ div.artwork { display:flex; align-items:center; justify-content:center; }
 nav[aria-label="Artist alphabet"] { flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; }
 nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .profile-header { padding-top:0; }
-.site-footer span { width:100%; }
+.radio-legacy-footer span { width:100%; }
 }
 /* Dedicated music pages */
 .breadcrumbs { display:flex; align-items:center; gap:7px; min-width:0; margin:0 0 20px; color:var(--muted-foreground); font-size:12px; }
@@ -400,7 +400,7 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .song-information { grid-template-columns:minmax(0,1fr); gap:24px; padding:22px 18px; }
 .related-shelf { grid-auto-columns:144px; }
 .artist-track-search { width:100%; }
-.site-footer { display:block; }
+.radio-legacy-footer { display:block; }
 .footer-links { gap:14px 20px; }
 .info-hero { padding-top:8px; }
 .info-hero h1 { font-size:30px; }
@@ -460,6 +460,19 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .now-playing-up-next-label { color:var(--primary); font-size:10px; font-weight:600; letter-spacing:.08em; }
 .now-playing-up-next-title { margin:0; min-width:0; font-size:12px; line-height:1.25; font-weight:600; overflow-wrap:anywhere; }
 .now-playing-up-next-artist { min-width:0; color:var(--muted-foreground); font-size:10px; line-height:1.2; overflow-wrap:anywhere; }
+.live-station-logo { object-fit:contain; }
+.live-station-fallback { display:grid; place-items:center; color:var(--primary); font-weight:800; font-size:28px; }
+.live-radio-search { display:flex; align-items:center; gap:10px; max-width:480px; margin-bottom:24px; border:1px solid var(--border); border-radius:8px; padding:0 12px; color:var(--muted-foreground); }
+.live-radio-search input { min-width:0; width:100%; height:44px; background:transparent; color:var(--foreground); outline:none; font-size:13px; }
+.live-radio-search:focus-within { outline:2px solid var(--ring); }
+.radio-air-status { display:flex; align-items:center; justify-content:center; gap:6px; font-size:12px; font-weight:700; }
+.radio-live-dot { width:7px; height:7px; border-radius:50%; background:var(--brand-tomato); }
+.radio-live-wave { height:32px; }
+.is-live-radio .now-playing-art { object-fit:contain; padding:16px; }
+.is-live-radio .now-playing-transport { justify-content:center; }
+.is-live-radio .now-playing-details .radio-station-detail { margin-top:8px; font-size:12px; }
+@media(prefers-reduced-motion:no-preference) { .radio-live-dot { animation:radio-live-pulse 1.6s ease-in-out infinite; } }
+@keyframes radio-live-pulse { 50% { opacity:.4; } }
 .mini-player-inner { display:flex; align-items:center; gap:4px; height:var(--player-height); padding:10px 20px; max-width:1000px; margin:auto; }
 .mini-player-track { flex:1; min-width:0; justify-content:flex-start; gap:12px; height:56px; padding:4px; }
 .mini-art { position:relative; width:44px; height:44px; flex-shrink:0; border-radius:6px; overflow:hidden; display:grid; place-items:center; background:var(--secondary); }
@@ -533,3 +546,7 @@ nav[aria-label="Artist alphabet"] button { flex-shrink:0; }
 .back-to-top { bottom: calc(24px + var(--app-bottom-nav-height)); }
 body:has(.player) .back-to-top { bottom: calc(var(--player-height) + 24px + var(--app-bottom-nav-height)); }
 }
+.live-radio-chips { display:flex; gap:8px; overflow-x:auto; margin-bottom:12px; padding-bottom:2px; }
+.live-radio-chips button { flex-shrink:0; height:34px; padding:0 14px; border-radius:999px; border:1px solid var(--border); font-size:13px; color:var(--muted-foreground); background:var(--card); }
+.live-radio-chips button[aria-pressed="true"] { background:var(--primary); border-color:var(--primary); color:var(--primary-foreground); }
+.live-radio-more { display:flex; justify-content:center; margin-top:24px; }

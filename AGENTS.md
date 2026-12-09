@@ -31,6 +31,8 @@ use the editor.
 
 ## Application architecture
 
+- Keep the full class-compass-library live TV/radio experience, global audio provider and floating video dock at the shared root; playback must survive navigation between sections.
+
 - Keep the Library floating install action in the shared root, hidden by the installation hook, and offset install surfaces by the bottom-navigation height; this avoids crowded headers and obscured prompts.
 
 - Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
@@ -48,6 +50,7 @@ use the editor.
 - Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.
 
 ## External GitHub Pages sync
+- Register new Radio and TV entry routes in the production publishing configuration separately when importing them; protected configuration does not automatically adopt source route additions.
 - Keep production-owned publishing tooling and workflows byte-for-byte during app sync, merging only the publishing commands into the incoming package manifest; this prevents source imports from breaking static deployment.
 - Validate sync preservation with `scripts/sync_from_lovable.py` and its Python regression tests before pushing a review branch; deployment stays a separate manual action so importing code cannot replace the live website.
 - Remote (TMDB) category pages return an empty page when movie data is unavailable; GitHub Pages prerenders every category without a TMDB key.

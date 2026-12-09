@@ -3,7 +3,7 @@ import { LibraryBig, Radio, Tv } from 'lucide-react';
 
 export type AppSection = 'library' | 'radio' | 'television';
 
-/** Television is FreshFlix; the name is kept for existing callers. */
+/** Television is Fresh TV; the name is kept for existing callers. */
 export function isEntertainmentPath(pathname: string) {
   return pathname === '/freshflix' || pathname.startsWith('/freshflix/');
 }
@@ -20,8 +20,8 @@ export function appSection(pathname: string): AppSection {
 
 const tabs = [
   { section: 'library', to: '/', label: 'Library', Icon: LibraryBig },
-  { section: 'radio', to: '/radio', label: 'Radio', Icon: Radio },
-  { section: 'television', to: '/freshflix', label: 'Television', Icon: Tv },
+  { section: 'radio', to: '/radio', label: 'Fresh Radio', Icon: Radio },
+  { section: 'television', to: '/freshflix', label: 'Fresh TV', Icon: Tv },
 ] as const;
 
 /** Sticky WhatsApp-style tab bar switching between the Library, Radio and Television. */
@@ -37,7 +37,10 @@ export function AppBottomNav() {
         return (
           <Link key={section} to={to} data-active={active} data-pending={pending && active} aria-current={active ? 'page' : undefined}>
             <span className="app-bottom-nav-icon"><Icon strokeWidth={2.25} aria-hidden="true" /></span>
-            <span className="app-bottom-nav-label">{label}</span>
+            <span className="app-bottom-nav-label">
+              {label}
+              {section !== 'library' && <><span className="app-bottom-nav-live" aria-hidden="true" /><span className="sr-only"> — Live</span></>}
+            </span>
           </Link>
         );
       })}

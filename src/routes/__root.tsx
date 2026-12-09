@@ -28,8 +28,10 @@ import { RouteProgressBar } from '@/components/route-progress-bar';
 import { AppBottomNav, appSection } from '@/components/app-bottom-nav';
 import { useLocation } from '@tanstack/react-router';
 import { appIdentities } from '@/lib/pwa-identity';
+import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
+import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 
-// Entertainment (Freshflix) keeps its own theme: dark unless the visitor chose light.
+// Entertainment (Fresh TV) keeps its own theme: dark unless the visitor chose light.
 const freshflixThemeBootstrap = `(function(){try{var p=location.pathname;if(p!=='/freshflix'&&p.indexOf('/freshflix/')!==0)return;var t=localStorage.getItem('freshflix-theme');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 function NotFoundComponent() {
@@ -141,7 +143,7 @@ function RootShell({ children }: { children: ReactNode }) {
           <link rel="icon" type="image/png" href="/freshflix/icon-192.png" sizes="192x192" />
           <link rel="apple-touch-icon" href="/freshflix/icon-180.png" sizes="180x180" />
         </> : <>
-          {/* Icon font only for the library; FreshFlix uses inline icons and skips the render-blocking CDN CSS. */}
+          {/* Icon font only for the library; Fresh TV uses inline icons and skips the render-blocking CDN CSS. */}
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
           <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon.ico`} sizes="16x16 32x32 48x48" />
@@ -167,13 +169,17 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <MusicPlayerProvider>
       {section === 'library' ? <LibraryShell><Outlet /></LibraryShell> : <Outlet />}
+      <GlobalMusicPlayer />
+      <FloatingVideoDock />
       <WhatsAppChat />
       {section === 'library' && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
       <Toaster />
+      </MusicPlayerProvider>
     </QueryClientProvider>
   );
 }

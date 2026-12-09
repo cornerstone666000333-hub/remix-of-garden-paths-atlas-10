@@ -5,10 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import { ThemeToggle, BackToTop } from './ShellControls';
 import { SearchForm } from './CatalogUI';
-import logoAsset from '@/assets/radio-brand-logo.webp.asset.json';
+import { LiveBrand } from '@/components/shared/live-brand';
+import { SiteFooter } from '@/components/site-footer';
 
-function BrandMark(){return <img className="brand-logo" src={logoAsset.url} alt="" width={36} height={36} />;}
-function BrandText(){return <span className="brand-text"><span className="brand-name">BINYANYANYANYA</span><span className="brand-tagline">Tuliku, Kwetuli</span></span>;}
+function BrandText(){return <LiveBrand name="FRESH RADIO" />;}
 
 export function AppShell({children}:{children:ReactNode}) {
   const navigate=useNavigate();const path=useLocation({select:l=>l.pathname.replace(/^\/radio(?=\/|$)/,'')||'/'});
@@ -27,11 +27,12 @@ export function AppShell({children}:{children:ReactNode}) {
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="shrink-0 md:hidden" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
       <SheetContent side="left" className="side-navigation" aria-describedby={undefined}>
-        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/radio" className="brand side-brand" aria-label="Binyanyanyanya home"><BrandMark/><BrandText/></Link></SheetClose></SheetTitle>
+        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/radio" className="brand side-brand" aria-label="Fresh Radio home"><BrandText/></Link></SheetClose></SheetTitle>
         <div className="side-search"><SearchForm value="" onSearch={search}/></div>
         <nav aria-label="Side navigation" className="side-links">
           <h3 className="side-section-title">Explore music</h3>
           <SheetClose asChild><Button asChild variant="ghost" className={path==='/'?'side-link active':'side-link'}><Link to="/radio" aria-current={path==='/'?'page':undefined}><Home />Home</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path==='/live'?'side-link active':'side-link'}><Link to="/radio/live" aria-current={path==='/live'?'page':undefined}><Radio />Live radios</Link></Button></SheetClose>
           <SheetClose asChild><Button asChild variant="ghost" className={path.startsWith('/artist')?'side-link active':'side-link'}><Link to="/radio/artists" search={{letter:'All',q:'',page:1}} aria-current={path.startsWith('/artist')?'page':undefined}><Users />Artists</Link></Button></SheetClose>
           <SheetClose asChild><Button asChild variant="ghost" className={path==='/search'?'side-link active':'side-link'}><Link to="/radio/search" search={{q:'',page:1}} aria-current={path==='/search'?'page':undefined}><Search />Search</Link></Button></SheetClose>
           <SheetClose asChild><Button asChild variant="ghost" className={path==='/top-100'?'side-link active':'side-link'}><Link to="/radio/top-100" search={{page:1}} aria-current={path==='/top-100'?'page':undefined}><Trophy />Top 100</Link></Button></SheetClose>
@@ -62,8 +63,8 @@ export function AppShell({children}:{children:ReactNode}) {
         <footer className="side-footer"><p>Tuliku, Kwetuli</p><nav aria-label="Side menu information"><SheetClose asChild><Link to="/radio/about">About</Link></SheetClose><SheetClose asChild><Link to="/radio/privacy">Privacy</Link></SheetClose><SheetClose asChild><Link to="/radio/terms">Terms</Link></SheetClose><SheetClose asChild><Link to="/radio/copyright">Copyright</Link></SheetClose></nav></footer>
       </SheetContent>
     </Sheet>
-    <Link to="/radio" aria-label="Binyanyanyanya home" className="brand"><BrandMark/><BrandText/></Link>
-    <nav aria-label="Main navigation" className="desktop-links"><Link to="/radio" className={path==='/'?'active':''} aria-current={path==='/'?'page':undefined}>Discover</Link><Link to="/radio/artists" search={{letter:'All',q:'',page:1}} className={path.startsWith('/artist')?'active':''} aria-current={path.startsWith('/artist')?'page':undefined}>Artists</Link></nav>
+    <Link to="/radio" aria-label="Fresh Radio home" className="brand"><BrandText/></Link>
+    <nav aria-label="Main navigation" className="desktop-links"><Link to="/radio" className={path==='/'?'active':''} aria-current={path==='/'?'page':undefined}>Discover</Link><Link to="/radio/live" className={path==='/live'?'active':''} aria-current={path==='/live'?'page':undefined}>Live radios</Link><Link to="/radio/artists" search={{letter:'All',q:'',page:1}} className={path.startsWith('/artist')?'active':''} aria-current={path.startsWith('/artist')?'page':undefined}>Artists</Link></nav>
     <div className={searchOpen?'header-search is-open':'header-search'} ref={searchRef} onKeyDown={e=>{if(e.key==='Escape') setSearchOpen(false);}}>
       <Button variant="ghost" size="icon" className="search-toggle shrink-0" aria-label="Open search" title="Search" onClick={()=>setSearchOpen(true)}><Search/></Button>
       {searchOpen && <SearchForm key={path} value="" onSearch={search}/>}
@@ -71,5 +72,5 @@ export function AppShell({children}:{children:ReactNode}) {
     </div>
     <ThemeToggle />
   </div></header>
-  <main className="app-main">{children}<footer className="site-footer"><span>© {new Date().getUTCFullYear()} Binyanyanyanya. Ugandan music.</span><nav className="footer-links" aria-label="Site information"><Link to="/radio/about">About</Link><Link to="/radio/privacy">Privacy</Link><Link to="/radio/terms">Terms</Link><Link to="/radio/copyright">Copyright</Link><Link to="/radio/artists" search={{letter:'All',q:'',page:1}}>Browse artists</Link></nav></footer></main><BackToTop /></>;
+  <main className="app-main">{children}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
 }

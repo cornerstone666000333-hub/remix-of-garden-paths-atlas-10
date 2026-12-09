@@ -23,7 +23,7 @@ export const Route = createFileRoute('/radio/artists')({ staticData: { sitemap: 
       context.queryClient.ensureQueryData(directoryOptions(deps.letter, deps.page)),
     ]);
   },
-  head: () => musicHead('Artists', 'Browse artists in the Binyanyanyanya collection, including regional music from DJ Erycom, from A to Z.', undefined, '/artists'),
+  head: () => musicHead('Artists', 'Browse artists in the Fresh Radio collection, including regional music from DJ Erycom, from A to Z.', undefined, '/artists'),
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: ArtistsPage,

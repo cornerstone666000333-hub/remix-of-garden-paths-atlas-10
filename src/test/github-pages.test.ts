@@ -9,8 +9,14 @@ it('keeps the old homepage and class links in the static deployment', () => {
   expect(paths.length).toBeLessThanOrEqual(MAX_STATIC_PAGES);
 });
 
-it.each(['/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer'])(
-  'includes the static FreshFlix entry page %s', (path) => {
+it.each(['/freshflix/live', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer'])(
+  'includes the static Fresh TV entry page %s', (path) => {
+    expect(githubPagesPaths()).toContain(path);
+  },
+);
+
+it.each(['/radio', '/radio/live', '/radio/artists', '/radio/search', '/radio/about']) (
+  'includes the static Fresh Radio entry page %s', (path) => {
     expect(githubPagesPaths()).toContain(path);
   },
 );

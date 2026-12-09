@@ -1,4 +1,4 @@
-/* Install banner + dialog, themed per app: warm mahogany/amber (library) and dark cinema gold/red (FreshFlix). */
+/* Install banner + dialog, themed per app: warm mahogany/amber (library) and dark cinema gold/red (Fresh TV). */
 .install-ui[data-app="library"] { --iu-bg: #2b140c; --iu-bg2: #4a2414; --iu-edge: #8a5a2b; --iu-ink: #fbefdc; --iu-muted: #d9c0a0; --iu-accent: #f5b041; --iu-accent2: #e08a1e; --iu-on-accent: #2b140c; }
 .install-ui[data-app="freshflix"] { --iu-bg: #0b0b0f; --iu-bg2: #1a1418; --iu-edge: #3a2a1a; --iu-ink: #f5f1e8; --iu-muted: #a8a29a; --iu-accent: #e5b53a; --iu-accent2: #e50914; --iu-on-accent: #120a05; }
 
