@@ -9,8 +9,6 @@ export function githubPagesPaths() {
     // Static entertainment entry pages; individual title links still use the 404.html app shell.
     '/freshflix', '/freshflix/live', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
     '/freshflix/privacy', '/freshflix/terms', '/freshflix/dmca',
-    '/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/search',
-    '/radio/top-100', '/radio/top10', '/radio/about', '/radio/privacy', '/radio/terms', '/radio/copyright',
     ...categorySlugs.map(slug => `/freshflix/category/${slug}`),
     ...Object.keys(resources).map(path => `/${path}`),
     ...Object.keys(legacy).filter(path => path !== 'index.html').map(path => `/${path}`)])];

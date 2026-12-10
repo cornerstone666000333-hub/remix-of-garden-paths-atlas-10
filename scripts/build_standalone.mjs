@@ -82,7 +82,7 @@ async function main() {
       const name = path.split('/').pop() || '';
       return !excluded.has(name) && !name.startsWith('.env') && name !== '.dev.vars' && !/\.(tsbuildinfo|log|pem|key|local)$/.test(name);
     } });
-    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://id-preview--de7f8edc-eb63-42a3-96ef-1de574285d9e.lovable.app');
+    const count = await materialize(staging, process.env.STANDALONE_ASSET_ORIGIN || 'https://id-preview--cd3898d1-0d7b-45e1-9c13-303df6586c97.lovable.app');
     console.log(`Resolved ${count} media pointers; external media stays remote and deployment will not use the Lovable media proxy.`);
     // Install into staging; never copy dependencies or generated output into source deliveries.
     for (const args of [['install', '--frozen-lockfile'], ['run', pages ? 'build:pages:runtime' : 'build']]) {
