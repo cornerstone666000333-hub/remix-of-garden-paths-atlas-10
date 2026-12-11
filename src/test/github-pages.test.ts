@@ -14,3 +14,9 @@ it.each(['/freshflix/live', '/freshflix/series', '/freshflix/search', '/freshfli
     expect(githubPagesPaths()).toContain(path);
   },
 );
+
+it.each(['/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/search', '/radio/top-100', '/radio/top10', '/radio/about', '/radio/privacy', '/radio/terms', '/radio/copyright'])(
+  'includes the static Fresh Radio entry page %s', (path) => {
+    expect(githubPagesPaths()).toContain(path);
+  },
+);
