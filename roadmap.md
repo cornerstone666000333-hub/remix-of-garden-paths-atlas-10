@@ -5,8 +5,10 @@
 - [x] Confirm Fresh TV totals: owner chose actual catalog counts.
 - [x] Replace Radio totals with catalog totals in Radio Stations, Songs, Musicians order.
 - [x] Make every Radio and Fresh TV counter card open its matching collection.
-- [ ] Verify counter values, navigation, phone layout, and the full test suite.
-- [ ] Remove invalid imported logo pointers from static publishing and verify the Pages export.
+- [x] Verify counter values, navigation links, desktop/phone layout (320px and 360px), and the full test suite (590 passed, 4 skipped).
+- [x] Archive eight invalid imported asset pointers; verify all 620 deployable media pointers without local downloads.
+- [x] Preserve external station artwork in both publishing checks and update the protected GitHub files.
+- [ ] Verify the complete Pages export under GitHub-style settings; Lovable preview-only prerender settings disable redirects.
 
 # Repository import
 
