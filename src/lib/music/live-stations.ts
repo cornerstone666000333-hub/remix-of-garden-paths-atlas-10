@@ -1,7 +1,4 @@
 import { rankByName } from '@/lib/live/rank';
-import galaxy from '@/assets/galaxy-fm-logo.webp.asset.json';
-import simba from '@/assets/radio-simba-logo.webp.asset.json';
-import crooze from '@/assets/crooze-fm-logo.webp.asset.json';
 import catalog from './live-stations-catalog.json';
 import liveStatus from '@/data/live-status.json';
 // Streams that failed scripts/check-live-links.py are shown as Scheduled.
@@ -19,13 +16,12 @@ export const stationGenres = ['Music', 'News & Talk', 'Faith', 'Sports'] as cons
 // Catalog rows: [id, title, frequency, region, genre, streamUrl, logo, website, language].
 // Built from public Radio Browser listings; only HTTPS streams that answered with audio on 2026-12-08.
 type Row = [string, string, string, string, string, string, string, string, string];
-const localLogos: Record<string, string> = { 'galaxy-fm': galaxy.url, 'radio-simba': simba.url, 'crooze-fm': crooze.url };
 const cities: Record<string, string> = { Central: 'Kampala', Eastern: 'Eastern Uganda', Northern: 'Northern Uganda', Western: 'Western Uganda' };
 
 export const ugandaStations: MusicTrack[] = (catalog as Row[]).map(([id, title, frequency, region, genre, audioUrl, logo, website, language]) => ({
   id, title, audioUrl, artistId: 'live-radio', kind: 'radio',
   artist: `${frequency} · ${cities[region] ?? 'Uganda'}`,
-  cover: localLogos[id] ?? logo,
+  cover: logo,
   station: { frequency, location: `${region} Uganda`, language: language || 'Uganda', website, region, genre, country: 'Uganda', countryCode: 'UG', status: offlineRadio.has(id) ? 'scheduled' : 'live' },
 }));
 

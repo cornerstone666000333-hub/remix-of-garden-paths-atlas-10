@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, linkOptions, type LinkOptions } from '@tanstack/react-router';
-import { Film, Globe2, Music2, Radio, Tv, type LucideIcon } from 'lucide-react';
+import { Film, Globe2, Music2, Radio, Tv, Users, type LucideIcon } from 'lucide-react';
 import { radioCatalogMetadata } from '@/lib/music/live-stations';
 
 export type PlatformStat = { label: string; value: number; icon: LucideIcon; link: LinkOptions };
-export function getRadioStats(totalTracks: number): readonly PlatformStat[] {
+export function getRadioStats(totalTracks: number, totalArtists: number): readonly PlatformStat[] {
   return [
     { label: 'Radio Stations', value: radioCatalogMetadata.totalStations, icon: Radio, link: linkOptions({ to: '/radio/live' }) },
-    { label: 'Countries', value: radioCatalogMetadata.countriesWithStations, icon: Globe2, link: linkOptions({ to: '/radio/live' }) },
     { label: 'Songs', value: totalTracks, icon: Music2, link: linkOptions({ to: '/radio/artists', search: { letter: 'All', q: '', page: 1 } }) },
+    { label: 'Musicians', value: totalArtists, icon: Users, link: linkOptions({ to: '/radio/artists', search: { letter: 'All', q: '', page: 1 } }) },
   ];
 }
 export const tvStatIcons = { channels: Tv, countries: Globe2, movies: Film };

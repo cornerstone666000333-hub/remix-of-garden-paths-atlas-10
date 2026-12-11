@@ -44,3 +44,5 @@ use the editor.
 - Live stations resolve as the `live-radio` artist built in src/lib/music/live-radio-artist.ts, and catalog reads treat any 4xx as a missing record, so station pages never depend on an on-disk artist file.
 - Search pages include live stations and TV channels via searchStations/searchLiveTvChannels, ranked by src/lib/live/rank.ts, so search and the live directories share one match rule.
 - Homepage number cards use the shared PlatformStats component with visibility-triggered, reduced-motion-aware animation; TV totals use compact catalog summaries rather than downloading full catalogs.
+- Radio station artwork uses public catalog URLs; archive invalid foreign-project pointers outside src/public in .lovable/imported-asset-pointers so publishing never downloads them or deletes another project's assets. International catalogs use the bundled snapshot modules, not the archived pointers.
+- Standalone media rewriting leaves absolute third-party asset URLs unchanged when no project pointer owns their path; provider sites can use the same URL shape.

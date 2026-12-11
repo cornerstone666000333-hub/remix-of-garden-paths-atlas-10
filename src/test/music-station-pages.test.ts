@@ -2,8 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { catalogResponseError } from '@/lib/music/catalog';
 import { liveRadioArtist } from '@/lib/music/live-radio-artist';
 import { LIVE_RADIO_ARTIST_ID } from '@/lib/music/types';
+import { ugandaStations } from '@/lib/music/live-stations';
+import catalog from '@/lib/music/live-stations-catalog.json';
 
 describe('live station pages', () => {
+  it('uses original catalog artwork instead of unavailable imported logo pointers', () => {
+    for (const id of ['galaxy-fm', 'radio-simba', 'crooze-fm']) {
+      const row = catalog.find(station => station[0] === id);
+      expect(row).toBeDefined();
+      expect(ugandaStations.find(station => station.id === id)?.cover).toBe(row?.[6]);
+    }
+  });
   it('resolves the bundled station list as an artist so station pages open', async () => {
     const artist = await liveRadioArtist();
     expect(artist.id).toBe(LIVE_RADIO_ARTIST_ID);

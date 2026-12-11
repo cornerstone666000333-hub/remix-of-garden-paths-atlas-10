@@ -1153,5 +1153,5 @@ html[data-app="freshflix"] .app-bottom-nav { --app-tab-accent: var(--freshflix-b
 .platform-stat:focus-visible { outline:3px solid var(--stats-accent); outline-offset:3px; }
 .platform-stat-icon { width:28px; height:28px; color:var(--stats-accent); margin-bottom:16px; }
 .platform-stat-label { order:2; color:var(--stats-label); font-size:12px; font-weight:600; text-align:center; line-height:1.4; }
-.platform-stat-value { margin:0 0 5px; font-size:36px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
-@media(max-width:480px) { .platform-stats { padding-inline:12px; margin-block:22px 28px; } .platform-stats-grid { gap:8px; } .platform-stat { min-height:136px; padding:18px 5px 14px; border-bottom-width:5px; } .platform-stat-value { font-size:25px; } .platform-stat-label { font-size:10px; } .platform-stat-icon { width:24px; height:24px; margin-bottom:12px; } }
+.platform-stat-value { max-width:100%; margin:0 0 5px; font-size:28px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media(max-width:480px) { .platform-stats { padding-inline:12px; margin-block:22px 28px; } .platform-stats-grid { gap:8px; } .platform-stat { min-height:136px; padding:18px 5px 14px; border-bottom-width:5px; } .platform-stat-value { font-size:clamp(16px,5vw,20px); } .platform-stat-label { font-size:10px; } .platform-stat-icon { width:24px; height:24px; margin-bottom:12px; } }

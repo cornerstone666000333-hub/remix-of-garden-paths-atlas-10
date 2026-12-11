@@ -12,6 +12,15 @@ spec.loader.exec_module(pages)
 
 
 class PagesTests(unittest.TestCase):
+    def test_third_party_station_asset_hosts_are_not_lovable_dependencies(self):
+        self.assertFalse(pages.has_unresolved_lovable_media('"https://webtv.smashradiott.com/__l5e/assets-v1/123/logo.png"'))
+
+    def test_relative_lovable_media_still_blocks_deployment(self):
+        self.assertTrue(pages.has_unresolved_lovable_media('"/__l5e/assets-v1/123/logo.png"'))
+
+    def test_absolute_lovable_media_still_blocks_deployment(self):
+        self.assertTrue(pages.has_unresolved_lovable_media('"https://example.lovable.app/__l5e/assets-v1/123/logo.png"'))
+
     def test_legacy_html_address_is_a_file_not_a_redirect_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

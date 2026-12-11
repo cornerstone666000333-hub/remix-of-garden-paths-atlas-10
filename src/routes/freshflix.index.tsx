@@ -17,7 +17,7 @@ import catalogSummary from '@/data/freshflix/catalog-summary.json';
 
 const televisionStats: readonly PlatformStat[] = [
   { label: 'Live TV Channels', value: [...liveTvCountryCounts.values()].reduce((sum, count) => sum + count, 0), icon: tvStatIcons.channels, link: linkOptions({ to: '/freshflix/live', search: { country: 'all' } }) },
-  { label: 'Countries', value: liveTvCountryCounts.size, icon: tvStatIcons.countries, link: linkOptions({ to: '/freshflix/live', search: { country: 'all' } }) },
+  { label: 'Countries Covered', value: liveTvCountryCounts.size, icon: tvStatIcons.countries, link: linkOptions({ to: '/freshflix/live', search: { country: 'all' } }) },
   { label: 'Luganda Movies', value: catalogSummary.translatedTotal, icon: tvStatIcons.movies, link: linkOptions({ to: '/freshflix/category/$slug', params: { slug: 'luganda-translated' }, search: { page: 1 } }) },
 ];
 
