@@ -1,8 +1,10 @@
 import type { ResourceRecord } from './resources';
 import { convertedPdfUrl } from './converted-documents';
+import { testDocumentDownloadUrl, testDocumentPreviewUrl } from './test-document-proxy';
 import media from '@/data/resource-media.json';
-import { downloadBlob } from './download-file';
+import { downloadBlob, downloadLink, needsDirectDownloadLink } from './download-file';
 import { hideViewerLoading, hideViewerLoadingWhenReady } from './viewer-loading';
+import { resolveDocumentUrl } from './cloudflare-documents';
 
 let currentDownload: { url: string; name: string } | undefined;
 let downloadListener = false;
@@ -17,6 +19,7 @@ function installDownloadHandler() {
     event.preventDefault();
     if (event.type !== 'click' && event.type !== 'touchend') return;
     const { url, name } = currentDownload;
+    if (needsDirectDownloadLink()) { downloadLink(testDocumentDownloadUrl(url, name), name); return; }
     fetch(url)
       .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.blob(); })
       .then(blob => downloadBlob(new Blob([blob], { type: 'application/pdf' }), name))
@@ -64,12 +67,12 @@ async function openViewer(element: HTMLElement, item: ResourceRecord, allowPageE
   const jquery = (window as unknown as { jQuery?: (node: HTMLElement) => { flipBook: (options: Record<string, unknown>) => unknown; trigger: (event: string) => void } }).jQuery;
   if (!jquery) throw new Error('The file viewer is unavailable.');
   const button = jquery(element);
-  const pdfUrl = convertedPdfUrl(item.pdfUrl) ?? item.pdfUrl;
+  const pdfUrl = convertedPdfUrl(item.pdfUrl) ?? await resolveDocumentUrl(item.pdfUrl);
   currentDownload = { url: pdfUrl, name: pdfFileName(item, pdfUrl) };
   installDownloadHandler();
   if (!element.dataset['viewerReady']) {
     button.flipBook({
-      pdfUrl, lightBox: true, layout: 3, lightboxBackground: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim(),
+      pdfUrl: testDocumentPreviewUrl(pdfUrl), lightBox: true, layout: 3, lightboxBackground: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim(),
       currentPage: { vAlign: 'bottom', hAlign: 'left', title: 'Go to page' },
       btnFirst: { enabled: true, title: 'First page', hideOnMobile: true }, btnLast: { enabled: true, title: 'Last page', hideOnMobile: true },
       btnSearch: { enabled: true, title: 'Search document' }, btnSelect: { enabled: false },
