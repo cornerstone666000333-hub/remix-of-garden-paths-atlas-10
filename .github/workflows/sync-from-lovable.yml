@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  workflows: write
 
 concurrency:
   group: sync-from-lovable
@@ -44,7 +45,7 @@ jobs:
       - name: Test publishing-file preservation
         working-directory: target
         run: python3 -m unittest discover -s src/test -p 'test_lovable_sync.py'
-      - name: Ensure target has deployment workflow
+      - name: Ensure target has deployment workflow for validation
         run: |
           mkdir -p target/.github/workflows
           if [ ! -f target/.github/workflows/deploy-pages.yml ] && [ -f source/.github/workflows/deploy-pages.yml ]; then
@@ -74,6 +75,8 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Remove deploy-pages.yml so the commit contains only app code, catalogs, and tests
+          rm -f .github/workflows/deploy-pages.yml
           if [ -z "$(git status --porcelain)" ]; then
             echo 'App is already up to date.'
             exit 0
