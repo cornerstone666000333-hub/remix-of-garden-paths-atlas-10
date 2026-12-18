@@ -1,19 +1,22 @@
-import { useState } from 'react';
+import { useImageSources } from '@/hooks/use-image-sources';
+import { withCloudflareImages } from '@/lib/cloudflare-media';
 import { Link } from '@tanstack/react-router';
 import { ChevronRight, RadioTower } from 'lucide-react';
 import { ugandaLiveTvChannels, type LiveTvChannel, type LiveTvShelfGroup } from '@/lib/freshflix/live-tv';
 import { Button } from './ui/button';
+import { ScrollableShelf } from '@/components/ScrollableShelf';
 
 function initials(name: string) {
   return name.split(/\s+/).slice(0, 2).map(word => word[0] ?? '').join('').toUpperCase();
 }
 
+// Only the worldwide directory's logos were copied to storage; channels with a region keep their own addresses.
 export function LiveTvArtwork({ channel, eager = false }: { channel: LiveTvChannel; eager?: boolean }) {
-  const [failed, setFailed] = useState(false);
+  const { src, onError, imgRef } = useImageSources(!channel.logo ? [] : channel.region ? [channel.logo] : withCloudflareImages([channel.logo], 'tv'));
   return (
     <div className="live-tv-artwork">
-      {channel.logo && !failed ? (
-        <img src={channel.logo} alt={`${channel.name} logo`} width={320} height={180} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      {src ? (
+        <img key={src} ref={imgRef} src={src} alt={`${channel.name} logo`} width={320} height={180} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" referrerPolicy="no-referrer" onError={onError} />
       ) : (
         <span className="live-tv-artwork-fallback" aria-hidden="true">{initials(channel.name)}</span>
       )}
@@ -32,7 +35,7 @@ export function LiveTvShelf() {
         </div>
         <Link to="/freshflix/live" search={{ country: "UG" }} preload={false} className="live-tv-all-link">All {ugandaLiveTvChannels.length} Ugandan channels</Link>
       </div>
-      <div className="live-tv-rail no-scrollbar">
+      <ScrollableShelf title="Ugandan TV Stations" className="live-tv-rail no-scrollbar">
         {ugandaLiveTvChannels.map(channel => (
           <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
             <LiveTvArtwork channel={channel} />
@@ -40,7 +43,7 @@ export function LiveTvShelf() {
             <p>{channel.region} Uganda · {channel.category}</p>
           </Link>
         ))}
-      </div>
+      </ScrollableShelf>
     </section>
   );
 }
@@ -57,7 +60,7 @@ export function LiveTvGroupShelf({ group }: { group: LiveTvShelfGroup }) {
         </div>
         <Link to="/freshflix/live" search={group.search} preload={false} className="live-tv-all-link">See all</Link>
       </div>
-      <div className="live-tv-rail no-scrollbar">
+      <ScrollableShelf title={group.title} className="live-tv-rail no-scrollbar">
         {group.channels.map(channel => (
           <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
             <LiveTvArtwork channel={channel} />
@@ -65,7 +68,7 @@ export function LiveTvGroupShelf({ group }: { group: LiveTvShelfGroup }) {
             <p>{channel.country} · {channel.category}</p>
           </Link>
         ))}
-      </div>
+      </ScrollableShelf>
     </section>
   );
 }
