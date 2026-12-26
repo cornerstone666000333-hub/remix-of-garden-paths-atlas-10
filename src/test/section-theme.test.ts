@@ -49,3 +49,15 @@ describe('Section-specific theme rules', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 });
+
+it.each([['/music', 'fresh-music-theme', 'music'], ['/tv', 'fresh-tv-theme', 'tv'], ['/tube', 'freshtube-theme', 'tube']] as const)('keeps %s theme independent before and after hydration', (path, key, section) => {
+  localStorage.setItem('ft-theme', 'dark'); localStorage.setItem('freshflix-theme', 'dark'); localStorage.setItem('ugatunes-theme', 'dark');
+  localStorage.setItem(key, 'light');
+  window.history.replaceState({}, '', path);
+  new Function(themeBootstrap)();
+  expect(document.documentElement.classList.contains('dark')).toBe(false);
+  syncSectionTheme(section);
+  expect(document.documentElement.classList.contains('dark')).toBe(false);
+  syncSectionTheme('radio', 'dark');
+  expect(document.documentElement.classList.contains('dark')).toBe(false);
+});

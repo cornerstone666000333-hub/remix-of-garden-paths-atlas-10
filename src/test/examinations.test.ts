@@ -49,10 +49,10 @@ describe('Class examinations pages', () => {
 
   it('opens every listed exam file on its own page', async () => {
     const items = await loadRepositoryDocuments('exams-p4');
-    for (const item of items) {
+    await Promise.all(items.map(async item => {
       const result = await loadDocument(documentSlug(item), 'more/exams-p4');
       expect(result?.item.pdfUrl).toBe(item.pdfUrl);
-    }
+    }));
   });
 
   it('previews papers and word files, and keeps the ZIP as a download', async () => {

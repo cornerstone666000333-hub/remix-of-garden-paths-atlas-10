@@ -91,7 +91,7 @@ export function LiveTvGuide({ search, onSearchChange, catalog = liveTvChannels }
         <section className="live-tv-directory" aria-labelledby="live-tv-directory-title">
           <div className="live-tv-directory-heading">
             <div><p>Keep watching</p><h2 id="live-tv-directory-title">Other TV channels</h2></div>
-            <Link to="/freshflix/live" preload={false} className="live-tv-all-link">View all channels</Link>
+            <Link to="/tv" preload={false} className="live-tv-all-link">View all channels</Link>
           </div>
           <div className="live-tv-grid">{otherChannels.slice(0, limit).map(channel => <LiveTvChannelCard key={channel.id} channel={channel} selected={false} onSelect={selectChannel} />)}</div>
         </section>

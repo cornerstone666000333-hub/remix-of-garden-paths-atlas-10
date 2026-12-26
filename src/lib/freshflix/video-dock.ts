@@ -24,8 +24,8 @@ export const closePageDock = (path: string) => { if (item?.path === path) closeD
 export function switchDockChannel(id: string) {
   const channel = getLiveTvChannel(id);
   if (item?.kind !== "live" || !channel || item.channel.id === id) return;
-  const href = `/freshflix/live?channel=${encodeURIComponent(id)}`;
-  item = { ...item, channel, href, path: "/freshflix/live", slot: null,
+  const href = `/tv?channel=${encodeURIComponent(id)}`;
+  item = { ...item, channel, href, path: "/tv", slot: null,
     callbacks: { onError: closeDock }, session: ++sequence };
   emit();
 }

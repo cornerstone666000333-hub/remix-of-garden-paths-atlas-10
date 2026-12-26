@@ -6,7 +6,7 @@ import { MediaCard } from "@/components/freshflix/MediaCard";
 
 export const Route = createFileRoute("/freshflix/watchlist")({
   staticData: { sitemap: false },
-  head: () => freshflixHead({ path: "/freshflix/watchlist", title: "My List — Fresh TV", description: "The movies and series you saved to watch later on Fresh TV.", noindex: true }),
+  head: () => freshflixHead({ path: "/freshflix/watchlist", title: "My List — FreshFlix", description: "The movies and series you saved to watch later on FreshFlix.", noindex: true }),
   component: Watchlist,
 });
 

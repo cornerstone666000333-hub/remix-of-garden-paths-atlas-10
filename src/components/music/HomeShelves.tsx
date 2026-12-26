@@ -22,8 +22,8 @@ export function QuickPick({ track, queue }: { track: MusicTrack; queue: MusicTra
   return <div className={`home-quick-pick ${active ? 'is-active' : ''}`}>
     <SongArtwork track={track} />
     <span className="min-w-0 home-quick-text">
-      <Link to="/radio/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} preload={false} className="home-quick-title">{track.title}</Link>
-      <Link to="/radio/artist/$artistId" params={{ artistId: track.artistId }} preload={false} className="home-quick-artist">{track.artist}</Link>
+      <Link to="/music/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} preload={false} className="home-quick-title">{track.title}</Link>
+      <Link to="/music/artist/$artistId" params={{ artistId: track.artistId }} preload={false} className="home-quick-artist">{track.artist}</Link>
     </span>
     <Button variant="ghost" size="icon" className="home-quick-play" aria-label={`${busy ? 'Pause' : 'Play'} ${track.title}`} onClick={() => active ? player.toggle() : player.playTrack(track, queue)}>{active && player.isLoading ? <EqualizerBars /> : active && player.isPlaying ? <Pause /> : <Play />}</Button>
     <DownloadButton track={track} iconOnly />
@@ -36,7 +36,7 @@ export function HomeMix({ collection }: { collection: HomeCollection }) {
   const busy = active && (player.isPlaying || player.isLoading);
   const label = `${busy ? 'Pause' : 'Play'} ${collection.title}`;
   return <article className={`home-mix home-mix-${collection.id}`}>
-    <Link to="/radio/mix/$mixId" params={{ mixId: collection.id }} search={{ page: undefined }} className="home-mix-link" aria-label={`Open ${collection.title} songs`}>
+    <Link to="/music/mix/$mixId" params={{ mixId: collection.id }} search={{ page: undefined }} className="home-mix-link" aria-label={`Open ${collection.title} songs`}>
       <div className="home-mix-art" aria-hidden="true">{collection.tracks.slice(0, 4).map(track => <Artwork key={`${track.artistId}-${track.id}`} src={track.cover} name={track.title} />)}</div>
       <span><strong>{collection.title}</strong><small>{collection.trackCount ?? collection.tracks.length} songs</small></span>
     </Link>
@@ -46,7 +46,7 @@ export function HomeMix({ collection }: { collection: HomeCollection }) {
 
 export function HomeCountdown({ tracks }: { tracks: MusicTrack[] }) {
   const player = useMusicPlayer();
-  return <section className="home-section home-countdown"><div className="home-section-heading"><div><p className="home-eyebrow">Editor's selection</p><h2><Link to="/radio/top-100" search={{ page: 1 }} className="home-title-link">The Fresh Radio 100</Link></h2></div><div className="flex items-center gap-2"><Link to="/radio/top-100" search={{ page: 1 }} className="see-all-link">View all<ArrowRight className="size-3" /></Link><Button variant="outline" className="rounded-full" onClick={() => { const first = tracks[0]; if (first) player.playTrack(first, tracks); }}><Play className="size-4" />Play all</Button></div></div><ol className="home-chart-list" aria-label="Fresh Radio editorial countdown">{tracks.slice(0, 10).map((track, index) => <li key={`${track.artistId}-${track.id}`}><span className="home-chart-rank">{String(index + 1).padStart(2, '0')}</span><TrackRow track={track} index={index} queue={tracks} /></li>)}</ol></section>;
+  return <section className="home-section home-countdown"><div className="home-section-heading"><div><p className="home-eyebrow">Editor's selection</p><h2><Link to="/music/top-100" search={{ page: 1 }} className="home-title-link">The Fresh Radio 100</Link></h2></div><div className="flex items-center gap-2"><Link to="/music/top-100" search={{ page: 1 }} className="see-all-link">View all<ArrowRight className="size-3" /></Link><Button variant="outline" className="rounded-full" onClick={() => { const first = tracks[0]; if (first) player.playTrack(first, tracks); }}><Play className="size-4" />Play all</Button></div></div><ol className="home-chart-list" aria-label="Fresh Radio editorial countdown">{tracks.slice(0, 10).map((track, index) => <li key={`${track.artistId}-${track.id}`}><span className="home-chart-rank">{String(index + 1).padStart(2, '0')}</span><TrackRow track={track} index={index} queue={tracks} /></li>)}</ol></section>;
 }
 
 export function HomeDiscovery({ initial }: { initial: MusicTrack[] }) {
@@ -74,5 +74,5 @@ export function HomeDiscovery({ initial }: { initial: MusicTrack[] }) {
     observer.observe(node);
     return () => observer.disconnect();
   });
-  return <section id="explore" className="home-section home-discovery"><div className="home-section-heading"><div><p className="home-eyebrow">Beyond the familiar</p><h2>Keep discovering</h2></div><Shuffle className="size-5 text-muted-foreground" /></div><div className="home-discovery-grid">{tracks.map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={tracks} />)}</div><div ref={sentinel} className="home-load-more" aria-live="polite">{error && <p role="alert">Songs couldn’t be loaded. Please try again.</p>}{more ? <Button variant="outline" disabled={pending} onClick={() => { setAuto(true); void load(); }}>{pending ? <LoaderCircle className="motion-safe:animate-spin" /> : <ArrowDown />}{pending ? 'Loading songs…' : error ? 'Try again' : 'Discover more songs'}</Button> : <Button asChild variant="outline"><Link to="/radio/artists" search={{ letter: 'All', q: '', page: 1 }}>Browse all artists<ArrowRight /></Link></Button>}</div></section>;
+  return <section id="explore" className="home-section home-discovery"><div className="home-section-heading"><div><p className="home-eyebrow">Beyond the familiar</p><h2>Keep discovering</h2></div><Shuffle className="size-5 text-muted-foreground" /></div><div className="home-discovery-grid">{tracks.map(track => <SongCard key={`${track.artistId}-${track.id}`} track={track} queue={tracks} />)}</div><div ref={sentinel} className="home-load-more" aria-live="polite">{error && <p role="alert">Songs couldn’t be loaded. Please try again.</p>}{more ? <Button variant="outline" disabled={pending} onClick={() => { setAuto(true); void load(); }}>{pending ? <LoaderCircle className="motion-safe:animate-spin" /> : <ArrowDown />}{pending ? 'Loading songs…' : error ? 'Try again' : 'Discover more songs'}</Button> : <Button asChild variant="outline"><Link to="/music/artists" search={{ letter: 'All', q: '', page: 1 }}>Browse all artists<ArrowRight /></Link></Button>}</div></section>;
 }

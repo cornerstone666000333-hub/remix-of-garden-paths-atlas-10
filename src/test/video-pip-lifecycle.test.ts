@@ -59,15 +59,15 @@ describe('one linked external video window', () => {
   it('switches channels after the guide unmounts without relying on its callbacks', () => {
     const slot = document.createElement('div');
     const staleCallback = vi.fn();
-    const detach = attachVideo({ kind: 'live', channel: defaultLiveTvChannel, onError: vi.fn(), onChannelChange: staleCallback }, slot, '/freshflix/live', '/freshflix/live');
+    const detach = attachVideo({ kind: 'live', channel: defaultLiveTvChannel, onError: vi.fn(), onChannelChange: staleCallback }, slot, '/tv', '/tv');
     detach(); switchDockChannel('tv-west');
-    expect(peekDock()).toMatchObject({ kind: 'live', channel: { id: 'tv-west' }, href: '/freshflix/live?channel=tv-west', slot: null });
+    expect(peekDock()).toMatchObject({ kind: 'live', channel: { id: 'tv-west' }, href: '/tv?channel=tv-west', slot: null });
     expect(staleCallback).not.toHaveBeenCalled();
   });
   it('wraps next and previous channel controls through the catalog', () => {
     const first = liveTvChannels[0]; const last = liveTvChannels.at(-1);
     if (!first || !last) throw new Error('Expected the live TV catalog');
-    attachVideo({ kind: 'live', channel: first, onError: vi.fn() }, document.createElement('div'), '/freshflix/live', '/freshflix/live');
+    attachVideo({ kind: 'live', channel: first, onError: vi.fn() }, document.createElement('div'), '/tv', '/tv');
     stepDockChannel(-1); expect(peekDock()).toMatchObject({ channel: { id: last.id } });
     stepDockChannel(1); expect(peekDock()).toMatchObject({ channel: { id: first.id } });
   });

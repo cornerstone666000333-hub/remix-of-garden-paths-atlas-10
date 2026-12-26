@@ -19,8 +19,8 @@ export const Route = createFileRoute("/freshflix/movie/$id")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(q(params.id)),
   head: ({ loaderData, params }) => {
     const seo = loaderData ? movieSeo(loaderData) : null;
-    const t = seo?.title ?? "Movie — Fresh TV";
-    const desc = seo?.description ?? "Details, cast and trailer on Fresh TV.";
+    const t = seo?.title ?? "Movie — FreshFlix";
+    const desc = seo?.description ?? "Details, cast and trailer on FreshFlix.";
     const url = `/freshflix/movie/${params.id}`;
     return { ...freshflixHead({ path: url, title: t, description: desc, type: 'video.movie', image: loaderData?.backdrop ?? null }),
       scripts: seo ? [{ type: 'application/ld+json', children: jsonLd(seo.schema) }] : [] };

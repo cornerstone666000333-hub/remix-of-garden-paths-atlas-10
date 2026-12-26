@@ -7,13 +7,13 @@
 @keyframes player-electric-orbit { to { --player-orbit:360deg; } }
 @keyframes player-bar-beat { 0%,100% { transform:scaleY(.45); } 20% { transform:scaleY(1); } 40% { transform:scaleY(.55); } 65% { transform:scaleY(.9); } 85% { transform:scaleY(.4); } }
 @keyframes player-reveal { from { opacity:0; transform:translate(-50%,calc(-50% + 20px)); } to { opacity:1; transform:translate(-50%,-50%); } }
-:where(html[data-app="radio"]) * { border-color: var(--border); letter-spacing: 0; }
-:where(html[data-app="radio"]) body { margin:0; background:var(--background); color:var(--foreground); font-family:var(--font-sans); }
-:where(html[data-app="radio"]) button, :where(html[data-app="radio"])  input { font:inherit; }
-:where(html[data-app="radio"]) a { text-decoration:none; }
-:where(html[data-app="radio"]) button, :where(html[data-app="radio"])  a, :where(html[data-app="radio"])  input { -webkit-tap-highlight-color:transparent; }
-:where(html[data-app="radio"]) ::selection { background:var(--primary); color:var(--primary-foreground); }
-html[data-app="radio"], .music-player-scope {
+:where(html:is([data-app="radio"], [data-app="music"])) * { border-color: var(--border); letter-spacing: 0; }
+:where(html:is([data-app="radio"], [data-app="music"])) body { margin:0; background:var(--background); color:var(--foreground); font-family:var(--font-sans); }
+:where(html:is([data-app="radio"], [data-app="music"])) button, :where(html:is([data-app="radio"], [data-app="music"]))  input { font:inherit; }
+:where(html:is([data-app="radio"], [data-app="music"])) a { text-decoration:none; }
+:where(html:is([data-app="radio"], [data-app="music"])) button, :where(html:is([data-app="radio"], [data-app="music"]))  a, :where(html:is([data-app="radio"], [data-app="music"]))  input { -webkit-tap-highlight-color:transparent; }
+:where(html:is([data-app="radio"], [data-app="music"])) ::selection { background:var(--primary); color:var(--primary-foreground); }
+html:is([data-app="radio"], [data-app="music"]), .music-player-scope {
 & {
  color-scheme: dark;
  --brand-tomato: oklch(0.62 0.22 25);

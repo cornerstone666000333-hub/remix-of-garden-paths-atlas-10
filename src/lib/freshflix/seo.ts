@@ -6,10 +6,10 @@ export { selectedStreamIndex, translatorNames, vjSlug };
 
 export function movieSeo(d: MediaDetail) {
   const vjs = d.streamsTranslated === false ? [] : translatorNames(d.streams ?? []);
-  const title = vjs.length ? `${d.title} (Luganda by ${vjs.join(" & ")}) — Fresh TV` : `${d.title} — Fresh TV`;
+  const title = vjs.length ? `${d.title} (Luganda by ${vjs.join(" & ")}) — FreshFlix` : `${d.title} — FreshFlix`;
   const description = vjs.length
-    ? `Watch ${d.title} translated into Luganda by ${vjs.join(" and ")} on Fresh TV. Explore the movie, trailer and cast.`
-    : d.overview.slice(0, 155) || `Explore ${d.title}, cast and trailer on Fresh TV.`;
+    ? `Watch ${d.title} translated into Luganda by ${vjs.join(" and ")} on FreshFlix. Explore the movie, trailer and cast.`
+    : d.overview.slice(0, 155) || `Explore ${d.title}, cast and trailer on FreshFlix.`;
   const url = `/freshflix/movie/${d.id}`;
   return {
     title, description, url,

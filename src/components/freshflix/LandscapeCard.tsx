@@ -34,7 +34,7 @@ export const LandscapeCard = memo(function LandscapeCard({ m, grid = false }: { 
   );
   const cls = grid ? "group block min-w-0 w-full" : "landscape-card group block shrink-0";
   return m.lessonId ? (
-    <Link to="/freshflix/lesson/$id" preload={false} params={{ id: m.lessonId }} className={cls}>{inner}</Link>
+    <Link to="/tube/lesson/$id" preload={false} params={{ id: m.lessonId }} className={cls}>{inner}</Link>
   ) : m.kind === "tv" ? (
     <Link to="/freshflix/tv/$id" preload={false} params={{ id: String(m.id) }} className={cls}>{inner}</Link>
   ) : (
@@ -49,7 +49,7 @@ export const LandscapeRow = memo(function LandscapeRow({ title, items, priority 
     <section className="mt-8">
       <h2 className="mb-3 px-4 font-display text-xl text-foreground sm:px-10">
         {educationSlug ? (
-          <Link to="/freshflix/education/$slug" preload={false} params={{ slug: educationSlug }} search={{ q: '', page: 1 }} className="group/row inline-flex items-center gap-1 transition-colors hover:text-primary">
+          <Link to="/tube/education/$slug" preload={false} params={{ slug: educationSlug }} search={{ q: '', page: 1 }} className="group/row inline-flex items-center gap-1 transition-colors hover:text-primary">
             {title}<ChevronRight className="h-5 w-5 text-primary" />
           </Link>
         ) : slug ? (

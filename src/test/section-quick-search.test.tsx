@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { MusicQuickSearch } from '@/components/music/MusicQuickSearch';
 import { RadioQuickSearch } from '@/components/music/RadioQuickSearch';
 import { GamesQuickSearch } from '@/components/games/GamesQuickSearch';
 import { SearchDialog } from '@/components/navigation/search-dialog';
@@ -28,34 +29,38 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.clearAllMocks(); vi.unstubAllGlobals(); localStorage.clear(); });
 
-it('Radio opens a ranked song directly and saves only Radio history', async () => {
+it('Music opens songs in its own section and saves only Music history', async () => {
   mocks.read.mockImplementation((opts: { query?: string }) => Promise.resolve(opts.query ? {
     artists: [], songs: [{ id: 'song-1', title: 'My Love', artist: 'Test Artist', artistId: 'artist-1' }], more: false,
   } : []));
   const close = vi.fn();
-  render(<RadioQuickSearch open onOpenChange={close} triggerRef={createRef()} />);
-  expect(screen.getByRole('combobox')).toHaveFocus();
+  render(<MusicQuickSearch open onOpenChange={close} triggerRef={createRef()} />);
   fireEvent.change(screen.getByRole('combobox'), { target: { value: 'my love' } });
   await screen.findByRole('option', { name: /My Love Song/ });
   fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
   fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
-  expect(mocks.navigate).toHaveBeenCalledWith({ to: '/radio/song/$artistId/$songId', params: { artistId: 'artist-1', songId: 'song-1' } });
+  expect(mocks.navigate).toHaveBeenCalledWith({ to: '/music/song/$artistId/$songId', params: { artistId: 'artist-1', songId: 'song-1' } });
   expect(close).toHaveBeenCalledWith(false);
-  expect(JSON.parse(localStorage.getItem('ugatunes-recent-searches') ?? '[]')).toEqual(['my love']);
-  expect(localStorage.getItem('library-recent-searches')).toBeNull();
+  expect(JSON.parse(localStorage.getItem('fresh-music-recent-searches') ?? '[]')).toEqual(['my love']);
+  expect(localStorage.getItem('fresh-radio-recent-searches')).toBeNull();
+  expect(mocks.stations).not.toHaveBeenCalled();
 });
 
-it('Radio offers stations and artists and sends Enter to the full music search', async () => {
+it('Radio offers stations only even when music matches exist', async () => {
   mocks.read.mockImplementation((opts: { query?: string }) => Promise.resolve(opts.query ? {
-    songs: [], artists: [{ id: 'cbs-artist', name: 'CBS Artist', trackCount: 3 }], more: false,
+    songs: [{ id: 'song', title: 'CBS Song' }], artists: [{ id: 'artist', name: 'CBS Artist' }], more: false,
   } : []));
   mocks.stations.mockReturnValue([{ id: 'cbs', title: 'CBS', artistId: 'live-radio', station: { country: 'Uganda' } }]);
   render(<RadioQuickSearch open onOpenChange={vi.fn()} triggerRef={createRef()} />);
   fireEvent.change(screen.getByRole('combobox'), { target: { value: 'cbs' } });
   await screen.findByRole('option', { name: /CBS Live radio/ });
-  expect(screen.getByRole('option', { name: /CBS Artist Artist/ })).toBeInTheDocument();
+  expect(screen.queryByRole('option', { name: /CBS Artist|CBS Song/ })).toBeNull();
   fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
-  expect(mocks.navigate).toHaveBeenCalledWith({ to: '/radio/search', search: { q: 'cbs', page: 1 } });
+  expect(mocks.navigate).toHaveBeenCalledWith({ to: '/radio', search: { q: 'cbs' } });
+  expect(mocks.read).toHaveBeenCalledWith({ stations: true });
+  expect(mocks.read).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(localStorage.getItem('fresh-radio-recent-searches') ?? '[]')).toEqual(['cbs']);
+  expect(localStorage.getItem('fresh-music-recent-searches')).toBeNull();
 });
 
 it('Games previews keep category context, report the full count and hand it to the list', async () => {

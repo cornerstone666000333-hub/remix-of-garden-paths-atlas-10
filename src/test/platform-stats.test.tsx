@@ -37,9 +37,9 @@ describe('Homepage count-up behaviour', () => {
   });
   it('links every radio card to its catalog page', () => {
     render(<PlatformStats name="Fresh Radio" stats={stats} />);
-    expect(screen.getByRole('link', { name: 'Browse radio stations' })).toHaveAttribute('href', '/radio/live');
-    expect(screen.getByRole('link', { name: 'Browse songs' })).toHaveAttribute('href', '/radio/artists');
-    expect(screen.getByRole('link', { name: 'Browse musicians' })).toHaveAttribute('href', '/radio/artists');
+    expect(screen.getByRole('link', { name: 'Browse radio stations' })).toHaveAttribute('href', '/radio');
+    expect(screen.getByRole('link', { name: 'Browse songs' })).toHaveAttribute('href', '/music/artists');
+    expect(screen.getByRole('link', { name: 'Browse musicians' })).toHaveAttribute('href', '/music/artists');
   });
   it('waits for visibility, then reaches the catalog totals', () => {
     render(<PlatformStats name="Fresh Radio" stats={stats} />);

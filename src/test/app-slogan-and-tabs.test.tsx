@@ -41,40 +41,41 @@ it('keeps the Library tab active on library pages', () => {
   routerMock.pathname = '/';
   render(<AppBottomNav />);
   expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'true');
-  expect(screen.getByRole('link', { name: 'Fresh TV — Live' })).toHaveAttribute('data-active', 'false');
+  expect(screen.getByRole('link', { name: 'Entertainment' })).toHaveAttribute('data-active', 'false');
 });
 
-it('switches the active tab to Fresh TV inside Fresh TV', () => {
+it('switches the active tab to Entertainment inside Fresh TV', () => {
   routerMock.pathname = '/freshflix/movie/42';
   render(<AppBottomNav />);
-  expect(screen.getByRole('link', { name: 'Fresh TV — Live' })).toHaveAttribute('data-active', 'true');
+  expect(screen.getByRole('link', { name: 'Entertainment' })).toHaveAttribute('data-active', 'true');
   expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'false');
 });
 
-it('gives all four bottom tabs an icon and a readable label', () => {
+it('shows only the Library and Entertainment bottom links', () => {
   routerMock.pathname = '/';
   render(<AppBottomNav />);
-  for (const name of ['Library', 'Fresh Radio — Live', 'Fresh TV — Live', 'Fresh Games']) {
+  expect(screen.getAllByRole('link')).toHaveLength(2);
+  for (const name of ['Library', 'Entertainment']) {
     const tab = screen.getByRole('link', { name });
     expect(tab.querySelector('.app-bottom-nav-icon svg')).toBeTruthy();
     expect(tab.querySelector('.app-bottom-nav-label')?.textContent).toBe(name);
   }
 });
 
-it('marks Fresh TV active and loading as soon as navigation to Fresh TV starts', () => {
+it('marks Entertainment active and loading as soon as navigation to Fresh TV starts', () => {
   routerMock.pathname = '/freshflix';
   routerMock.status = 'pending';
   render(<AppBottomNav />);
-  const tab = screen.getByRole('link', { name: 'Fresh TV — Live' });
+  const tab = screen.getByRole('link', { name: 'Entertainment' });
   expect(tab.getAttribute('data-active')).toBe('true');
   expect(tab.getAttribute('data-pending')).toBe('true');
   expect(screen.getByRole('link', { name: 'Library' }).getAttribute('data-pending')).toBe('false');
 });
 
-it('switches the active tab to Fresh Games inside Fresh Games', () => {
-  routerMock.pathname = '/games/game/tetris';
+it.each(['/music', '/tv', '/tube', '/entertainment', '/radio', '/radio/live', '/games', '/games/game/tetris'])('keeps Entertainment active at %s and links back to the hub', (pathname) => {
+  routerMock.pathname = pathname;
   render(<AppBottomNav />);
-  expect(screen.getByRole('link', { name: 'Fresh Games' })).toHaveAttribute('data-active', 'true');
-  expect(screen.getByRole('link', { name: 'Fresh Games' })).toHaveAttribute('href', '/games');
+  expect(screen.getByRole('link', { name: 'Entertainment' })).toHaveAttribute('data-active', 'true');
+  expect(screen.getByRole('link', { name: 'Entertainment' })).toHaveAttribute('href', '/entertainment');
   expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'false');
 });

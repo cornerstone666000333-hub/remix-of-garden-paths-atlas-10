@@ -1,5 +1,24 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Independent Entertainment sections
+
+- [x] Fix the Radio counter destination, export legacy Eddy Kenzo/Kadongo Kamu bookmarks and include Music information pages in the sitemap; 60 focused tests pass, four Music pages render, both old bookmarks return 301 redirects, and all 3,363 sitemap pages have export entries.
+- [ ] Copy the protected publishing list to fresh-teacher.github.io and deploy (waits on production repository update).
+
+- [x] Move Music, live TV and educational videos to independent addresses and preserve old links.
+- [x] Give each section its own branding, menu, footer, scoped search and recent searches; keep background audio.
+- [x] Update Entertainment destinations, themes, metadata, sitemap and GitHub Pages exports.
+- [x] Verify redirects, catalog-only searches, navigation, phone appearance and persistent audio; full suite passes (1,109 tests, 4 skipped), and final sitemap/audio tests pass.
+- [ ] Verify isolated GitHub Pages output and live broadcaster playback on real devices (production deployment and provider availability not checked in this turn).
+
+# Entertainment navigation
+
+- [x] Redesign all six destinations as horizontal cards with coordinated icon badges, short descriptions and live labels; browser checks pass at 320px, 360px, 768px and 1280px in both themes, Radio navigation works, and all 51 publishing/theme tests pass.
+- [x] Split Entertainment into six cards for FreshFlix, Fresh Radio, Fresh TV, FreshTube, Fresh Music and Fresh Games; all six destinations and returns pass browser checks, with cards above the bottom bar at 360×519, 390×844 and desktop sizes in both themes; all 33 focused tests pass.
+- [x] Replace the four bottom links with Library and Entertainment; preserve existing section themes.
+- [x] Add the three Entertainment cards and include the hub in GitHub Pages exports.
+- [x] All 27 focused tests pass; browser checks cover all three cards, returns, highlighting and phone/desktop appearance in both themes.
+
 # Document viewer loading
 
 - [ ] Keep one loading indicator and cancel pending pop-up startup on Back or Close.

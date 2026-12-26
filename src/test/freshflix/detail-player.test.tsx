@@ -53,7 +53,7 @@ describe("Unavailable playback", () => {
     await userEvent.click(screen.getByRole("button", { name: "Request Movie" }));
     const request = new URL(screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href") ?? "");
     expect(request.pathname).toBe("/256786812837");
-    expect(request.searchParams.get("text")).toBe("Hello, the movie called Sample Film (2026) is not yet available on Fresh TV. Please add it.");
+    expect(request.searchParams.get("text")).toBe("Hello, the movie called Sample Film (2026) is not yet available on FreshFlix. Please add it.");
     expect(screen.getByRole("link", { name: /Email/ })).toHaveAttribute("href", expect.stringContaining("mailto:freshteacheruganda256@gmail.com"));
     expect(screen.getByRole("link", { name: /Phone call/ })).toHaveAttribute("href", "tel:+256750687790");
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
@@ -87,7 +87,7 @@ describe("Unavailable playback", () => {
     expect(fallback).toHaveAttribute("target", "_blank");
     expect(fallback).toHaveAttribute("rel", "noopener noreferrer");
     const url = new URL(screen.getByRole("link", { name: "Request Trailer" }).getAttribute("href") ?? "");
-    expect(url.searchParams.get("text")).toBe("Hello, the trailer called Sample Film is missing on Fresh TV. Please add it.");
+    expect(url.searchParams.get("text")).toBe("Hello, the trailer called Sample Film is missing on FreshFlix. Please add it.");
   });
 
   it("keeps the same trailer mounted while offering delayed help and when playback resumes", async () => {
@@ -113,7 +113,7 @@ describe("Unavailable playback", () => {
     await userEvent.click(screen.getByRole("button", { name: "Request Movie" }));
     const url = new URL(screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href") ?? "");
     expect(url.pathname).toBe("/256786812837");
-    expect(url.searchParams.get("text")).toBe("Hello, the movie called Sample Film (2026) is not yet available on Fresh TV. Please add it.");
+    expect(url.searchParams.get("text")).toBe("Hello, the movie called Sample Film (2026) is not yet available on FreshFlix. Please add it.");
   });
 });
 
@@ -186,14 +186,14 @@ describe("Luganda movie playback", () => {
     fireEvent.error(video);
     await userEvent.click(screen.getByRole("button", { name: "Request Movie" }));
     const url = new URL(screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href") ?? "");
-    expect(url.searchParams.get("text")).toBe(`Hello, the movie called ${title} (${year}) is not yet available on Fresh TV. Please add it.`);
+    expect(url.searchParams.get("text")).toBe(`Hello, the movie called ${title} (${year}) is not yet available on FreshFlix. Please add it.`);
   });
   it("offers a movie request when an existing stream fails", async () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001" })} rows={[]} />);
     fireEvent.error(await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)"));
     await userEvent.click(screen.getByRole("button", { name: "Request Movie" }));
     const url = new URL(screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href") ?? "");
-    expect(url.searchParams.get("text")).toBe("Hello, the movie called Dr. Dolittle 2 (2001) is not yet available on Fresh TV. Please add it.");
+    expect(url.searchParams.get("text")).toBe("Hello, the movie called Dr. Dolittle 2 (2001) is not yet available on FreshFlix. Please add it.");
   });
   it("matches a Luganda translated movie by title and year and streams the mp4", async () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001" })} rows={[]} />);
