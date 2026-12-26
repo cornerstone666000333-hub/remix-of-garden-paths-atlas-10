@@ -1,28 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalPage, legalHead } from "@/components/freshflix/LegalPage";
-import { LEGAL_EMAIL } from "@/lib/freshflix/legal";
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { LegalPage, legalHead } from '@/components/freshflix/LegalPage';
+import { InformationBody, informationSections } from '@/components/legal-content';
 
-export const Route = createFileRoute("/freshflix/about")({
+export const Route = createFileRoute('/freshflix/about')({
   staticData: { sitemap: true },
-  head: () => legalHead("/freshflix/about", "About FreshFlix", "FreshFlix is a place to discover and watch translated and non-translated movies."),
-  component: About,
+  head: () => legalHead('/freshflix/about', 'About FreshFlix', 'Detailed FreshFlix information about movies, third-party providers, responsible viewing and privacy.'),
+  component: () => <LegalPage title="About FreshFlix"><InformationBody sections={informationSections('FreshFlix', 'movies, translated films, series, trailers and movie artwork', 'FreshFlix helps you discover movies, including translated films narrated by independent VJs and releases with original audio. Browse the available catalogs, inspect movie details and use playback or download actions where supplied by the provider.', 'Film details and artwork may come from services such as TMDB, and videos depend on independent hosts. A listing does not guarantee a playable release, a particular rendition or availability in your location. VJ narration may differ from the original dialogue. Review age suitability before watching.', 'about')} privacy={false} /><p>For rights-holder concerns, read our <Link to="/freshflix/dmca">DMCA / Copyright policy</Link>.</p></LegalPage>,
 });
-
-function About() {
-  return (
-    <LegalPage title="About FreshFlix">
-      <p>FreshFlix is an entertainment space for discovering and watching movies, with a special focus on translated films narrated by popular VJs.</p>
-      <h2>What you'll find</h2>
-      <ul>
-        <li>Translated movies grouped by VJ and by genre.</li>
-        <li>Non-translated releases for viewers who prefer the original audio.</li>
-        <li>Trending, popular and top-rated shelves, plus trailers for upcoming titles.</li>
-        <li>Search and a personal watchlist to keep track of what you want to watch next.</li>
-      </ul>
-      <h2>Where the information comes from</h2>
-      <p>Movie details, posters and artwork are provided by third-party services such as TMDB. FreshFlix does not claim ownership of any film, trailer or artwork shown on the site.</p>
-      <h2>Get in touch</h2>
-      <p>Questions, suggestions or a movie you'd like to see? Email <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>. Copyright owners can read our <Link to="/freshflix/dmca">DMCA policy</Link>.</p>
-    </LegalPage>
-  );
-}

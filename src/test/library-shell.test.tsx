@@ -2,7 +2,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LibraryShell } from '@/components/library-shell';
 import { offerInstall } from '@/lib/app-installation';
-const routerMock = vi.hoisted(() => ({ navigate: vi.fn(), history: { back: vi.fn() } }));
+const routerMock = vi.hoisted(() => ({ navigate: vi.fn(), preloadRoute: vi.fn().mockResolvedValue(undefined), history: { back: vi.fn() } }));
+const searchWarm = vi.hoisted(() => vi.fn().mockResolvedValue([]));
+vi.mock('@/lib/library-search', () => ({ preloadLibrarySearch: searchWarm, searchLibrary: vi.fn().mockResolvedValue({ total: 0, items: [] }) }));
 
 const location = vi.hoisted(() => ({ pathname: '/' }));
 vi.mock('@tanstack/react-router', () => ({
@@ -15,6 +17,29 @@ vi.mock('@tanstack/react-router', () => ({
 afterEach(() => { cleanup(); vi.restoreAllMocks(); location.pathname = '/'; offerInstall(null); localStorage.clear(); });
 
 describe('Shared class navigation', () => {
+  it('keeps Entertainment menu unmounted until tapped and does not speculate on destinations', () => {
+    render(<LibraryShell lightweight><a href="/p1.html">P1</a></LibraryShell>);
+    expect(screen.queryByRole('button', { name: 'Nursery Section' })).not.toBeInTheDocument();
+    routerMock.preloadRoute.mockClear();
+    fireEvent.pointerOver(screen.getByText('P1'));
+    fireEvent.touchStart(screen.getByText('P1'));
+    expect(routerMock.preloadRoute).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle class menu' }));
+    expect(screen.getByRole('button', { name: 'Nursery Section' })).toBeInTheDocument();
+  });
+  it('downloads Entertainment Library search only when opened, not at idle or focus', () => {
+    vi.useFakeTimers();
+    searchWarm.mockClear();
+    render(<LibraryShell lightweight>Entertainment</LibraryShell>);
+    vi.advanceTimersByTime(5000);
+    const search = screen.getByRole('button', { name: 'Search the library' });
+    fireEvent.focus(search);
+    fireEvent.pointerEnter(search);
+    expect(searchWarm).not.toHaveBeenCalled();
+    fireEvent.click(search);
+    expect(searchWarm).toHaveBeenCalled();
+    vi.useRealTimers();
+  });
   it('switches the existing theme control without opening an install card', () => {
     render(<LibraryShell>Page content</LibraryShell>);
     fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));

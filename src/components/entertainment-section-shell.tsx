@@ -10,6 +10,7 @@ import { ThemeToggle, BackToTop } from '@/components/music/ShellControls';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { SiteFooter } from '@/components/site-footer';
+import { sectionFooterLinks } from '@/components/section-information';
 import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { tvCatalogOptions } from '@/lib/live/catalog-options';
 import { searchLiveTvChannels } from '@/lib/freshflix/live-tv';
@@ -73,8 +74,7 @@ export function EntertainmentSectionShell({ section, children }: { section: Inde
       actions={<><Button ref={trigger} variant="ghost" size="icon" className="library-icon-control library-search-control" aria-label={`Search ${name}`} onClick={() => setSearchOpen(true)}><Search /><SearchShortcut /></Button><ThemeToggle section={section} /></>} />
     {section === 'radio' ? <RadioQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={trigger} /> : <VideoQuickSearch section={section} open={searchOpen} onOpenChange={setSearchOpen} triggerRef={trigger} />}
     <main className={section === 'radio' ? 'app-main' : 'independent-video-main'}>{children}</main>
-    <SiteFooter owner={`${name}. All rights reserved.`} quickLinks={[{ to: home, label: `${name} Home` }, { to: `${home}/about`, label: `About ${name}` }]}
-      legalLinks={[{ to: `${home}/terms`, label: 'Terms of Use' }, { to: `${home}/privacy`, label: 'Privacy Policy' }]} />
+    <SiteFooter owner={`${name}. All rights reserved.`} {...sectionFooterLinks(section)} />
     <BackToTop />
   </>;
 }

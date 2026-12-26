@@ -140,7 +140,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* One app for the whole site: same manifest and laptop icon in every section. */}
         <link rel="manifest" href={appIdentity.manifest} />
         {/* Imported Library pages still use these icons; Radio and Fresh TV do not. */}
-        {section === 'library' && <>
+        {section === 'library' && pathname.replace(/\/$/, '') !== '/entertainment' && <>
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
         </>}
@@ -160,6 +160,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const hub = useLocation({ select: location => location.pathname.replace(/\/$/, '') === '/entertainment' });
   const section = useLocation({ select: location => appSection(location.pathname) });
   const entertainment = section === 'television' || section === 'tv' || section === 'tube';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
@@ -169,16 +170,16 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <MusicPlayerProvider>
       <LibraryDoorAudio />
-      {section === 'library' ? <LibraryShell><Outlet /></LibraryShell> : <Outlet />}
+      {section === 'library' ? <LibraryShell lightweight={hub}><Outlet /></LibraryShell> : <Outlet />}
       <GlobalMusicPlayer />
       <FloatingVideoDock />
       <WhatsAppChat />
-      {section === 'library' && <FloatingLibraryInstallButton />}
+      {section === 'library' && !hub && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
       <Toaster />
-      <SeasonalOverlay />
+      {!hub && <SeasonalOverlay />}
       </MusicPlayerProvider>
     </QueryClientProvider>
   );

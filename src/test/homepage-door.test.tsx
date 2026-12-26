@@ -1,8 +1,10 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Route } from '@/routes/index';
 import christmasSongUrl from '@/assets/xmasong.mp3?url';
 import { LibraryDoorAudio } from '@/components/library-door-audio';
+import { SnowflakeToggle } from '@/components/navigation/snowflake-toggle';
+import { SEASONAL_PREFERENCE_KEY, setSeasonalEnabled } from '@/lib/seasonal-preference';
 
 const Index = Route.options.component!;
 
@@ -11,7 +13,8 @@ vi.mock('@tanstack/react-router', async importOriginal => {
   return { ...original, Link: ({ to, params, children, 'aria-label': label }: { to: string; params?: { _splat: string }; children: import('react').ReactNode; 'aria-label'?: string }) => <a href={params ? `/${params._splat}` : to} aria-label={label}>{children}</a> };
 });
 
-afterEach(() => { cleanup(); sessionStorage.clear(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+beforeEach(() => { vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {}); });
+afterEach(() => { cleanup(); setSeasonalEnabled(true); localStorage.clear(); sessionStorage.clear(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 function mountDoor() {
   vi.useFakeTimers();
@@ -25,6 +28,42 @@ function mountDoor() {
 }
 
 describe('Homepage door gestures', () => {
+  it('stops the festive song and restores the creak when the snowflake is switched off', () => {
+    vi.setSystemTime(new Date(2026, 11, 25));
+    const { door } = mountDoor();
+    const control = render(<SnowflakeToggle />);
+    const audio = document.getElementById('audiocracker') as HTMLAudioElement;
+    fireEvent.click(door);
+    expect(audio).toHaveAttribute('src', christmasSongUrl);
+    audio.currentTime = 3;
+    fireEvent.click(control.getByRole('button', { name: 'Turn off seasonal animation' }));
+    expect(audio.pause).toHaveBeenCalledTimes(1);
+    expect(audio.currentTime).toBe(0);
+    expect(audio.getAttribute('src')).toContain('/door.mp3');
+    fireEvent.click(control.getByRole('button', { name: 'Turn on seasonal animation' }));
+    expect(audio).toHaveAttribute('src', christmasSongUrl);
+    expect(audio.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses the creak on reopening with a saved off choice and plays it on the door tap', () => {
+    vi.setSystemTime(new Date(2026, 11, 25));
+    localStorage.setItem(SEASONAL_PREFERENCE_KEY, 'off');
+    const { door } = mountDoor();
+    const audio = document.getElementById('audiocracker') as HTMLAudioElement;
+    expect(audio.getAttribute('src')).toContain('/door.mp3');
+    fireEvent.click(door);
+    expect(audio.play).toHaveBeenCalledTimes(1);
+    cleanup();
+    render(<LibraryDoorAudio />);
+    expect(document.getElementById('audiocracker')?.getAttribute('src')).toContain('/door.mp3');
+  });
+
+  it('keeps the normal creak outside Christmas even with seasonal effects enabled', () => {
+    vi.setSystemTime(new Date(2027, 0, 6));
+    mountDoor();
+    act(() => { setSeasonalEnabled(false); setSeasonalEnabled(true); });
+    expect(document.getElementById('audiocracker')?.getAttribute('src')).toContain('/door.mp3');
+  });
   it('retains the same song and position when the homepage is replaced', () => {
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
     vi.stubGlobal('matchMedia', () => ({ matches: false }));

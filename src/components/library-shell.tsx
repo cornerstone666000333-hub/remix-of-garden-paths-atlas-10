@@ -7,7 +7,7 @@ import { activeBranch } from '@/components/navigation/nav-tree';
 import { RouteProgress } from '@/components/navigation/route-progress';
 import { SiteFooter } from '@/components/site-footer';
 
-export function LibraryShell({ children }: { children: ReactNode }) {
+export function LibraryShell({ children, lightweight = false }: { children: ReactNode; lightweight?: boolean }) {
   const pathname = useLocation({ select: location => location.pathname });
   const [openPath, setOpenPath] = useState<number[]>(() => activeBranch(menu, pathname));
   const previousPathname = useRef(pathname);
@@ -68,6 +68,7 @@ export function LibraryShell({ children }: { children: ReactNode }) {
   // Captured links are plain anchors, so the router can't preload them itself: warm the target on hover or touch.
   const lastPreloaded = useRef('');
   const preloadLink = useCallback((event: { target: EventTarget }) => {
+    if (lightweight) return;
     const anchor = (event.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
     if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
     const url = new URL(anchor.href, window.location.href);
@@ -76,7 +77,7 @@ export function LibraryShell({ children }: { children: ReactNode }) {
     if (lastPreloaded.current === url.pathname) return;
     lastPreloaded.current = url.pathname;
     router.preloadRoute({ to: url.pathname }).catch(() => undefined);
-  }, [router]);
+  }, [router, lightweight]);
   const toggle = useCallback(() => {
     setInstallOpen(false);
     if (window.matchMedia('(max-width: 767px)').matches) setMobileOpen(value => !value);
@@ -84,8 +85,8 @@ export function LibraryShell({ children }: { children: ReactNode }) {
   }, []);
   return <div onClick={interceptLinks} onPointerOver={preloadLink} onTouchStart={preloadLink} className={`library-shell ${mobileOpen ? 'library-mobile-open' : ''} ${desktopClosed ? 'library-desktop-closed' : ''}`}>
     <RouteProgress />
-    <AppBar triggerRef={trigger} menuExpanded={isMobile ? mobileOpen : !desktopClosed} installOpen={installOpen} onToggleMenu={toggle} onToggleInstall={toggleInstall} onCloseInstall={closeInstall} />
-    <SideDrawer mobileOpen={mobileOpen} pathname={pathname} openPath={openPath} onClose={closeMobile} onCloseAndFocus={closeMobileAndFocus} onToggleBranch={toggleBranch} onNavigate={navigate} />
+    <AppBar preloadSearch={!lightweight} triggerRef={trigger} menuExpanded={isMobile ? mobileOpen : !desktopClosed} installOpen={installOpen} onToggleMenu={toggle} onToggleInstall={toggleInstall} onCloseInstall={closeInstall} />
+    {(!lightweight || mobileOpen || !desktopClosed) && <SideDrawer mobileOpen={mobileOpen} pathname={pathname} openPath={openPath} onClose={closeMobile} onCloseAndFocus={closeMobileAndFocus} onToggleBranch={toggleBranch} onNavigate={navigate} />}
     <main className="library-content">{children}<SiteFooter /></main>
   </div>;
 }

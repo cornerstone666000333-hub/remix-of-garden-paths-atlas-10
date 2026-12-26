@@ -13,6 +13,7 @@
 
 # Entertainment navigation
 
+- [x] Add catalog totals to all six Entertainment cards using a compact summary; all 15 focused tests pass and counts fit at 320px, 360px and 1280px in both themes. Regenerate with `bun scripts/build-entertainment-counts.ts` after catalog changes.
 - [x] Redesign all six destinations as horizontal cards with coordinated icon badges, short descriptions and live labels; browser checks pass at 320px, 360px, 768px and 1280px in both themes, Radio navigation works, and all 51 publishing/theme tests pass.
 - [x] Split Entertainment into six cards for FreshFlix, Fresh Radio, Fresh TV, FreshTube, Fresh Music and Fresh Games; all six destinations and returns pass browser checks, with cards above the bottom bar at 360×519, 390×844 and desktop sizes in both themes; all 33 focused tests pass.
 - [x] Replace the four bottom links with Library and Entertainment; preserve existing section themes.
@@ -153,3 +154,28 @@
 - [ ] Connect Radio song, artist and station previews with separate recent searches.
 - [ ] Connect Games previews and counts while preserving category context and worker search.
 - [ ] Verify keyboard, recent searches, full-results navigation, phone sizing and both themes; run tests and commit.
+
+# Entertainment performance
+
+- [ ] Regenerate compact totals automatically during production builds.
+- [ ] Skip unused icon downloads, speculative link loading and festive animation on the hub; defer its closed menu.
+- [ ] Honour low-resource device and Save-Data signals for festive animation elsewhere.
+- [ ] Verify focused tests, phone/desktop navigation, requests and build checks.
+
+# Seasonal switch and narrow-phone title
+
+- [x] Make the seasonal switch stop festive door audio and restore the creak; all 33 focused tests pass, with real playback, remembered choices and switching verified at 320px and desktop.
+- [x] Add an app-wide snowflake switch in each top bar, retaining low-resource safeguards; 18 focused tests pass, including cancellation and saved preferences.
+- [x] Fit the complete Library title on 320px phones; browser checks pass for all seven section switches, navigation and reload, and phone/desktop appearance.
+
+# Entertainment presentation and information links
+
+- [ ] Reorder the six cards, add a red video play icon, and pulse red LIVE indicators with reduced-motion support.
+- [ ] Give all six sections their own Quick Links and Legal destinations and relevant text.
+- [ ] Verify mobile/desktop appearance, footer navigation, publishing entries and build checks; save changes.
+
+# Comprehensive information pages
+
+- [x] Expand About Us, Disclaimer, Terms of Service and Privacy Policy across the Library and all six Entertainment sections with verified practices.
+- [x] Check all 28 rendered pages and 320px privacy-page readability; section link/export/ad-exclusion tests pass and the build is clean.
+- [ ] Owner review of legal wording before production deployment (requires the owner's review and applicable legal advice).
