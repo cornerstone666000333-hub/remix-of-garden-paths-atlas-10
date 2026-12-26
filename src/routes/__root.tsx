@@ -126,7 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   const pathname = useLocation({ select: location => location.pathname });
   const section = useLocation({ select: location => appSection(location.pathname) });
-  const entertainment = section === 'television';
+  const entertainment = section === 'television' || section === 'tv' || section === 'tube';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
   return (
     <html lang="en" suppressHydrationWarning {...importedDocument?.html} data-app={entertainment ? 'freshflix' : section}>
@@ -161,7 +161,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const section = useLocation({ select: location => appSection(location.pathname) });
-  const entertainment = section === 'television';
+  const entertainment = section === 'television' || section === 'tv' || section === 'tube';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
 
   return (

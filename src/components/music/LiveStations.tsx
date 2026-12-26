@@ -23,7 +23,7 @@ export function StationCards({ stations = liveStations, variant = 'grid' }: { st
     const busy = active && (player.isPlaying || player.isLoading);
     return <article className="live-station-card min-w-0" key={station.id}>
       <div className="group relative">
-        <Link to="/radio/song/$artistId/$songId" params={{ artistId: station.artistId, songId: station.id }} preload={false} className="block" aria-label={`Open ${station.title} radio page`}><StationLogo station={station} /></Link>
+        <Link to="/radio/station/$stationId" params={{ stationId: station.id }} preload={false} className="block" aria-label={`Open ${station.title} radio page`}><StationLogo station={station} /></Link>
         {station.station?.status && <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[11px] font-bold ${station.station.status === 'live' ? 'bg-red-600 text-white' : 'bg-background/85 text-foreground'}`}>{station.station.status === 'live' ? 'Live' : 'Scheduled'}</span>}
         <Button size="icon" className="absolute bottom-2 right-2 rounded-full" aria-label={`${busy ? 'Pause' : 'Listen to'} ${station.title}`} title={`${busy ? 'Pause' : 'Listen to'} ${station.title}`} onClick={() => {
           if (active) { player.toggle(); if (!busy) openFullPlayer(); }
@@ -38,18 +38,18 @@ export function StationCards({ stations = liveStations, variant = 'grid' }: { st
 }
 
 export function LocalRadioShelf() {
-  return <HomeShelf title="Local radios" eyebrow="The voices of Uganda" seeAll={<Link to="/radio/live" preload={false} search={{ country: 'Uganda' }} className="see-all-link">All {ugandaStations.length.toLocaleString('en')} local stations</Link>}>
+  return <HomeShelf title="Local radios" eyebrow="The voices of Uganda" seeAll={<Link to="/radio" preload={false} search={{ country: 'Uganda' }} className="see-all-link">All {ugandaStations.length.toLocaleString('en')} local stations</Link>}>
     <StationCards stations={localFeaturedStations} variant="row" />
   </HomeShelf>;
 }
 
 export function LiveRadioShelf() {
-  return <HomeShelf title="Live radios" eyebrow="Uganda & the world" seeAll={<Link to="/radio/live" preload={false} className="see-all-link">All {radioCatalogMetadata.totalStations.toLocaleString('en')} stations</Link>}>
+  return <HomeShelf title="Live radios" eyebrow="Uganda & the world" seeAll={<Link to="/radio" preload={false} className="see-all-link">All {radioCatalogMetadata.totalStations.toLocaleString('en')} stations</Link>}>
     <StationCards stations={featuredStations} variant="row" />
   </HomeShelf>;
 }
 export function StationGroupShelf({ group }: { group: StationShelfGroup }) {
-  return <HomeShelf title={group.title} eyebrow={group.eyebrow} seeAll={<Link to="/radio/live" preload={false} search={group.search} className="see-all-link">See all</Link>}>
+  return <HomeShelf title={group.title} eyebrow={group.eyebrow} seeAll={<Link to="/radio" preload={false} search={group.search} className="see-all-link">See all</Link>}>
     <StationCards stations={group.stations} variant="row" />
   </HomeShelf>;
 }

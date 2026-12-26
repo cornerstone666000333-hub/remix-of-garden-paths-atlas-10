@@ -112,17 +112,17 @@ export function shareImage(cover?: string) {
 }
 /** Radio lives under /radio inside Fresh Teacher's Platform, so canonical links carry that prefix. */
 export function radioPath(path?: string) {
-  if (!path || /^https?:\/\//.test(path) || path === '/radio' || path.startsWith('/radio/')) return path;
-  if (path === '/') return '/radio';
-  return path.startsWith('/') ? `/radio${path}` : `/radio/${path}`;
+  if (!path || /^https?:\/\//.test(path) || path === '/music' || path.startsWith('/music/')) return path;
+  if (path === '/') return '/music';
+  return path.startsWith('/') ? `/music${path}` : `/music/${path}`;
 }
 export function musicHead(title:string,description:string,image?:string,path?:string,type='website') {
  const url = absoluteUrl(radioPath(path));
  return {
   meta:[
-   {title:`${title} — Fresh Radio`},
+   {title:`${title} — Fresh Music`},
    {name:'description',content:description},
-   {property:'og:title',content:`${title} — Fresh Radio`},
+   {property:'og:title',content:`${title} — Fresh Music`},
    {property:'og:description',content:description},
    {property:'og:type',content:type},
    {name:'twitter:card',content:'summary_large_image'},

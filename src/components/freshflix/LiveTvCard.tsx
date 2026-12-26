@@ -31,13 +31,13 @@ export function LiveTvShelf() {
       <div className="live-tv-shelf-heading">
         <div>
           <p><RadioTower aria-hidden="true" />Local television</p>
-          <h2 id="live-tv-shelf-title"><Link to="/freshflix/live" search={{ country: "UG" }} preload={false}>Ugandan TV Stations<ChevronRight aria-hidden="true" /></Link></h2>
+          <h2 id="live-tv-shelf-title"><Link to="/tv" search={{ country: "UG" }} preload={false}>Ugandan TV Stations<ChevronRight aria-hidden="true" /></Link></h2>
         </div>
-        <Link to="/freshflix/live" search={{ country: "UG" }} preload={false} className="live-tv-all-link">All {ugandaLiveTvChannels.length} Ugandan channels</Link>
+        <Link to="/tv" search={{ country: "UG" }} preload={false} className="live-tv-all-link">All {ugandaLiveTvChannels.length} Ugandan channels</Link>
       </div>
       <ScrollableShelf title="Ugandan TV Stations" className="live-tv-rail no-scrollbar">
         {ugandaLiveTvChannels.map(channel => (
-          <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
+          <Link key={channel.id} to="/tv" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
             <LiveTvArtwork channel={channel} />
             <h3>{channel.name}</h3>
             <p>{channel.region} Uganda · {channel.category}</p>
@@ -56,13 +56,13 @@ export function LiveTvGroupShelf({ group }: { group: LiveTvShelfGroup }) {
       <div className="live-tv-shelf-heading">
         <div>
           <p><RadioTower aria-hidden="true" />{group.eyebrow}</p>
-          <h2 id={headingId}><Link to="/freshflix/live" search={group.search} preload={false}>{group.title}<ChevronRight aria-hidden="true" /></Link></h2>
+          <h2 id={headingId}><Link to="/tv" search={group.search} preload={false}>{group.title}<ChevronRight aria-hidden="true" /></Link></h2>
         </div>
-        <Link to="/freshflix/live" search={group.search} preload={false} className="live-tv-all-link">See all</Link>
+        <Link to="/tv" search={group.search} preload={false} className="live-tv-all-link">See all</Link>
       </div>
       <ScrollableShelf title={group.title} className="live-tv-rail no-scrollbar">
         {group.channels.map(channel => (
-          <Link key={channel.id} to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
+          <Link key={channel.id} to="/tv" search={{ channel: channel.id }} preload={false} className="live-tv-card live-tv-rail-card" aria-label={`Watch ${channel.name} live`}>
             <LiveTvArtwork channel={channel} />
             <h3>{channel.name}</h3>
             <p>{channel.country} · {channel.category}</p>

@@ -37,13 +37,13 @@ export const Route = createFileRoute('/sitemap.xml')({
       if (path) entries.push({ path });
     }
     for (const group of educationGroups) {
-      const location = router.buildLocation({ to: '/freshflix/education/$slug', params: { slug: group.slug }, search: { q: '', page: 1 }, hash: '' });
-      const path = sitemapPathForLocation(router, location, '/freshflix/education/$slug');
+      const location = router.buildLocation({ to: '/tube/education/$slug', params: { slug: group.slug }, search: { q: '', page: 1 }, hash: '' });
+      const path = sitemapPathForLocation(router, { pathname: location.pathname, publicHref: location.pathname }, '/tube/education/$slug');
       if (path) entries.push({ path });
     }
     for (const video of educationalVideos) {
-      const location = router.buildLocation({ to: '/freshflix/lesson/$id', params: { id: video.id }, search: () => ({}), hash: '' });
-      const path = sitemapPathForLocation(router, location, '/freshflix/lesson/$id');
+      const location = router.buildLocation({ to: '/tube/lesson/$id', params: { id: video.id }, search: () => ({}), hash: '' });
+      const path = sitemapPathForLocation(router, location, '/tube/lesson/$id');
       if (path) entries.push({ path });
     }
     if (!entries.length) return new Response('No public pages included', { status: 404, headers: { 'Cache-Control': 'no-store' } });

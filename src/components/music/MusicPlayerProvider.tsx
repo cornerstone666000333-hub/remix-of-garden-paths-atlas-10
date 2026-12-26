@@ -298,7 +298,7 @@ export function GlobalMusicPlayer() {
  const [volumeOpen, setVolumeOpen] = useState(false);
  const expandRef = useRef<HTMLButtonElement>(null);
  // Outside Fresh Radio the player carries its own scope so radio styling still applies.
- const onRadio = useLocation({ select: location => location.pathname === '/radio' || location.pathname.startsWith('/radio/') });
+ const onRadio = useLocation({ select: location => /^\/(radio|music)(?:\/|$)/.test(location.pathname) });
  const [scope, setScope] = useState<HTMLDivElement | null>(null);
  const track = p.currentTrack;
  const features = playbackFeatures(track);
@@ -343,8 +343,8 @@ export function GlobalMusicPlayer() {
        {features.live ? <Radio className="now-playing-placeholder" aria-hidden="true" /> : <Music2 className="now-playing-placeholder" aria-hidden="true" />}{artwork}
       </div>
       <div className="now-playing-details">
-       <DialogTitle asChild><h1>{features.live ? track.title : <Link to="/radio/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} onClick={minimise}>{track.title}</Link>}</h1></DialogTitle>
-       <DialogDescription asChild><p>{features.live ? track.artist : <Link to="/radio/artist/$artistId" params={{ artistId: track.artistId }} onClick={minimise}>{track.artist}</Link>}</p></DialogDescription>
+       <DialogTitle asChild><h1>{features.live ? track.title : <Link to="/music/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} onClick={minimise}>{track.title}</Link>}</h1></DialogTitle>
+       <DialogDescription asChild><p>{features.live ? track.artist : <Link to="/music/artist/$artistId" params={{ artistId: track.artistId }} onClick={minimise}>{track.artist}</Link>}</p></DialogDescription>
        {features.live && <p className="radio-station-detail">{track.station?.language} · {track.station?.location}</p>}
        {p.isLoading && <PlayerLoadingStatus />}{p.error && <p role="alert" className="text-xs text-destructive">{p.error}</p>}
       </div>

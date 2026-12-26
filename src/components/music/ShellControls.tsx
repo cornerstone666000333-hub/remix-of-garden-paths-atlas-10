@@ -1,21 +1,21 @@
-import { readSectionTheme, syncSectionTheme } from '@/lib/theme';
+import { readSectionTheme, syncSectionTheme, type ThemeSection } from '@/lib/theme';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // Only a device preference is stored here; music and catalog data stay unchanged.
-export function ThemeToggle() {
+export function ThemeToggle({ section = 'radio' }: { section?: ThemeSection }) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   useLayoutEffect(() => {
-    const initial = readSectionTheme('radio');
+    const initial = readSectionTheme(section);
     setTheme(initial);
-    syncSectionTheme('radio', initial);
-  }, []);
+    syncSectionTheme(section, initial);
+  }, [section]);
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
-    syncSectionTheme('radio', next);
-    try { localStorage.setItem('ugatunes-theme', next); } catch { /* Optional preference persistence. */ }
+    syncSectionTheme(section, next);
+    try { localStorage.setItem(section === 'music' ? 'fresh-music-theme' : section === 'tv' ? 'fresh-tv-theme' : section === 'tube' ? 'freshtube-theme' : 'ugatunes-theme', next); } catch { /* Optional preference persistence. */ }
   };
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   return <Button variant="ghost" size="icon" className="library-install-control library-theme-control" onClick={toggle} aria-label={label} title={label}>

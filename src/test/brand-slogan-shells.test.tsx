@@ -59,7 +59,7 @@ describe('the app slogan in every section top bar', () => {
     render(<AppShell><p>radio page</p></AppShell>);
     const links = sloganLinks();
     expect(links.length).toBeGreaterThan(0);
-    for (const link of links) expect(link).toHaveAttribute('href', '/radio');
+    for (const link of links) expect(link).toHaveAttribute('href', '/music');
   });
 
   it('sits under the name in the Fresh TV bar', () => {

@@ -18,7 +18,7 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
   window.history.replaceState(null, '', '/');
   const history = createBrowserHistory({ window });
   history.push('/radio');
-  const router = createRouter({ routeTree: root.addChildren([home, radio]), history, isServer: false });
+  const router = createRouter({ routeTree: root.addChildren([home, radio, ...['music', 'tv', 'tube', 'freshflix', 'games'].map(path => createRoute({ staticData: { sitemap: false }, getParentRoute: () => root, path: `/${path}`, component: () => <p>{path}</p> }))]), history, isServer: false });
   render(<RouterProvider router={router} />);
   await waitFor(() => expect(router.state.location.pathname).toBe('/radio'));
   fireEvent.click(await screen.findByRole('button', { name: 'Start station' }));
@@ -35,5 +35,12 @@ it('Back minimises audio without navigating or replacing it; the next Back navig
   expect(vi.mocked(HTMLMediaElement.prototype.pause).mock.calls.length).toBe(pauses);
   act(() => history.back());
   await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+  for (const path of ['/music', '/tv', '/tube', '/freshflix', '/games', '/radio']) {
+    act(() => history.push(path));
+    await waitFor(() => expect(router.state.location.pathname).toBe(path));
+    expect(document.querySelector('audio')).toBe(audio);
+    expect(vi.mocked(HTMLMediaElement.prototype.load).mock.calls.length).toBe(loads);
+    expect(vi.mocked(HTMLMediaElement.prototype.pause).mock.calls.length).toBe(pauses);
+  }
   history.destroy();
 });

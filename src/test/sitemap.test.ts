@@ -78,3 +78,12 @@ describe('public library sitemap', () => {
     expect(githubPagesPaths()).toEqual(expect.arrayContaining(gamesLandingPaths()));
   });
 });
+it('lists educational collection canonical paths without default search parameters', () => {
+  const root = createRootRoute({ staticData: { sitemap: false } });
+  const collection = createRoute({ getParentRoute: () => root, path: 'tube/education/$slug', staticData: { sitemap: true }, validateSearch: () => ({ q: '', page: 1 }) });
+  const router = createRouter({ routeTree: root.addChildren([collection]) });
+  const location = router.buildLocation({ to: '/tube/education/$slug', params: { slug: 'all' }, search: { q: '', page: 1 } });
+  const path = sitemapPathForLocation(router, { pathname: location.pathname, publicHref: location.pathname }, '/tube/education/$slug');
+  expect(path).toBe('/tube/education/all');
+  expect(githubPagesPaths()).toContain(path);
+});

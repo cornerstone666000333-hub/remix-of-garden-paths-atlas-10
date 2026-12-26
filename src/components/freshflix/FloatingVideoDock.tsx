@@ -81,7 +81,7 @@ export function FloatingVideoDock() {
   };
   const changeChannel = (id: string) => {
     switchDockChannel(id);
-    if (!floating && !external) router.history.replace(`/freshflix/live?channel=${encodeURIComponent(id)}`);
+    if (!floating && !external) router.history.replace(`/tv?channel=${encodeURIComponent(id)}`);
   };
   return <>
     {external && createPortal(<div className="external-video-app-controls" role="region" aria-label="Picture in Picture playback">

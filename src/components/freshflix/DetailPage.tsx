@@ -247,7 +247,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         <div role="alert" className="absolute inset-0 z-[36] flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
           <p className="flex max-w-lg items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-primary" />
-            {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on Fresh TV." : "This trailer is not yet available on Fresh TV."}
+            {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on FreshFlix." : "This trailer is not yet available on FreshFlix."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button size="sm" variant="secondary" className="min-h-11" onClick={cancel}>

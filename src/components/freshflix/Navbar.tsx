@@ -8,7 +8,7 @@ import { QuickSearch } from "./QuickSearch";
 export function Navbar() {
   return (
     <WoodenTopBar fixed menu={<NavigationDrawer />}
-      brand={<Link to="/freshflix" aria-label="Fresh TV home" className="library-brand"><span>FRESH TV</span><BrandSlogan className="library-brand-caption" /></Link>}
+      brand={<Link to="/freshflix" aria-label="FreshFlix home" className="library-brand"><span>FRESHFLIX</span><BrandSlogan className="library-brand-caption" /></Link>}
       actions={<><QuickSearch /><ThemeToggle /></>} />
   );
 }

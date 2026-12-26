@@ -69,7 +69,7 @@ export async function toggleExternalVideoWindow() {
       if (copy instanceof HTMLLinkElement && style instanceof HTMLLinkElement) copy.href = style.href;
       external.document.head.append(copy);
     }
-    external.document.title = 'Fresh TV — Picture in Picture';
+    external.document.title = 'FreshFlix — Picture in Picture';
     anchor = document.createComment('persistent-video-home');
     element.before(anchor);
     pip = external;

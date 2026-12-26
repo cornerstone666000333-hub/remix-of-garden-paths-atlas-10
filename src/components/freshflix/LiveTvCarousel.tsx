@@ -57,7 +57,7 @@ export function LiveTvCarousel() {
                   <p className="live-tv-hero-location">{local ? `${channel.region} Uganda · ${channel.city}` : channel.country}</p>
                   <p className="live-tv-hero-language">{channel.language} · {channel.category}</p>
                   <p className="live-tv-hero-description">{local ? `Local stories, familiar voices. Watch ${channel.name} from ${channel.region.toLowerCase()} Uganda.` : `Watch ${channel.name} live from ${channel.country}.`}</p>
-                  <Link to="/freshflix/live" search={{ channel: channel.id }} preload={false} className="btn-primary"
+                  <Link to="/tv" search={{ channel: channel.id }} preload={false} className="btn-primary"
                     tabIndex={index === selectedIndex ? 0 : -1} aria-label={`Watch ${channel.name} live`}>
                     <Play className="h-4 w-4 fill-current" aria-hidden="true" />Watch live
                   </Link>

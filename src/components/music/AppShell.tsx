@@ -6,37 +6,36 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetClose } from '@/components/ui/sheet';
 import { ThemeToggle, BackToTop } from './ShellControls';
 import { SearchForm } from './CatalogUI';
-import { RadioQuickSearch } from './RadioQuickSearch';
+import { MusicQuickSearch } from './MusicQuickSearch';
 import { LiveBrand } from '@/components/shared/live-brand';
 import { BrandSlogan } from '@/components/shared/brand-slogan';
 import { SiteFooter } from '@/components/site-footer';
 import { WoodenTopBar } from '@/components/navigation/wooden-top-bar';
 import { SearchShortcut, useSearchShortcut } from '@/components/navigation/search-shortcut';
 
-function BrandText(){return <LiveBrand name="FRESH RADIO" />;}
+function BrandText(){return <LiveBrand name="FRESH MUSIC" />;}
 
 export function AppShell({children}:{children:ReactNode}) {
-  const navigate=useNavigate();const path=useLocation({select:l=>l.pathname.replace(/^\/radio(?=\/|$)/,'')||'/'});
+  const navigate=useNavigate();const path=useLocation({select:l=>l.pathname.replace(/^\/music(?=\/|$)/,'')||'/'});
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   useSearchShortcut(() => { setMenuOpen(false); setSearchOpen(true); });
-  const search=(q:string)=>{setSearchOpen(false);setMenuOpen(false);void navigate({to:'/radio/search',search:{q,page:1}});};
+  const search=(q:string)=>{setSearchOpen(false);setMenuOpen(false);void navigate({to:'/music/search',search:{q,page:1}});};
   useEffect(()=>{setSearchOpen(false);setMenuOpen(false);},[path]);
   return <><WoodenTopBar menu={
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="library-icon-control" aria-label="Open navigation menu" title="Open navigation menu"><Menu /></Button></SheetTrigger>
       <SheetContent side="left" className="side-navigation" aria-describedby={undefined}>
-        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/radio" className="brand side-brand" aria-label="Fresh Radio home"><span className="brand-text"><BrandText/><BrandSlogan className="brand-tagline" /></span></Link></SheetClose></SheetTitle>
+        <SheetTitle className="side-brand-title"><SheetClose asChild><Link to="/music" className="brand side-brand" aria-label="Fresh Music home"><span className="brand-text"><BrandText/><BrandSlogan className="brand-tagline" /></span></Link></SheetClose></SheetTitle>
         <div className="side-search"><SearchForm value="" onSearch={search}/></div>
         <nav aria-label="Side navigation" className="side-links">
           <h3 className="side-section-title">Explore music</h3>
-          <SheetClose asChild><Button asChild variant="ghost" className={path==='/'?'side-link active':'side-link'}><Link to="/radio" aria-current={path==='/'?'page':undefined}><Home />Home</Link></Button></SheetClose>
-          <SheetClose asChild><Button asChild variant="ghost" className={path==='/live'?'side-link active':'side-link'}><Link to="/radio/live" aria-current={path==='/live'?'page':undefined}><Radio />Live radios</Link></Button></SheetClose>
-          <SheetClose asChild><Button asChild variant="ghost" className={path.startsWith('/artist')?'side-link active':'side-link'}><Link to="/radio/artists" search={{letter:'All',q:'',page:1}} aria-current={path.startsWith('/artist')?'page':undefined}><Users />Artists</Link></Button></SheetClose>
-          <SheetClose asChild><Button asChild variant="ghost" className={path==='/search'?'side-link active':'side-link'}><Link to="/radio/search" search={{q:'',page:1}} aria-current={path==='/search'?'page':undefined}><Search />Search</Link></Button></SheetClose>
-          <SheetClose asChild><Button asChild variant="ghost" className={path==='/top-100'?'side-link active':'side-link'}><Link to="/radio/top-100" search={{page:1}} aria-current={path==='/top-100'?'page':undefined}><Trophy />Top 100</Link></Button></SheetClose>
-          <SheetClose asChild><Button asChild variant="ghost" className="side-link"><Link to="/radio" hash="explore"><Compass />Discover</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path==='/'?'side-link active':'side-link'}><Link to="/music" aria-current={path==='/'?'page':undefined}><Home />Home</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path.startsWith('/artist')?'side-link active':'side-link'}><Link to="/music/artists" search={{letter:'All',q:'',page:1}} aria-current={path.startsWith('/artist')?'page':undefined}><Users />Artists</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path==='/search'?'side-link active':'side-link'}><Link to="/music/search" search={{q:'',page:1}} aria-current={path==='/search'?'page':undefined}><Search />Search</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className={path==='/top-100'?'side-link active':'side-link'}><Link to="/music/top-100" search={{page:1}} aria-current={path==='/top-100'?'page':undefined}><Trophy />Top 100</Link></Button></SheetClose>
+          <SheetClose asChild><Button asChild variant="ghost" className="side-link"><Link to="/music" hash="explore"><Compass />Discover</Link></Button></SheetClose>
           <h3 className="side-section-title side-section-divider">Genres & collections</h3>
           {[
             {id:'lugaflow',title:'Lugaflow essentials',icon:Mic2},
@@ -52,21 +51,21 @@ export function AppShell({children}:{children:ReactNode}) {
             {id:'dj-gospel',title:'Gospel',icon:Heart},
             {id:'christmas',title:'Christmas',icon:Sparkles},
             {id:'mixes',title:'Mixes',icon:Radio},
-          ].map(({id,title,icon:Icon})=><SheetClose asChild key={id}><Button asChild variant="ghost" className={path===`/mix/${id}`?'side-link active':'side-link'}><Link to="/radio/mix/$mixId" params={{mixId:id}} search={{page:1}} aria-current={path===`/mix/${id}`?'page':undefined}><Icon />{title}</Link></Button></SheetClose>)}
-          <h3 className="side-section-title side-section-divider">Fresh Teacher’s Radio</h3>
+          ].map(({id,title,icon:Icon})=><SheetClose asChild key={id}><Button asChild variant="ghost" className={path===`/mix/${id}`?'side-link active':'side-link'}><Link to="/music/mix/$mixId" params={{mixId:id}} search={{page:1}} aria-current={path===`/mix/${id}`?'page':undefined}><Icon />{title}</Link></Button></SheetClose>)}
+          <h3 className="side-section-title side-section-divider">Fresh Teacher’s Music</h3>
           {[
             {id:'school-music',title:'School Music',icon:GraduationCap},
             {id:'binyanyanyanya',title:'Binyanyanyanya',icon:MicVocal},
             {id:'other-mixes',title:'Fresh Teacher Mixes',icon:CassetteTape},
-          ].map(({id,title,icon:Icon})=><SheetClose asChild key={id}><Button asChild variant="ghost" className={path===`/mix/${id}`?'side-link active':'side-link'}><Link to="/radio/mix/$mixId" params={{mixId:id}} search={{page:1}} aria-current={path===`/mix/${id}`?'page':undefined}><Icon />{title}</Link></Button></SheetClose>)}
+          ].map(({id,title,icon:Icon})=><SheetClose asChild key={id}><Button asChild variant="ghost" className={path===`/mix/${id}`?'side-link active':'side-link'}><Link to="/music/mix/$mixId" params={{mixId:id}} search={{page:1}} aria-current={path===`/mix/${id}`?'page':undefined}><Icon />{title}</Link></Button></SheetClose>)}
         </nav>
-        <footer className="side-footer"><p>Tuliku, Kwetuli</p><nav aria-label="Side menu information"><SheetClose asChild><Link to="/radio/about">About</Link></SheetClose><SheetClose asChild><Link to="/radio/privacy">Privacy</Link></SheetClose><SheetClose asChild><Link to="/radio/terms">Terms</Link></SheetClose><SheetClose asChild><Link to="/radio/copyright">Copyright</Link></SheetClose></nav></footer>
+        <footer className="side-footer"><p>Tuliku, Kwetuli</p><nav aria-label="Side menu information"><SheetClose asChild><Link to="/music/about">About</Link></SheetClose><SheetClose asChild><Link to="/music/privacy">Privacy</Link></SheetClose><SheetClose asChild><Link to="/music/terms">Terms</Link></SheetClose><SheetClose asChild><Link to="/music/copyright">Copyright</Link></SheetClose></nav></footer>
       </SheetContent>
     </Sheet>
-    } brand={<Link to="/radio" aria-label="Fresh Radio home" className="library-brand"><span>FRESH RADIO</span><BrandSlogan className="library-brand-caption" /></Link>} actions={<>
+    } brand={<Link to="/music" aria-label="Fresh Music home" className="library-brand"><span>FRESH MUSIC</span><BrandSlogan className="library-brand-caption" /></Link>} actions={<>
     <Button ref={searchTrigger} variant="ghost" size="icon" className="library-icon-control library-search-control" aria-label="Open search" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} title="Search (Ctrl K / ⌘ K)" onClick={()=>setSearchOpen(true)}><Search/><SearchShortcut /></Button>
-    <ThemeToggle />
+    <ThemeToggle section="music" />
   </>} />
-  <RadioQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} />
-  <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
+  <MusicQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} />
+  <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Music. All rights reserved." quickLinks={[{ to: '/music', label: 'Home' }, { to: '/music/about', label: 'About Us' }, { to: '/music/artists', label: 'Artists' }]} legalLinks={[{ to: '/music/terms', label: 'Terms of Use' }, { to: '/music/privacy', label: 'Privacy Policy' }, { to: '/music/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
 }

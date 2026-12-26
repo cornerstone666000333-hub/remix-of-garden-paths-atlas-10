@@ -12,9 +12,9 @@ export const Route = createFileRoute("/freshflix")({
   head: () => ({
     meta: [
       { name: "theme-color", content: "#171719" },
-      { name: "application-name", content: "Fresh TV" },
-      { name: "apple-mobile-web-app-title", content: "Fresh TV" },
-      { name: "author", content: "Fresh TV" },
+      { name: "application-name", content: "FreshFlix" },
+      { name: "apple-mobile-web-app-title", content: "FreshFlix" },
+      { name: "author", content: "FreshFlix" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -46,7 +46,7 @@ function FreshflixLayout() {
         <AdditionalPageAd />
       </main>
       <SiteFooter
-        owner="Fresh TV. All rights reserved."
+        owner="FreshFlix. All rights reserved."
         quickLinks={[{ to: "/freshflix", label: "Home" }, { to: "/freshflix/about", label: "About Us" }, { to: "/freshflix/disclaimer", label: "Disclaimer" }]}
         legalLinks={[{ to: "/freshflix/terms", label: "Terms of Service" }, { to: "/freshflix/privacy", label: "Privacy Policy" }, { to: "/freshflix/dmca", label: "DMCA / Copyright" }]}
       />

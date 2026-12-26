@@ -1,7 +1,7 @@
 {
   "name": "Fresh App",
   "short_name": "Fresh App",
-  "description": "Fresh Teacher's Platform — lesson notes, schemes of work and past papers, plus Fresh TV movies and Fresh Radio.",
+  "description": "Fresh Teacher's Platform — lesson notes, schemes of work and past papers, plus movies, live radio, live TV, songs, educational videos and games.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -13,9 +13,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Fresh TV",
-      "short_name": "Fresh TV",
-      "description": "Translated movies, series and live TV",
+      "name": "FreshFlix",
+      "short_name": "FreshFlix",
+      "description": "Movies and translated series",
       "url": "/freshflix",
       "icons": [
         {
@@ -28,7 +28,7 @@
     {
       "name": "Fresh Radio",
       "short_name": "Fresh Radio",
-      "description": "Music and live radio stations",
+      "description": "Live radio stations",
       "url": "/radio",
       "icons": [
         {

@@ -14,13 +14,17 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as EntertainmentRouteImport } from './routes/entertainment'
 import { Route as FreshflixRouteImport } from './routes/freshflix'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as MusicRouteImport } from './routes/music'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RadioRouteImport } from './routes/radio'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TubeRouteImport } from './routes/tube'
+import { Route as TvRouteImport } from './routes/tv'
 import { Route as DocSlugRouteImport } from './routes/doc.$slug'
 import { Route as FreshflixIndexRouteImport } from './routes/freshflix.index'
 import { Route as FreshflixAboutRouteImport } from './routes/freshflix.about'
@@ -35,6 +39,17 @@ import { Route as FreshflixWatchlistRouteImport } from './routes/freshflix.watch
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesHistoryRouteImport } from './routes/games.history'
 import { Route as MoreRepoRouteImport } from './routes/more.$repo'
+import { Route as MusicIndexRouteImport } from './routes/music.index'
+import { Route as MusicAboutRouteImport } from './routes/music.about'
+import { Route as MusicArtistsRouteImport } from './routes/music.artists'
+import { Route as MusicCopyrightRouteImport } from './routes/music.copyright'
+import { Route as MusicDiscoverRouteImport } from './routes/music.discover'
+import { Route as MusicEddykenzoRouteImport } from './routes/music.eddykenzo'
+import { Route as MusicPrivacyRouteImport } from './routes/music.privacy'
+import { Route as MusicSearchRouteImport } from './routes/music.search'
+import { Route as MusicTermsRouteImport } from './routes/music.terms'
+import { Route as MusicTop100RouteImport } from './routes/music.top-100'
+import { Route as MusicTop10RouteImport } from './routes/music.top10'
 import { Route as NewDocumentsCategoryRouteImport } from './routes/new-documents.$category'
 import { Route as RadioIndexRouteImport } from './routes/radio.index'
 import { Route as RadioAboutRouteImport } from './routes/radio.about'
@@ -48,6 +63,14 @@ import { Route as RadioSearchRouteImport } from './routes/radio.search'
 import { Route as RadioTermsRouteImport } from './routes/radio.terms'
 import { Route as RadioTop100RouteImport } from './routes/radio.top-100'
 import { Route as RadioTop10RouteImport } from './routes/radio.top10'
+import { Route as TubeIndexRouteImport } from './routes/tube.index'
+import { Route as TubeAboutRouteImport } from './routes/tube.about'
+import { Route as TubePrivacyRouteImport } from './routes/tube.privacy'
+import { Route as TubeTermsRouteImport } from './routes/tube.terms'
+import { Route as TvIndexRouteImport } from './routes/tv.index'
+import { Route as TvAboutRouteImport } from './routes/tv.about'
+import { Route as TvPrivacyRouteImport } from './routes/tv.privacy'
+import { Route as TvTermsRouteImport } from './routes/tv.terms'
 import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
 import { Route as ApiPublicTestDocumentRouteImport } from './routes/api/public/test-document'
 import { Route as FreshflixCategorySlugRouteImport } from './routes/freshflix.category.$slug'
@@ -59,11 +82,18 @@ import { Route as GamesCategorySlugRouteImport } from './routes/games.category.$
 import { Route as GamesGameSlugRouteImport } from './routes/games.game.$slug'
 import { Route as GamesTagsChristmasRouteImport } from './routes/games.tags.christmas'
 import { Route as GamesTagsWinterRouteImport } from './routes/games.tags.winter'
+import { Route as MusicArtistArtistIdRouteImport } from './routes/music.artist.$artistId'
+import { Route as MusicGenresKadongoKamuRouteImport } from './routes/music.genres_.kadongo-kamu'
+import { Route as MusicMixMixIdRouteImport } from './routes/music.mix.$mixId'
 import { Route as RadioArtistArtistIdRouteImport } from './routes/radio.artist.$artistId'
 import { Route as RadioGenresKadongoKamuRouteImport } from './routes/radio.genres_.kadongo-kamu'
 import { Route as RadioMixMixIdRouteImport } from './routes/radio.mix.$mixId'
+import { Route as RadioStationStationIdRouteImport } from './routes/radio.station.$stationId'
+import { Route as TubeEducationSlugRouteImport } from './routes/tube.education.$slug'
+import { Route as TubeLessonIdRouteImport } from './routes/tube.lesson.$id'
 import { Route as ApiPublicSongFileNameRouteImport } from './routes/api.public.song-file.$name'
 import { Route as ApiPublicTestDocumentNameRouteImport } from './routes/api/public/test-document_.$name'
+import { Route as MusicSongArtistIdSongIdRouteImport } from './routes/music.song.$artistId.$songId'
 import { Route as RadioSongArtistIdSongIdRouteImport } from './routes/radio.song.$artistId.$songId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -91,6 +121,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
   path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EntertainmentRoute = EntertainmentRouteImport.update({
+  id: '/entertainment',
+  path: '/entertainment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FreshflixRoute = FreshflixRouteImport.update({
   id: '/freshflix',
   path: '/freshflix',
@@ -99,6 +134,11 @@ const FreshflixRoute = FreshflixRouteImport.update({
 const GamesRoute = GamesRouteImport.update({
   id: '/games',
   path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicRoute = MusicRouteImport.update({
+  id: '/music',
+  path: '/music',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -124,6 +164,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TubeRoute = TubeRouteImport.update({
+  id: '/tube',
+  path: '/tube',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvRoute = TvRouteImport.update({
+  id: '/tv',
+  path: '/tv',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocSlugRoute = DocSlugRouteImport.update({
@@ -196,6 +246,61 @@ const MoreRepoRoute = MoreRepoRouteImport.update({
   path: '/more/$repo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MusicIndexRoute = MusicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicAboutRoute = MusicAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicArtistsRoute = MusicArtistsRouteImport.update({
+  id: '/artists',
+  path: '/artists',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicCopyrightRoute = MusicCopyrightRouteImport.update({
+  id: '/copyright',
+  path: '/copyright',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicDiscoverRoute = MusicDiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicEddykenzoRoute = MusicEddykenzoRouteImport.update({
+  id: '/eddykenzo',
+  path: '/eddykenzo',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicPrivacyRoute = MusicPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicSearchRoute = MusicSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicTermsRoute = MusicTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicTop100Route = MusicTop100RouteImport.update({
+  id: '/top-100',
+  path: '/top-100',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicTop10Route = MusicTop10RouteImport.update({
+  id: '/top10',
+  path: '/top10',
+  getParentRoute: () => MusicRoute,
+} as any)
 const NewDocumentsCategoryRoute = NewDocumentsCategoryRouteImport.update({
   id: '/new-documents/$category',
   path: '/new-documents/$category',
@@ -261,6 +366,46 @@ const RadioTop10Route = RadioTop10RouteImport.update({
   path: '/top10',
   getParentRoute: () => RadioRoute,
 } as any)
+const TubeIndexRoute = TubeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TubeRoute,
+} as any)
+const TubeAboutRoute = TubeAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => TubeRoute,
+} as any)
+const TubePrivacyRoute = TubePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => TubeRoute,
+} as any)
+const TubeTermsRoute = TubeTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => TubeRoute,
+} as any)
+const TvIndexRoute = TvIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TvRoute,
+} as any)
+const TvAboutRoute = TvAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => TvRoute,
+} as any)
+const TvPrivacyRoute = TvPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => TvRoute,
+} as any)
+const TvTermsRoute = TvTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => TvRoute,
+} as any)
 const ApiPublicMovieDataRoute = ApiPublicMovieDataRouteImport.update({
   id: '/api/public/movie-data',
   path: '/api/public/movie-data',
@@ -316,6 +461,21 @@ const GamesTagsWinterRoute = GamesTagsWinterRouteImport.update({
   path: '/tags/winter',
   getParentRoute: () => GamesRoute,
 } as any)
+const MusicArtistArtistIdRoute = MusicArtistArtistIdRouteImport.update({
+  id: '/artist/$artistId',
+  path: '/artist/$artistId',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicGenresKadongoKamuRoute = MusicGenresKadongoKamuRouteImport.update({
+  id: '/genres_/kadongo-kamu',
+  path: '/genres/kadongo-kamu',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicMixMixIdRoute = MusicMixMixIdRouteImport.update({
+  id: '/mix/$mixId',
+  path: '/mix/$mixId',
+  getParentRoute: () => MusicRoute,
+} as any)
 const RadioArtistArtistIdRoute = RadioArtistArtistIdRouteImport.update({
   id: '/artist/$artistId',
   path: '/artist/$artistId',
@@ -331,6 +491,21 @@ const RadioMixMixIdRoute = RadioMixMixIdRouteImport.update({
   path: '/mix/$mixId',
   getParentRoute: () => RadioRoute,
 } as any)
+const RadioStationStationIdRoute = RadioStationStationIdRouteImport.update({
+  id: '/station/$stationId',
+  path: '/station/$stationId',
+  getParentRoute: () => RadioRoute,
+} as any)
+const TubeEducationSlugRoute = TubeEducationSlugRouteImport.update({
+  id: '/education/$slug',
+  path: '/education/$slug',
+  getParentRoute: () => TubeRoute,
+} as any)
+const TubeLessonIdRoute = TubeLessonIdRouteImport.update({
+  id: '/lesson/$id',
+  path: '/lesson/$id',
+  getParentRoute: () => TubeRoute,
+} as any)
 const ApiPublicSongFileNameRoute = ApiPublicSongFileNameRouteImport.update({
   id: '/api/public/song-file/$name',
   path: '/api/public/song-file/$name',
@@ -342,6 +517,11 @@ const ApiPublicTestDocumentNameRoute =
     path: '/api/public/test-document/$name',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MusicSongArtistIdSongIdRoute = MusicSongArtistIdSongIdRouteImport.update({
+  id: '/song/$artistId/$songId',
+  path: '/song/$artistId/$songId',
+  getParentRoute: () => MusicRoute,
+} as any)
 const RadioSongArtistIdSongIdRoute = RadioSongArtistIdSongIdRouteImport.update({
   id: '/song/$artistId/$songId',
   path: '/song/$artistId/$songId',
@@ -354,13 +534,17 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
+  '/music': typeof MusicRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/radio': typeof RadioRouteWithChildren
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/tube': typeof TubeRouteWithChildren
+  '/tv': typeof TvRouteWithChildren
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -373,6 +557,16 @@ export interface FileRoutesByFullPath {
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/games/history': typeof GamesHistoryRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/music/about': typeof MusicAboutRoute
+  '/music/artists': typeof MusicArtistsRoute
+  '/music/copyright': typeof MusicCopyrightRoute
+  '/music/discover': typeof MusicDiscoverRoute
+  '/music/eddykenzo': typeof MusicEddykenzoRoute
+  '/music/privacy': typeof MusicPrivacyRoute
+  '/music/search': typeof MusicSearchRoute
+  '/music/terms': typeof MusicTermsRoute
+  '/music/top-100': typeof MusicTop100Route
+  '/music/top10': typeof MusicTop10Route
   '/new-documents/$category': typeof NewDocumentsCategoryRoute
   '/radio/about': typeof RadioAboutRoute
   '/radio/artists': typeof RadioArtistsRoute
@@ -385,9 +579,18 @@ export interface FileRoutesByFullPath {
   '/radio/terms': typeof RadioTermsRoute
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
+  '/tube/about': typeof TubeAboutRoute
+  '/tube/privacy': typeof TubePrivacyRoute
+  '/tube/terms': typeof TubeTermsRoute
+  '/tv/about': typeof TvAboutRoute
+  '/tv/privacy': typeof TvPrivacyRoute
+  '/tv/terms': typeof TvTermsRoute
   '/freshflix/': typeof FreshflixIndexRoute
   '/games/': typeof GamesIndexRoute
+  '/music/': typeof MusicIndexRoute
   '/radio/': typeof RadioIndexRoute
+  '/tube/': typeof TubeIndexRoute
+  '/tv/': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
@@ -399,11 +602,18 @@ export interface FileRoutesByFullPath {
   '/games/game/$slug': typeof GamesGameSlugRoute
   '/games/tags/christmas': typeof GamesTagsChristmasRoute
   '/games/tags/winter': typeof GamesTagsWinterRoute
+  '/music/artist/$artistId': typeof MusicArtistArtistIdRoute
+  '/music/genres/kadongo-kamu': typeof MusicGenresKadongoKamuRoute
+  '/music/mix/$mixId': typeof MusicMixMixIdRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/radio/station/$stationId': typeof RadioStationStationIdRoute
+  '/tube/education/$slug': typeof TubeEducationSlugRoute
+  '/tube/lesson/$id': typeof TubeLessonIdRoute
   '/api/public/song-file/$name': typeof ApiPublicSongFileNameRoute
   '/api/public/test-document/$name': typeof ApiPublicTestDocumentNameRoute
+  '/music/song/$artistId/$songId': typeof MusicSongArtistIdSongIdRoute
   '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
 export interface FileRoutesByTo {
@@ -412,6 +622,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/entertainment': typeof EntertainmentRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -428,6 +639,16 @@ export interface FileRoutesByTo {
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/games/history': typeof GamesHistoryRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/music/about': typeof MusicAboutRoute
+  '/music/artists': typeof MusicArtistsRoute
+  '/music/copyright': typeof MusicCopyrightRoute
+  '/music/discover': typeof MusicDiscoverRoute
+  '/music/eddykenzo': typeof MusicEddykenzoRoute
+  '/music/privacy': typeof MusicPrivacyRoute
+  '/music/search': typeof MusicSearchRoute
+  '/music/terms': typeof MusicTermsRoute
+  '/music/top-100': typeof MusicTop100Route
+  '/music/top10': typeof MusicTop10Route
   '/new-documents/$category': typeof NewDocumentsCategoryRoute
   '/radio/about': typeof RadioAboutRoute
   '/radio/artists': typeof RadioArtistsRoute
@@ -440,9 +661,18 @@ export interface FileRoutesByTo {
   '/radio/terms': typeof RadioTermsRoute
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
+  '/tube/about': typeof TubeAboutRoute
+  '/tube/privacy': typeof TubePrivacyRoute
+  '/tube/terms': typeof TubeTermsRoute
+  '/tv/about': typeof TvAboutRoute
+  '/tv/privacy': typeof TvPrivacyRoute
+  '/tv/terms': typeof TvTermsRoute
   '/freshflix': typeof FreshflixIndexRoute
   '/games': typeof GamesIndexRoute
+  '/music': typeof MusicIndexRoute
   '/radio': typeof RadioIndexRoute
+  '/tube': typeof TubeIndexRoute
+  '/tv': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
@@ -454,11 +684,18 @@ export interface FileRoutesByTo {
   '/games/game/$slug': typeof GamesGameSlugRoute
   '/games/tags/christmas': typeof GamesTagsChristmasRoute
   '/games/tags/winter': typeof GamesTagsWinterRoute
+  '/music/artist/$artistId': typeof MusicArtistArtistIdRoute
+  '/music/genres/kadongo-kamu': typeof MusicGenresKadongoKamuRoute
+  '/music/mix/$mixId': typeof MusicMixMixIdRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/radio/station/$stationId': typeof RadioStationStationIdRoute
+  '/tube/education/$slug': typeof TubeEducationSlugRoute
+  '/tube/lesson/$id': typeof TubeLessonIdRoute
   '/api/public/song-file/$name': typeof ApiPublicSongFileNameRoute
   '/api/public/test-document/$name': typeof ApiPublicTestDocumentNameRoute
+  '/music/song/$artistId/$songId': typeof MusicSongArtistIdSongIdRoute
   '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
 export interface FileRoutesById {
@@ -468,13 +705,17 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
+  '/music': typeof MusicRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/radio': typeof RadioRouteWithChildren
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/tube': typeof TubeRouteWithChildren
+  '/tv': typeof TvRouteWithChildren
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -487,6 +728,16 @@ export interface FileRoutesById {
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
   '/games/history': typeof GamesHistoryRoute
   '/more/$repo': typeof MoreRepoRoute
+  '/music/about': typeof MusicAboutRoute
+  '/music/artists': typeof MusicArtistsRoute
+  '/music/copyright': typeof MusicCopyrightRoute
+  '/music/discover': typeof MusicDiscoverRoute
+  '/music/eddykenzo': typeof MusicEddykenzoRoute
+  '/music/privacy': typeof MusicPrivacyRoute
+  '/music/search': typeof MusicSearchRoute
+  '/music/terms': typeof MusicTermsRoute
+  '/music/top-100': typeof MusicTop100Route
+  '/music/top10': typeof MusicTop10Route
   '/new-documents/$category': typeof NewDocumentsCategoryRoute
   '/radio/about': typeof RadioAboutRoute
   '/radio/artists': typeof RadioArtistsRoute
@@ -499,9 +750,18 @@ export interface FileRoutesById {
   '/radio/terms': typeof RadioTermsRoute
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
+  '/tube/about': typeof TubeAboutRoute
+  '/tube/privacy': typeof TubePrivacyRoute
+  '/tube/terms': typeof TubeTermsRoute
+  '/tv/about': typeof TvAboutRoute
+  '/tv/privacy': typeof TvPrivacyRoute
+  '/tv/terms': typeof TvTermsRoute
   '/freshflix/': typeof FreshflixIndexRoute
   '/games/': typeof GamesIndexRoute
+  '/music/': typeof MusicIndexRoute
   '/radio/': typeof RadioIndexRoute
+  '/tube/': typeof TubeIndexRoute
+  '/tv/': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
@@ -513,11 +773,18 @@ export interface FileRoutesById {
   '/games/game/$slug': typeof GamesGameSlugRoute
   '/games/tags/christmas': typeof GamesTagsChristmasRoute
   '/games/tags/winter': typeof GamesTagsWinterRoute
+  '/music/artist/$artistId': typeof MusicArtistArtistIdRoute
+  '/music/genres_/kadongo-kamu': typeof MusicGenresKadongoKamuRoute
+  '/music/mix/$mixId': typeof MusicMixMixIdRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
   '/radio/genres_/kadongo-kamu': typeof RadioGenresKadongoKamuRoute
   '/radio/mix/$mixId': typeof RadioMixMixIdRoute
+  '/radio/station/$stationId': typeof RadioStationStationIdRoute
+  '/tube/education/$slug': typeof TubeEducationSlugRoute
+  '/tube/lesson/$id': typeof TubeLessonIdRoute
   '/api/public/song-file/$name': typeof ApiPublicSongFileNameRoute
   '/api/public/test-document_/$name': typeof ApiPublicTestDocumentNameRoute
+  '/music/song/$artistId/$songId': typeof MusicSongArtistIdSongIdRoute
   '/radio/song/$artistId/$songId': typeof RadioSongArtistIdSongIdRoute
 }
 export interface FileRouteTypes {
@@ -528,13 +795,17 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/entertainment'
     | '/freshflix'
     | '/games'
+    | '/music'
     | '/privacy'
     | '/radio'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/tube'
+    | '/tv'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -547,6 +818,16 @@ export interface FileRouteTypes {
     | '/freshflix/watchlist'
     | '/games/history'
     | '/more/$repo'
+    | '/music/about'
+    | '/music/artists'
+    | '/music/copyright'
+    | '/music/discover'
+    | '/music/eddykenzo'
+    | '/music/privacy'
+    | '/music/search'
+    | '/music/terms'
+    | '/music/top-100'
+    | '/music/top10'
     | '/new-documents/$category'
     | '/radio/about'
     | '/radio/artists'
@@ -559,9 +840,18 @@ export interface FileRouteTypes {
     | '/radio/terms'
     | '/radio/top-100'
     | '/radio/top10'
+    | '/tube/about'
+    | '/tube/privacy'
+    | '/tube/terms'
+    | '/tv/about'
+    | '/tv/privacy'
+    | '/tv/terms'
     | '/freshflix/'
     | '/games/'
+    | '/music/'
     | '/radio/'
+    | '/tube/'
+    | '/tv/'
     | '/api/public/movie-data'
     | '/api/public/test-document'
     | '/freshflix/category/$slug'
@@ -573,11 +863,18 @@ export interface FileRouteTypes {
     | '/games/game/$slug'
     | '/games/tags/christmas'
     | '/games/tags/winter'
+    | '/music/artist/$artistId'
+    | '/music/genres/kadongo-kamu'
+    | '/music/mix/$mixId'
     | '/radio/artist/$artistId'
     | '/radio/genres/kadongo-kamu'
     | '/radio/mix/$mixId'
+    | '/radio/station/$stationId'
+    | '/tube/education/$slug'
+    | '/tube/lesson/$id'
     | '/api/public/song-file/$name'
     | '/api/public/test-document/$name'
+    | '/music/song/$artistId/$songId'
     | '/radio/song/$artistId/$songId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -586,6 +883,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/entertainment'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
@@ -602,6 +900,16 @@ export interface FileRouteTypes {
     | '/freshflix/watchlist'
     | '/games/history'
     | '/more/$repo'
+    | '/music/about'
+    | '/music/artists'
+    | '/music/copyright'
+    | '/music/discover'
+    | '/music/eddykenzo'
+    | '/music/privacy'
+    | '/music/search'
+    | '/music/terms'
+    | '/music/top-100'
+    | '/music/top10'
     | '/new-documents/$category'
     | '/radio/about'
     | '/radio/artists'
@@ -614,9 +922,18 @@ export interface FileRouteTypes {
     | '/radio/terms'
     | '/radio/top-100'
     | '/radio/top10'
+    | '/tube/about'
+    | '/tube/privacy'
+    | '/tube/terms'
+    | '/tv/about'
+    | '/tv/privacy'
+    | '/tv/terms'
     | '/freshflix'
     | '/games'
+    | '/music'
     | '/radio'
+    | '/tube'
+    | '/tv'
     | '/api/public/movie-data'
     | '/api/public/test-document'
     | '/freshflix/category/$slug'
@@ -628,11 +945,18 @@ export interface FileRouteTypes {
     | '/games/game/$slug'
     | '/games/tags/christmas'
     | '/games/tags/winter'
+    | '/music/artist/$artistId'
+    | '/music/genres/kadongo-kamu'
+    | '/music/mix/$mixId'
     | '/radio/artist/$artistId'
     | '/radio/genres/kadongo-kamu'
     | '/radio/mix/$mixId'
+    | '/radio/station/$stationId'
+    | '/tube/education/$slug'
+    | '/tube/lesson/$id'
     | '/api/public/song-file/$name'
     | '/api/public/test-document/$name'
+    | '/music/song/$artistId/$songId'
     | '/radio/song/$artistId/$songId'
   id:
     | '__root__'
@@ -641,13 +965,17 @@ export interface FileRouteTypes {
     | '/about'
     | '/cookies'
     | '/disclaimer'
+    | '/entertainment'
     | '/freshflix'
     | '/games'
+    | '/music'
     | '/privacy'
     | '/radio'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/tube'
+    | '/tv'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -660,6 +988,16 @@ export interface FileRouteTypes {
     | '/freshflix/watchlist'
     | '/games/history'
     | '/more/$repo'
+    | '/music/about'
+    | '/music/artists'
+    | '/music/copyright'
+    | '/music/discover'
+    | '/music/eddykenzo'
+    | '/music/privacy'
+    | '/music/search'
+    | '/music/terms'
+    | '/music/top-100'
+    | '/music/top10'
     | '/new-documents/$category'
     | '/radio/about'
     | '/radio/artists'
@@ -672,9 +1010,18 @@ export interface FileRouteTypes {
     | '/radio/terms'
     | '/radio/top-100'
     | '/radio/top10'
+    | '/tube/about'
+    | '/tube/privacy'
+    | '/tube/terms'
+    | '/tv/about'
+    | '/tv/privacy'
+    | '/tv/terms'
     | '/freshflix/'
     | '/games/'
+    | '/music/'
     | '/radio/'
+    | '/tube/'
+    | '/tv/'
     | '/api/public/movie-data'
     | '/api/public/test-document'
     | '/freshflix/category/$slug'
@@ -686,11 +1033,18 @@ export interface FileRouteTypes {
     | '/games/game/$slug'
     | '/games/tags/christmas'
     | '/games/tags/winter'
+    | '/music/artist/$artistId'
+    | '/music/genres_/kadongo-kamu'
+    | '/music/mix/$mixId'
     | '/radio/artist/$artistId'
     | '/radio/genres_/kadongo-kamu'
     | '/radio/mix/$mixId'
+    | '/radio/station/$stationId'
+    | '/tube/education/$slug'
+    | '/tube/lesson/$id'
     | '/api/public/song-file/$name'
     | '/api/public/test-document_/$name'
+    | '/music/song/$artistId/$songId'
     | '/radio/song/$artistId/$songId'
   fileRoutesById: FileRoutesById
 }
@@ -700,13 +1054,17 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CookiesRoute: typeof CookiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  EntertainmentRoute: typeof EntertainmentRoute
   FreshflixRoute: typeof FreshflixRouteWithChildren
   GamesRoute: typeof GamesRouteWithChildren
+  MusicRoute: typeof MusicRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   RadioRoute: typeof RadioRouteWithChildren
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  TubeRoute: typeof TubeRouteWithChildren
+  TvRoute: typeof TvRouteWithChildren
   DocSlugRoute: typeof DocSlugRoute
   MoreRepoRoute: typeof MoreRepoRoute
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
@@ -753,6 +1111,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/entertainment': {
+      id: '/entertainment'
+      path: '/entertainment'
+      fullPath: '/entertainment'
+      preLoaderRoute: typeof EntertainmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/freshflix': {
       id: '/freshflix'
       path: '/freshflix'
@@ -765,6 +1130,13 @@ declare module '@tanstack/react-router' {
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music': {
+      id: '/music'
+      path: '/music'
+      fullPath: '/music'
+      preLoaderRoute: typeof MusicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -800,6 +1172,20 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tube': {
+      id: '/tube'
+      path: '/tube'
+      fullPath: '/tube'
+      preLoaderRoute: typeof TubeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv': {
+      id: '/tv'
+      path: '/tv'
+      fullPath: '/tv'
+      preLoaderRoute: typeof TvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doc/$slug': {
@@ -900,6 +1286,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoreRepoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/music/': {
+      id: '/music/'
+      path: '/'
+      fullPath: '/music/'
+      preLoaderRoute: typeof MusicIndexRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/about': {
+      id: '/music/about'
+      path: '/about'
+      fullPath: '/music/about'
+      preLoaderRoute: typeof MusicAboutRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/artists': {
+      id: '/music/artists'
+      path: '/artists'
+      fullPath: '/music/artists'
+      preLoaderRoute: typeof MusicArtistsRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/copyright': {
+      id: '/music/copyright'
+      path: '/copyright'
+      fullPath: '/music/copyright'
+      preLoaderRoute: typeof MusicCopyrightRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/discover': {
+      id: '/music/discover'
+      path: '/discover'
+      fullPath: '/music/discover'
+      preLoaderRoute: typeof MusicDiscoverRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/eddykenzo': {
+      id: '/music/eddykenzo'
+      path: '/eddykenzo'
+      fullPath: '/music/eddykenzo'
+      preLoaderRoute: typeof MusicEddykenzoRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/privacy': {
+      id: '/music/privacy'
+      path: '/privacy'
+      fullPath: '/music/privacy'
+      preLoaderRoute: typeof MusicPrivacyRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/search': {
+      id: '/music/search'
+      path: '/search'
+      fullPath: '/music/search'
+      preLoaderRoute: typeof MusicSearchRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/terms': {
+      id: '/music/terms'
+      path: '/terms'
+      fullPath: '/music/terms'
+      preLoaderRoute: typeof MusicTermsRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/top-100': {
+      id: '/music/top-100'
+      path: '/top-100'
+      fullPath: '/music/top-100'
+      preLoaderRoute: typeof MusicTop100RouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/top10': {
+      id: '/music/top10'
+      path: '/top10'
+      fullPath: '/music/top10'
+      preLoaderRoute: typeof MusicTop10RouteImport
+      parentRoute: typeof MusicRoute
+    }
     '/new-documents/$category': {
       id: '/new-documents/$category'
       path: '/new-documents/$category'
@@ -991,6 +1454,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RadioTop10RouteImport
       parentRoute: typeof RadioRoute
     }
+    '/tube/': {
+      id: '/tube/'
+      path: '/'
+      fullPath: '/tube/'
+      preLoaderRoute: typeof TubeIndexRouteImport
+      parentRoute: typeof TubeRoute
+    }
+    '/tube/about': {
+      id: '/tube/about'
+      path: '/about'
+      fullPath: '/tube/about'
+      preLoaderRoute: typeof TubeAboutRouteImport
+      parentRoute: typeof TubeRoute
+    }
+    '/tube/privacy': {
+      id: '/tube/privacy'
+      path: '/privacy'
+      fullPath: '/tube/privacy'
+      preLoaderRoute: typeof TubePrivacyRouteImport
+      parentRoute: typeof TubeRoute
+    }
+    '/tube/terms': {
+      id: '/tube/terms'
+      path: '/terms'
+      fullPath: '/tube/terms'
+      preLoaderRoute: typeof TubeTermsRouteImport
+      parentRoute: typeof TubeRoute
+    }
+    '/tv/': {
+      id: '/tv/'
+      path: '/'
+      fullPath: '/tv/'
+      preLoaderRoute: typeof TvIndexRouteImport
+      parentRoute: typeof TvRoute
+    }
+    '/tv/about': {
+      id: '/tv/about'
+      path: '/about'
+      fullPath: '/tv/about'
+      preLoaderRoute: typeof TvAboutRouteImport
+      parentRoute: typeof TvRoute
+    }
+    '/tv/privacy': {
+      id: '/tv/privacy'
+      path: '/privacy'
+      fullPath: '/tv/privacy'
+      preLoaderRoute: typeof TvPrivacyRouteImport
+      parentRoute: typeof TvRoute
+    }
+    '/tv/terms': {
+      id: '/tv/terms'
+      path: '/terms'
+      fullPath: '/tv/terms'
+      preLoaderRoute: typeof TvTermsRouteImport
+      parentRoute: typeof TvRoute
+    }
     '/api/public/movie-data': {
       id: '/api/public/movie-data'
       path: '/api/public/movie-data'
@@ -1068,6 +1587,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesTagsWinterRouteImport
       parentRoute: typeof GamesRoute
     }
+    '/music/artist/$artistId': {
+      id: '/music/artist/$artistId'
+      path: '/artist/$artistId'
+      fullPath: '/music/artist/$artistId'
+      preLoaderRoute: typeof MusicArtistArtistIdRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/genres_/kadongo-kamu': {
+      id: '/music/genres_/kadongo-kamu'
+      path: '/genres/kadongo-kamu'
+      fullPath: '/music/genres/kadongo-kamu'
+      preLoaderRoute: typeof MusicGenresKadongoKamuRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/mix/$mixId': {
+      id: '/music/mix/$mixId'
+      path: '/mix/$mixId'
+      fullPath: '/music/mix/$mixId'
+      preLoaderRoute: typeof MusicMixMixIdRouteImport
+      parentRoute: typeof MusicRoute
+    }
     '/radio/artist/$artistId': {
       id: '/radio/artist/$artistId'
       path: '/artist/$artistId'
@@ -1089,6 +1629,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RadioMixMixIdRouteImport
       parentRoute: typeof RadioRoute
     }
+    '/radio/station/$stationId': {
+      id: '/radio/station/$stationId'
+      path: '/station/$stationId'
+      fullPath: '/radio/station/$stationId'
+      preLoaderRoute: typeof RadioStationStationIdRouteImport
+      parentRoute: typeof RadioRoute
+    }
+    '/tube/education/$slug': {
+      id: '/tube/education/$slug'
+      path: '/education/$slug'
+      fullPath: '/tube/education/$slug'
+      preLoaderRoute: typeof TubeEducationSlugRouteImport
+      parentRoute: typeof TubeRoute
+    }
+    '/tube/lesson/$id': {
+      id: '/tube/lesson/$id'
+      path: '/lesson/$id'
+      fullPath: '/tube/lesson/$id'
+      preLoaderRoute: typeof TubeLessonIdRouteImport
+      parentRoute: typeof TubeRoute
+    }
     '/api/public/song-file/$name': {
       id: '/api/public/song-file/$name'
       path: '/api/public/song-file/$name'
@@ -1102,6 +1663,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/test-document/$name'
       preLoaderRoute: typeof ApiPublicTestDocumentNameRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/music/song/$artistId/$songId': {
+      id: '/music/song/$artistId/$songId'
+      path: '/song/$artistId/$songId'
+      fullPath: '/music/song/$artistId/$songId'
+      preLoaderRoute: typeof MusicSongArtistIdSongIdRouteImport
+      parentRoute: typeof MusicRoute
     }
     '/radio/song/$artistId/$songId': {
       id: '/radio/song/$artistId/$songId'
@@ -1173,6 +1741,44 @@ const GamesRouteChildren: GamesRouteChildren = {
 
 const GamesRouteWithChildren = GamesRoute._addFileChildren(GamesRouteChildren)
 
+interface MusicRouteChildren {
+  MusicAboutRoute: typeof MusicAboutRoute
+  MusicArtistsRoute: typeof MusicArtistsRoute
+  MusicCopyrightRoute: typeof MusicCopyrightRoute
+  MusicDiscoverRoute: typeof MusicDiscoverRoute
+  MusicEddykenzoRoute: typeof MusicEddykenzoRoute
+  MusicPrivacyRoute: typeof MusicPrivacyRoute
+  MusicSearchRoute: typeof MusicSearchRoute
+  MusicTermsRoute: typeof MusicTermsRoute
+  MusicTop100Route: typeof MusicTop100Route
+  MusicTop10Route: typeof MusicTop10Route
+  MusicIndexRoute: typeof MusicIndexRoute
+  MusicArtistArtistIdRoute: typeof MusicArtistArtistIdRoute
+  MusicGenresKadongoKamuRoute: typeof MusicGenresKadongoKamuRoute
+  MusicMixMixIdRoute: typeof MusicMixMixIdRoute
+  MusicSongArtistIdSongIdRoute: typeof MusicSongArtistIdSongIdRoute
+}
+
+const MusicRouteChildren: MusicRouteChildren = {
+  MusicAboutRoute: MusicAboutRoute,
+  MusicArtistsRoute: MusicArtistsRoute,
+  MusicCopyrightRoute: MusicCopyrightRoute,
+  MusicDiscoverRoute: MusicDiscoverRoute,
+  MusicEddykenzoRoute: MusicEddykenzoRoute,
+  MusicPrivacyRoute: MusicPrivacyRoute,
+  MusicSearchRoute: MusicSearchRoute,
+  MusicTermsRoute: MusicTermsRoute,
+  MusicTop100Route: MusicTop100Route,
+  MusicTop10Route: MusicTop10Route,
+  MusicIndexRoute: MusicIndexRoute,
+  MusicArtistArtistIdRoute: MusicArtistArtistIdRoute,
+  MusicGenresKadongoKamuRoute: MusicGenresKadongoKamuRoute,
+  MusicMixMixIdRoute: MusicMixMixIdRoute,
+  MusicSongArtistIdSongIdRoute: MusicSongArtistIdSongIdRoute,
+}
+
+const MusicRouteWithChildren = MusicRoute._addFileChildren(MusicRouteChildren)
+
 interface RadioRouteChildren {
   RadioAboutRoute: typeof RadioAboutRoute
   RadioArtistsRoute: typeof RadioArtistsRoute
@@ -1189,6 +1795,7 @@ interface RadioRouteChildren {
   RadioArtistArtistIdRoute: typeof RadioArtistArtistIdRoute
   RadioGenresKadongoKamuRoute: typeof RadioGenresKadongoKamuRoute
   RadioMixMixIdRoute: typeof RadioMixMixIdRoute
+  RadioStationStationIdRoute: typeof RadioStationStationIdRoute
   RadioSongArtistIdSongIdRoute: typeof RadioSongArtistIdSongIdRoute
 }
 
@@ -1208,10 +1815,47 @@ const RadioRouteChildren: RadioRouteChildren = {
   RadioArtistArtistIdRoute: RadioArtistArtistIdRoute,
   RadioGenresKadongoKamuRoute: RadioGenresKadongoKamuRoute,
   RadioMixMixIdRoute: RadioMixMixIdRoute,
+  RadioStationStationIdRoute: RadioStationStationIdRoute,
   RadioSongArtistIdSongIdRoute: RadioSongArtistIdSongIdRoute,
 }
 
 const RadioRouteWithChildren = RadioRoute._addFileChildren(RadioRouteChildren)
+
+interface TubeRouteChildren {
+  TubeAboutRoute: typeof TubeAboutRoute
+  TubePrivacyRoute: typeof TubePrivacyRoute
+  TubeTermsRoute: typeof TubeTermsRoute
+  TubeIndexRoute: typeof TubeIndexRoute
+  TubeEducationSlugRoute: typeof TubeEducationSlugRoute
+  TubeLessonIdRoute: typeof TubeLessonIdRoute
+}
+
+const TubeRouteChildren: TubeRouteChildren = {
+  TubeAboutRoute: TubeAboutRoute,
+  TubePrivacyRoute: TubePrivacyRoute,
+  TubeTermsRoute: TubeTermsRoute,
+  TubeIndexRoute: TubeIndexRoute,
+  TubeEducationSlugRoute: TubeEducationSlugRoute,
+  TubeLessonIdRoute: TubeLessonIdRoute,
+}
+
+const TubeRouteWithChildren = TubeRoute._addFileChildren(TubeRouteChildren)
+
+interface TvRouteChildren {
+  TvAboutRoute: typeof TvAboutRoute
+  TvPrivacyRoute: typeof TvPrivacyRoute
+  TvTermsRoute: typeof TvTermsRoute
+  TvIndexRoute: typeof TvIndexRoute
+}
+
+const TvRouteChildren: TvRouteChildren = {
+  TvAboutRoute: TvAboutRoute,
+  TvPrivacyRoute: TvPrivacyRoute,
+  TvTermsRoute: TvTermsRoute,
+  TvIndexRoute: TvIndexRoute,
+}
+
+const TvRouteWithChildren = TvRoute._addFileChildren(TvRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -1219,13 +1863,17 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CookiesRoute: CookiesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  EntertainmentRoute: EntertainmentRoute,
   FreshflixRoute: FreshflixRouteWithChildren,
   GamesRoute: GamesRouteWithChildren,
+  MusicRoute: MusicRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   RadioRoute: RadioRouteWithChildren,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  TubeRoute: TubeRouteWithChildren,
+  TvRoute: TvRouteWithChildren,
   DocSlugRoute: DocSlugRoute,
   MoreRepoRoute: MoreRepoRoute,
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
