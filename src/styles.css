@@ -323,8 +323,21 @@
 .library-brand svg { width: 1.5em; height: 1.5em; }
 .library-brand-caption { display: block; font-size: var(--sign-caption-size); letter-spacing: var(--sign-caption-spacing); line-height: 1.1; font-weight: 700; opacity: 1; -webkit-text-stroke: .35px currentColor; }
 .library-appbar-actions { display: flex; align-items: center; gap: 12px; margin-left: 0; justify-self: end; }
+.library-snowflake-control { position: relative; }
+.library-snowflake-control[aria-pressed="false"] svg { opacity: .55; }
+.snowflake-off-mark { position: absolute; width: 25px; height: 2px; background: currentColor; transform: rotate(-45deg); pointer-events: none; }
+@media (max-width: 479px) {
+  .wooden-top-bar { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px; padding-inline: 8px; }
+  .wooden-top-bar .library-appbar-actions { gap: 0; }
+  .wooden-top-bar .library-brand { font-size: 14px; line-height: 1.05; white-space: normal; overflow: visible; transform: none; }
+  .wooden-top-bar .library-brand-caption { font-size: 11px; line-height: 1.05; white-space: normal; }
+}
+@media (max-width: 339px) {
+  .wooden-top-bar .library-brand { font-size: 13px; }
+  .wooden-top-bar .library-brand-caption { font-size: 10px; }
+}
 /* Search control engraved into the wooden plank — same box as the install badge */
-.library-search-control {
+.library-search-control, .library-snowflake-control {
   font-size: 16px; padding: 0; flex-shrink: 0;
   border-radius: 9999px; isolation: isolate; overflow: visible;
   /* Hollow gouged out of the plank: same wood grain, sunk and shaded */
@@ -341,16 +354,27 @@
     0 -1px 0 oklch(0.15 0.04 40 / 0.45);
   transition: filter .15s ease;
 }
-.library-search-control::before {
+.library-search-control::before, .library-snowflake-control::before {
   content: ""; position: absolute; inset: 3px; border-radius: inherit; pointer-events: none; z-index: -1;
   background: repeating-linear-gradient(97deg, oklch(0.2 0.05 40 / 0.10) 0 1px, transparent 1px 4px);
   mix-blend-mode: multiply;
 }
-.library-search-control:hover { background-color: transparent; filter: saturate(1.2) brightness(.72); }
-.library-search-control svg {
+.library-search-control:hover, .library-snowflake-control:hover { background-color: transparent; filter: saturate(1.2) brightness(.72); }
+.library-search-control svg, .library-snowflake-control svg {
   width: 1.5em; height: 1.5em;
   color: oklch(0.16 0.04 40); stroke-width: 2.6;
   filter: drop-shadow(0 1px 0 oklch(0.88 0.07 78 / 0.7)) drop-shadow(0 -1px 0 oklch(0.08 0.03 40 / 0.6));
+}
+.wooden-top-bar .library-snowflake-control { color: #ffffff; filter: none; }
+.wooden-top-bar .library-snowflake-control:hover { filter: none; }
+.library-snowflake-control svg {
+  color: #ffffff;
+  filter: drop-shadow(0 0 3px rgba(140, 190, 255, .85)) drop-shadow(0 1px 1px rgba(0, 0, 0, .65));
+}
+/* Rotate only the engraved symbol, leaving its wooden recess steady. */
+@keyframes engraved-snowflake-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .library-snowflake-control[aria-pressed="true"] svg { animation: engraved-snowflake-spin 8s linear infinite; }
 }
 .library-sidenav {
   position: fixed; top: var(--library-appbar-height); left: 0; bottom: 0; width: var(--library-sidenav-width); overflow-y: auto; z-index: 40;
@@ -1210,8 +1234,8 @@ html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-in
 .platform-stat-label { order:2; color:var(--stats-label); font-size:12px; font-weight:600; text-align:center; line-height:1.4; }
 .platform-stat-value { max-width:100%; margin:0 0 5px; font-size:28px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 /* Entertainment destination accents stay readable against either theme. */
-:root { --entertainment-flix:oklch(.53 .2 25); --entertainment-radio:oklch(.52 .13 62); --entertainment-tv:oklch(.5 .17 255); --entertainment-tube:oklch(.48 .13 150); --entertainment-music:oklch(.52 .19 310); --entertainment-games:oklch(.47 .1 190); }
-.dark { --entertainment-flix:oklch(.76 .14 25); --entertainment-radio:oklch(.8 .13 75); --entertainment-tv:oklch(.76 .12 255); --entertainment-tube:oklch(.78 .13 150); --entertainment-music:oklch(.78 .13 310); --entertainment-games:oklch(.78 .1 190); }
+:root { --entertainment-flix:oklch(.53 .2 25); --entertainment-radio:oklch(.52 .13 62); --entertainment-tv:oklch(.5 .17 255); --entertainment-tube:#d00000; --entertainment-live:#c90000; --entertainment-music:oklch(.52 .19 310); --entertainment-games:oklch(.47 .1 190); }
+.dark { --entertainment-flix:oklch(.76 .14 25); --entertainment-radio:oklch(.8 .13 75); --entertainment-tv:oklch(.76 .12 255); --entertainment-tube:#ff4545; --entertainment-live:#ff6666; --entertainment-music:oklch(.78 .13 310); --entertainment-games:oklch(.78 .1 190); }
 .entertainment-page { max-width:1040px; margin:0 auto; padding:clamp(20px,3vw,36px) 24px 32px; color:var(--foreground); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
 .entertainment-heading { margin-bottom:24px; text-align:center; }
 .entertainment-eyebrow { color:var(--primary); font-weight:700; font-size:12px; letter-spacing:.04em; margin:0 0 6px; }
@@ -1230,12 +1254,18 @@ html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-in
 .entertainment-card:focus-visible { outline:3px solid var(--ring); outline-offset:4px; }
 .entertainment-card-icon { display:grid; place-items:center; width:64px; height:64px; border-radius:18px; background:color-mix(in oklab,var(--destination-accent) 12%,var(--card)); color:var(--destination-accent); }
 .entertainment-card-icon svg { width:32px; height:32px; }
+.entertainment-card[data-tone="tube"] .entertainment-card-icon svg { fill:var(--entertainment-tube); stroke:none; }
+.entertainment-card[data-tone="tube"] .entertainment-card-icon svg path:last-child { fill:white; }
 .entertainment-card-copy { min-width:0; }
 .entertainment-card-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:5px; }
 .entertainment-card h2 { font-size:19px; font-weight:750; line-height:1.25; margin:0; }
 .entertainment-card p { color:var(--muted-foreground); font-size:14px; line-height:1.45; margin:0; overflow-wrap:anywhere; }
-.entertainment-live { display:inline-flex; align-items:center; gap:4px; color:var(--destination-accent); font-size:10px; line-height:1.6; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+.entertainment-card-count { display:block; margin-top:7px; color:var(--card-foreground); font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
+.entertainment-card-count strong { font-weight:800; font-variant-numeric:tabular-nums; }
+.entertainment-live { display:inline-flex; align-items:center; gap:4px; color:var(--entertainment-live); font-size:10px; line-height:1.6; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
 .entertainment-live::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; }
+@keyframes entertainment-live-pulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.5); opacity:.6; } }
+@media(prefers-reduced-motion:no-preference) { .entertainment-live::before { animation:entertainment-live-pulse 2s ease-in-out infinite; } }
 .entertainment-card-chevron { color:var(--muted-foreground); }
 @media(max-width:699px) { .entertainment-page { padding:20px 14px 28px; } .entertainment-heading { margin-bottom:20px; } .entertainment-eyebrow { display:none; } .entertainment-grid { grid-template-columns:minmax(0,1fr); gap:10px; } .entertainment-card { grid-template-columns:56px minmax(0,1fr) 18px; gap:12px; min-height:90px; padding:14px; border-radius:16px; } .entertainment-card-icon { width:56px; height:56px; border-radius:16px; } .entertainment-card-icon svg { width:28px; height:28px; } .entertainment-card h2 { font-size:17px; } .entertainment-card p { font-size:13px; } .entertainment-card-chevron { width:18px; } }
 @media(prefers-reduced-motion:reduce) { .entertainment-card { transition:none; } .entertainment-card:hover { transform:none; } }

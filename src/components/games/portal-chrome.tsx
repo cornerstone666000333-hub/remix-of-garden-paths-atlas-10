@@ -94,7 +94,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
     <div className="fresh-content">
       {children}
       {(location.pathname.startsWith("/games/game/") || location.pathname === "/games/history") && <PageAd placement="document" />}
-      <SiteFooter owner="Fresh Games. Game rights belong to their respective owners." quickLinks={[{ to: '/games', label: 'Home' }, { to: '/games/history', label: 'History' }, { to: '/about', label: 'About Us' }, { to: '/disclaimer', label: 'Disclaimer' }]} legalLinks={[{ to: '/terms', label: 'Terms of Service' }, { to: '/privacy', label: 'Privacy Policy' }]} />
+      <SiteFooter owner="Fresh Games. Game rights belong to their respective owners." quickLinks={[{ to: '/games', label: 'Home' }, { to: '/games/history', label: 'History' }, { to: '/games/about', label: 'About Us' }, { to: '/games/disclaimer', label: 'Disclaimer' }]} legalLinks={[{ to: '/games/terms', label: 'Terms of Service' }, { to: '/games/privacy', label: 'Privacy Policy' }, { to: '/games/copyright', label: 'DMCA / Copyright' }]} />
     </div>
   </div>;
 }

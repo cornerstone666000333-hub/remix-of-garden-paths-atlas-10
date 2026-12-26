@@ -67,5 +67,5 @@ export function AppShell({children}:{children:ReactNode}) {
     <ThemeToggle section="music" />
   </>} />
   <MusicQuickSearch open={searchOpen} onOpenChange={setSearchOpen} triggerRef={searchTrigger} />
-  <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Music. All rights reserved." quickLinks={[{ to: '/music', label: 'Home' }, { to: '/music/about', label: 'About Us' }, { to: '/music/artists', label: 'Artists' }]} legalLinks={[{ to: '/music/terms', label: 'Terms of Use' }, { to: '/music/privacy', label: 'Privacy Policy' }, { to: '/music/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
+  <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Music. All rights reserved." quickLinks={[{ to: '/music', label: 'Home' }, { to: '/music/about', label: 'About Us' }, { to: '/music/disclaimer', label: 'Disclaimer' }, { to: '/music/artists', label: 'Artists' }]} legalLinks={[{ to: '/music/terms', label: 'Terms of Service' }, { to: '/music/privacy', label: 'Privacy Policy' }, { to: '/music/copyright', label: 'DMCA / Copyright' }]} /></main><BackToTop /></>;
 }

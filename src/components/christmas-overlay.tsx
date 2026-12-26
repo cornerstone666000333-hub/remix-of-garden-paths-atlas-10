@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { getCelebration, type Celebration } from '@/lib/seasonal';
+import { useSeasonalEnabled } from '@/lib/seasonal-preference';
 
 // Christmas artwork adapted from Init HTML's MIT-licensed Init Seasonal v1.0.0,
 // the decoration used by munowatch.com. Only lights, crystals and snowdots.
 const bulbColors = ['#ff4d4d', '#ffd54a', '#4caf50', '#40c4ff', '#ff80ab'];
+
+/** Missing device hints preserve the normal mode; known constrained devices get steady artwork. */
+export function preferSteadyDecoration(device: { hardwareConcurrency?: number; deviceMemory?: number; connection?: { saveData?: boolean } }) {
+  return device.connection?.saveData === true
+    || (device.hardwareConcurrency !== undefined && device.hardwareConcurrency <= 4)
+    || (device.deviceMemory !== undefined && device.deviceMemory <= 2);
+}
 
 function decorationSprite(size: number, pad: number, draw: (ctx: CanvasRenderingContext2D, radius: number) => void) {
   const canvas = document.createElement('canvas');
@@ -74,26 +82,30 @@ function bulbSprite(color: string, scale: number) {
 
 /** Self-contained decoration: no remote scripts, images or media requests. */
 export function SeasonalOverlay() {
+  const enabled = useSeasonalEnabled();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState<Celebration | null>(null);
   const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateMotion = () => setReducedMotion(motion.matches);
+    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+    const updateMotion = () => setReducedMotion(motion.matches || preferSteadyDecoration(navigator));
     const updateSeason = () => setActive(getCelebration(new Date()));
     updateSeason();
     updateMotion();
     motion.addEventListener('change', updateMotion);
+    connection?.addEventListener('change', updateMotion);
     const timer = window.setInterval(updateSeason, 60_000);
     return () => {
       window.clearInterval(timer);
       motion.removeEventListener('change', updateMotion);
+      connection?.removeEventListener('change', updateMotion);
     };
   }, []);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || !enabled) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
@@ -353,9 +365,9 @@ export function SeasonalOverlay() {
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', syncVisibility);
     };
-  }, [active, reducedMotion]);
+  }, [active, reducedMotion, enabled]);
 
-  if (!active) return null;
+  if (!active || !enabled) return null;
   return <canvas ref={canvasRef} className="christmas-canvas" data-testid="christmas-decoration" data-celebration={active} aria-hidden="true" />;
 }
 

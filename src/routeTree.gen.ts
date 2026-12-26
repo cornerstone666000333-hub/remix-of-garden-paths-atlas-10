@@ -37,12 +37,18 @@ import { Route as FreshflixSeriesRouteImport } from './routes/freshflix.series'
 import { Route as FreshflixTermsRouteImport } from './routes/freshflix.terms'
 import { Route as FreshflixWatchlistRouteImport } from './routes/freshflix.watchlist'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as GamesAboutRouteImport } from './routes/games.about'
+import { Route as GamesCopyrightRouteImport } from './routes/games.copyright'
+import { Route as GamesDisclaimerRouteImport } from './routes/games.disclaimer'
 import { Route as GamesHistoryRouteImport } from './routes/games.history'
+import { Route as GamesPrivacyRouteImport } from './routes/games.privacy'
+import { Route as GamesTermsRouteImport } from './routes/games.terms'
 import { Route as MoreRepoRouteImport } from './routes/more.$repo'
 import { Route as MusicIndexRouteImport } from './routes/music.index'
 import { Route as MusicAboutRouteImport } from './routes/music.about'
 import { Route as MusicArtistsRouteImport } from './routes/music.artists'
 import { Route as MusicCopyrightRouteImport } from './routes/music.copyright'
+import { Route as MusicDisclaimerRouteImport } from './routes/music.disclaimer'
 import { Route as MusicDiscoverRouteImport } from './routes/music.discover'
 import { Route as MusicEddykenzoRouteImport } from './routes/music.eddykenzo'
 import { Route as MusicPrivacyRouteImport } from './routes/music.privacy'
@@ -55,6 +61,7 @@ import { Route as RadioIndexRouteImport } from './routes/radio.index'
 import { Route as RadioAboutRouteImport } from './routes/radio.about'
 import { Route as RadioArtistsRouteImport } from './routes/radio.artists'
 import { Route as RadioCopyrightRouteImport } from './routes/radio.copyright'
+import { Route as RadioDisclaimerRouteImport } from './routes/radio.disclaimer'
 import { Route as RadioDiscoverRouteImport } from './routes/radio.discover'
 import { Route as RadioEddykenzoRouteImport } from './routes/radio.eddykenzo'
 import { Route as RadioLiveRouteImport } from './routes/radio.live'
@@ -65,10 +72,14 @@ import { Route as RadioTop100RouteImport } from './routes/radio.top-100'
 import { Route as RadioTop10RouteImport } from './routes/radio.top10'
 import { Route as TubeIndexRouteImport } from './routes/tube.index'
 import { Route as TubeAboutRouteImport } from './routes/tube.about'
+import { Route as TubeCopyrightRouteImport } from './routes/tube.copyright'
+import { Route as TubeDisclaimerRouteImport } from './routes/tube.disclaimer'
 import { Route as TubePrivacyRouteImport } from './routes/tube.privacy'
 import { Route as TubeTermsRouteImport } from './routes/tube.terms'
 import { Route as TvIndexRouteImport } from './routes/tv.index'
 import { Route as TvAboutRouteImport } from './routes/tv.about'
+import { Route as TvCopyrightRouteImport } from './routes/tv.copyright'
+import { Route as TvDisclaimerRouteImport } from './routes/tv.disclaimer'
 import { Route as TvPrivacyRouteImport } from './routes/tv.privacy'
 import { Route as TvTermsRouteImport } from './routes/tv.terms'
 import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
@@ -236,9 +247,34 @@ const GamesIndexRoute = GamesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => GamesRoute,
 } as any)
+const GamesAboutRoute = GamesAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => GamesRoute,
+} as any)
+const GamesCopyrightRoute = GamesCopyrightRouteImport.update({
+  id: '/copyright',
+  path: '/copyright',
+  getParentRoute: () => GamesRoute,
+} as any)
+const GamesDisclaimerRoute = GamesDisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => GamesRoute,
+} as any)
 const GamesHistoryRoute = GamesHistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => GamesRoute,
+} as any)
+const GamesPrivacyRoute = GamesPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => GamesRoute,
+} as any)
+const GamesTermsRoute = GamesTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => GamesRoute,
 } as any)
 const MoreRepoRoute = MoreRepoRouteImport.update({
@@ -264,6 +300,11 @@ const MusicArtistsRoute = MusicArtistsRouteImport.update({
 const MusicCopyrightRoute = MusicCopyrightRouteImport.update({
   id: '/copyright',
   path: '/copyright',
+  getParentRoute: () => MusicRoute,
+} as any)
+const MusicDisclaimerRoute = MusicDisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => MusicRoute,
 } as any)
 const MusicDiscoverRoute = MusicDiscoverRouteImport.update({
@@ -326,6 +367,11 @@ const RadioCopyrightRoute = RadioCopyrightRouteImport.update({
   path: '/copyright',
   getParentRoute: () => RadioRoute,
 } as any)
+const RadioDisclaimerRoute = RadioDisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => RadioRoute,
+} as any)
 const RadioDiscoverRoute = RadioDiscoverRouteImport.update({
   id: '/discover',
   path: '/discover',
@@ -376,6 +422,16 @@ const TubeAboutRoute = TubeAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => TubeRoute,
 } as any)
+const TubeCopyrightRoute = TubeCopyrightRouteImport.update({
+  id: '/copyright',
+  path: '/copyright',
+  getParentRoute: () => TubeRoute,
+} as any)
+const TubeDisclaimerRoute = TubeDisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => TubeRoute,
+} as any)
 const TubePrivacyRoute = TubePrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -394,6 +450,16 @@ const TvIndexRoute = TvIndexRouteImport.update({
 const TvAboutRoute = TvAboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => TvRoute,
+} as any)
+const TvCopyrightRoute = TvCopyrightRouteImport.update({
+  id: '/copyright',
+  path: '/copyright',
+  getParentRoute: () => TvRoute,
+} as any)
+const TvDisclaimerRoute = TvDisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => TvRoute,
 } as any)
 const TvPrivacyRoute = TvPrivacyRouteImport.update({
@@ -555,11 +621,17 @@ export interface FileRoutesByFullPath {
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
+  '/games/about': typeof GamesAboutRoute
+  '/games/copyright': typeof GamesCopyrightRoute
+  '/games/disclaimer': typeof GamesDisclaimerRoute
   '/games/history': typeof GamesHistoryRoute
+  '/games/privacy': typeof GamesPrivacyRoute
+  '/games/terms': typeof GamesTermsRoute
   '/more/$repo': typeof MoreRepoRoute
   '/music/about': typeof MusicAboutRoute
   '/music/artists': typeof MusicArtistsRoute
   '/music/copyright': typeof MusicCopyrightRoute
+  '/music/disclaimer': typeof MusicDisclaimerRoute
   '/music/discover': typeof MusicDiscoverRoute
   '/music/eddykenzo': typeof MusicEddykenzoRoute
   '/music/privacy': typeof MusicPrivacyRoute
@@ -571,6 +643,7 @@ export interface FileRoutesByFullPath {
   '/radio/about': typeof RadioAboutRoute
   '/radio/artists': typeof RadioArtistsRoute
   '/radio/copyright': typeof RadioCopyrightRoute
+  '/radio/disclaimer': typeof RadioDisclaimerRoute
   '/radio/discover': typeof RadioDiscoverRoute
   '/radio/eddykenzo': typeof RadioEddykenzoRoute
   '/radio/live': typeof RadioLiveRoute
@@ -580,9 +653,13 @@ export interface FileRoutesByFullPath {
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
   '/tube/about': typeof TubeAboutRoute
+  '/tube/copyright': typeof TubeCopyrightRoute
+  '/tube/disclaimer': typeof TubeDisclaimerRoute
   '/tube/privacy': typeof TubePrivacyRoute
   '/tube/terms': typeof TubeTermsRoute
   '/tv/about': typeof TvAboutRoute
+  '/tv/copyright': typeof TvCopyrightRoute
+  '/tv/disclaimer': typeof TvDisclaimerRoute
   '/tv/privacy': typeof TvPrivacyRoute
   '/tv/terms': typeof TvTermsRoute
   '/freshflix/': typeof FreshflixIndexRoute
@@ -637,11 +714,17 @@ export interface FileRoutesByTo {
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
+  '/games/about': typeof GamesAboutRoute
+  '/games/copyright': typeof GamesCopyrightRoute
+  '/games/disclaimer': typeof GamesDisclaimerRoute
   '/games/history': typeof GamesHistoryRoute
+  '/games/privacy': typeof GamesPrivacyRoute
+  '/games/terms': typeof GamesTermsRoute
   '/more/$repo': typeof MoreRepoRoute
   '/music/about': typeof MusicAboutRoute
   '/music/artists': typeof MusicArtistsRoute
   '/music/copyright': typeof MusicCopyrightRoute
+  '/music/disclaimer': typeof MusicDisclaimerRoute
   '/music/discover': typeof MusicDiscoverRoute
   '/music/eddykenzo': typeof MusicEddykenzoRoute
   '/music/privacy': typeof MusicPrivacyRoute
@@ -653,6 +736,7 @@ export interface FileRoutesByTo {
   '/radio/about': typeof RadioAboutRoute
   '/radio/artists': typeof RadioArtistsRoute
   '/radio/copyright': typeof RadioCopyrightRoute
+  '/radio/disclaimer': typeof RadioDisclaimerRoute
   '/radio/discover': typeof RadioDiscoverRoute
   '/radio/eddykenzo': typeof RadioEddykenzoRoute
   '/radio/live': typeof RadioLiveRoute
@@ -662,9 +746,13 @@ export interface FileRoutesByTo {
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
   '/tube/about': typeof TubeAboutRoute
+  '/tube/copyright': typeof TubeCopyrightRoute
+  '/tube/disclaimer': typeof TubeDisclaimerRoute
   '/tube/privacy': typeof TubePrivacyRoute
   '/tube/terms': typeof TubeTermsRoute
   '/tv/about': typeof TvAboutRoute
+  '/tv/copyright': typeof TvCopyrightRoute
+  '/tv/disclaimer': typeof TvDisclaimerRoute
   '/tv/privacy': typeof TvPrivacyRoute
   '/tv/terms': typeof TvTermsRoute
   '/freshflix': typeof FreshflixIndexRoute
@@ -726,11 +814,17 @@ export interface FileRoutesById {
   '/freshflix/series': typeof FreshflixSeriesRoute
   '/freshflix/terms': typeof FreshflixTermsRoute
   '/freshflix/watchlist': typeof FreshflixWatchlistRoute
+  '/games/about': typeof GamesAboutRoute
+  '/games/copyright': typeof GamesCopyrightRoute
+  '/games/disclaimer': typeof GamesDisclaimerRoute
   '/games/history': typeof GamesHistoryRoute
+  '/games/privacy': typeof GamesPrivacyRoute
+  '/games/terms': typeof GamesTermsRoute
   '/more/$repo': typeof MoreRepoRoute
   '/music/about': typeof MusicAboutRoute
   '/music/artists': typeof MusicArtistsRoute
   '/music/copyright': typeof MusicCopyrightRoute
+  '/music/disclaimer': typeof MusicDisclaimerRoute
   '/music/discover': typeof MusicDiscoverRoute
   '/music/eddykenzo': typeof MusicEddykenzoRoute
   '/music/privacy': typeof MusicPrivacyRoute
@@ -742,6 +836,7 @@ export interface FileRoutesById {
   '/radio/about': typeof RadioAboutRoute
   '/radio/artists': typeof RadioArtistsRoute
   '/radio/copyright': typeof RadioCopyrightRoute
+  '/radio/disclaimer': typeof RadioDisclaimerRoute
   '/radio/discover': typeof RadioDiscoverRoute
   '/radio/eddykenzo': typeof RadioEddykenzoRoute
   '/radio/live': typeof RadioLiveRoute
@@ -751,9 +846,13 @@ export interface FileRoutesById {
   '/radio/top-100': typeof RadioTop100Route
   '/radio/top10': typeof RadioTop10Route
   '/tube/about': typeof TubeAboutRoute
+  '/tube/copyright': typeof TubeCopyrightRoute
+  '/tube/disclaimer': typeof TubeDisclaimerRoute
   '/tube/privacy': typeof TubePrivacyRoute
   '/tube/terms': typeof TubeTermsRoute
   '/tv/about': typeof TvAboutRoute
+  '/tv/copyright': typeof TvCopyrightRoute
+  '/tv/disclaimer': typeof TvDisclaimerRoute
   '/tv/privacy': typeof TvPrivacyRoute
   '/tv/terms': typeof TvTermsRoute
   '/freshflix/': typeof FreshflixIndexRoute
@@ -816,11 +915,17 @@ export interface FileRouteTypes {
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
+    | '/games/about'
+    | '/games/copyright'
+    | '/games/disclaimer'
     | '/games/history'
+    | '/games/privacy'
+    | '/games/terms'
     | '/more/$repo'
     | '/music/about'
     | '/music/artists'
     | '/music/copyright'
+    | '/music/disclaimer'
     | '/music/discover'
     | '/music/eddykenzo'
     | '/music/privacy'
@@ -832,6 +937,7 @@ export interface FileRouteTypes {
     | '/radio/about'
     | '/radio/artists'
     | '/radio/copyright'
+    | '/radio/disclaimer'
     | '/radio/discover'
     | '/radio/eddykenzo'
     | '/radio/live'
@@ -841,9 +947,13 @@ export interface FileRouteTypes {
     | '/radio/top-100'
     | '/radio/top10'
     | '/tube/about'
+    | '/tube/copyright'
+    | '/tube/disclaimer'
     | '/tube/privacy'
     | '/tube/terms'
     | '/tv/about'
+    | '/tv/copyright'
+    | '/tv/disclaimer'
     | '/tv/privacy'
     | '/tv/terms'
     | '/freshflix/'
@@ -898,11 +1008,17 @@ export interface FileRouteTypes {
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
+    | '/games/about'
+    | '/games/copyright'
+    | '/games/disclaimer'
     | '/games/history'
+    | '/games/privacy'
+    | '/games/terms'
     | '/more/$repo'
     | '/music/about'
     | '/music/artists'
     | '/music/copyright'
+    | '/music/disclaimer'
     | '/music/discover'
     | '/music/eddykenzo'
     | '/music/privacy'
@@ -914,6 +1030,7 @@ export interface FileRouteTypes {
     | '/radio/about'
     | '/radio/artists'
     | '/radio/copyright'
+    | '/radio/disclaimer'
     | '/radio/discover'
     | '/radio/eddykenzo'
     | '/radio/live'
@@ -923,9 +1040,13 @@ export interface FileRouteTypes {
     | '/radio/top-100'
     | '/radio/top10'
     | '/tube/about'
+    | '/tube/copyright'
+    | '/tube/disclaimer'
     | '/tube/privacy'
     | '/tube/terms'
     | '/tv/about'
+    | '/tv/copyright'
+    | '/tv/disclaimer'
     | '/tv/privacy'
     | '/tv/terms'
     | '/freshflix'
@@ -986,11 +1107,17 @@ export interface FileRouteTypes {
     | '/freshflix/series'
     | '/freshflix/terms'
     | '/freshflix/watchlist'
+    | '/games/about'
+    | '/games/copyright'
+    | '/games/disclaimer'
     | '/games/history'
+    | '/games/privacy'
+    | '/games/terms'
     | '/more/$repo'
     | '/music/about'
     | '/music/artists'
     | '/music/copyright'
+    | '/music/disclaimer'
     | '/music/discover'
     | '/music/eddykenzo'
     | '/music/privacy'
@@ -1002,6 +1129,7 @@ export interface FileRouteTypes {
     | '/radio/about'
     | '/radio/artists'
     | '/radio/copyright'
+    | '/radio/disclaimer'
     | '/radio/discover'
     | '/radio/eddykenzo'
     | '/radio/live'
@@ -1011,9 +1139,13 @@ export interface FileRouteTypes {
     | '/radio/top-100'
     | '/radio/top10'
     | '/tube/about'
+    | '/tube/copyright'
+    | '/tube/disclaimer'
     | '/tube/privacy'
     | '/tube/terms'
     | '/tv/about'
+    | '/tv/copyright'
+    | '/tv/disclaimer'
     | '/tv/privacy'
     | '/tv/terms'
     | '/freshflix/'
@@ -1272,11 +1404,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesIndexRouteImport
       parentRoute: typeof GamesRoute
     }
+    '/games/about': {
+      id: '/games/about'
+      path: '/about'
+      fullPath: '/games/about'
+      preLoaderRoute: typeof GamesAboutRouteImport
+      parentRoute: typeof GamesRoute
+    }
+    '/games/copyright': {
+      id: '/games/copyright'
+      path: '/copyright'
+      fullPath: '/games/copyright'
+      preLoaderRoute: typeof GamesCopyrightRouteImport
+      parentRoute: typeof GamesRoute
+    }
+    '/games/disclaimer': {
+      id: '/games/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/games/disclaimer'
+      preLoaderRoute: typeof GamesDisclaimerRouteImport
+      parentRoute: typeof GamesRoute
+    }
     '/games/history': {
       id: '/games/history'
       path: '/history'
       fullPath: '/games/history'
       preLoaderRoute: typeof GamesHistoryRouteImport
+      parentRoute: typeof GamesRoute
+    }
+    '/games/privacy': {
+      id: '/games/privacy'
+      path: '/privacy'
+      fullPath: '/games/privacy'
+      preLoaderRoute: typeof GamesPrivacyRouteImport
+      parentRoute: typeof GamesRoute
+    }
+    '/games/terms': {
+      id: '/games/terms'
+      path: '/terms'
+      fullPath: '/games/terms'
+      preLoaderRoute: typeof GamesTermsRouteImport
       parentRoute: typeof GamesRoute
     }
     '/more/$repo': {
@@ -1312,6 +1479,13 @@ declare module '@tanstack/react-router' {
       path: '/copyright'
       fullPath: '/music/copyright'
       preLoaderRoute: typeof MusicCopyrightRouteImport
+      parentRoute: typeof MusicRoute
+    }
+    '/music/disclaimer': {
+      id: '/music/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/music/disclaimer'
+      preLoaderRoute: typeof MusicDisclaimerRouteImport
       parentRoute: typeof MusicRoute
     }
     '/music/discover': {
@@ -1398,6 +1572,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RadioCopyrightRouteImport
       parentRoute: typeof RadioRoute
     }
+    '/radio/disclaimer': {
+      id: '/radio/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/radio/disclaimer'
+      preLoaderRoute: typeof RadioDisclaimerRouteImport
+      parentRoute: typeof RadioRoute
+    }
     '/radio/discover': {
       id: '/radio/discover'
       path: '/discover'
@@ -1468,6 +1649,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TubeAboutRouteImport
       parentRoute: typeof TubeRoute
     }
+    '/tube/copyright': {
+      id: '/tube/copyright'
+      path: '/copyright'
+      fullPath: '/tube/copyright'
+      preLoaderRoute: typeof TubeCopyrightRouteImport
+      parentRoute: typeof TubeRoute
+    }
+    '/tube/disclaimer': {
+      id: '/tube/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/tube/disclaimer'
+      preLoaderRoute: typeof TubeDisclaimerRouteImport
+      parentRoute: typeof TubeRoute
+    }
     '/tube/privacy': {
       id: '/tube/privacy'
       path: '/privacy'
@@ -1494,6 +1689,20 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/tv/about'
       preLoaderRoute: typeof TvAboutRouteImport
+      parentRoute: typeof TvRoute
+    }
+    '/tv/copyright': {
+      id: '/tv/copyright'
+      path: '/copyright'
+      fullPath: '/tv/copyright'
+      preLoaderRoute: typeof TvCopyrightRouteImport
+      parentRoute: typeof TvRoute
+    }
+    '/tv/disclaimer': {
+      id: '/tv/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/tv/disclaimer'
+      preLoaderRoute: typeof TvDisclaimerRouteImport
       parentRoute: typeof TvRoute
     }
     '/tv/privacy': {
@@ -1722,7 +1931,12 @@ const FreshflixRouteWithChildren = FreshflixRoute._addFileChildren(
 )
 
 interface GamesRouteChildren {
+  GamesAboutRoute: typeof GamesAboutRoute
+  GamesCopyrightRoute: typeof GamesCopyrightRoute
+  GamesDisclaimerRoute: typeof GamesDisclaimerRoute
   GamesHistoryRoute: typeof GamesHistoryRoute
+  GamesPrivacyRoute: typeof GamesPrivacyRoute
+  GamesTermsRoute: typeof GamesTermsRoute
   GamesIndexRoute: typeof GamesIndexRoute
   GamesCategorySlugRoute: typeof GamesCategorySlugRoute
   GamesGameSlugRoute: typeof GamesGameSlugRoute
@@ -1731,7 +1945,12 @@ interface GamesRouteChildren {
 }
 
 const GamesRouteChildren: GamesRouteChildren = {
+  GamesAboutRoute: GamesAboutRoute,
+  GamesCopyrightRoute: GamesCopyrightRoute,
+  GamesDisclaimerRoute: GamesDisclaimerRoute,
   GamesHistoryRoute: GamesHistoryRoute,
+  GamesPrivacyRoute: GamesPrivacyRoute,
+  GamesTermsRoute: GamesTermsRoute,
   GamesIndexRoute: GamesIndexRoute,
   GamesCategorySlugRoute: GamesCategorySlugRoute,
   GamesGameSlugRoute: GamesGameSlugRoute,
@@ -1745,6 +1964,7 @@ interface MusicRouteChildren {
   MusicAboutRoute: typeof MusicAboutRoute
   MusicArtistsRoute: typeof MusicArtistsRoute
   MusicCopyrightRoute: typeof MusicCopyrightRoute
+  MusicDisclaimerRoute: typeof MusicDisclaimerRoute
   MusicDiscoverRoute: typeof MusicDiscoverRoute
   MusicEddykenzoRoute: typeof MusicEddykenzoRoute
   MusicPrivacyRoute: typeof MusicPrivacyRoute
@@ -1763,6 +1983,7 @@ const MusicRouteChildren: MusicRouteChildren = {
   MusicAboutRoute: MusicAboutRoute,
   MusicArtistsRoute: MusicArtistsRoute,
   MusicCopyrightRoute: MusicCopyrightRoute,
+  MusicDisclaimerRoute: MusicDisclaimerRoute,
   MusicDiscoverRoute: MusicDiscoverRoute,
   MusicEddykenzoRoute: MusicEddykenzoRoute,
   MusicPrivacyRoute: MusicPrivacyRoute,
@@ -1783,6 +2004,7 @@ interface RadioRouteChildren {
   RadioAboutRoute: typeof RadioAboutRoute
   RadioArtistsRoute: typeof RadioArtistsRoute
   RadioCopyrightRoute: typeof RadioCopyrightRoute
+  RadioDisclaimerRoute: typeof RadioDisclaimerRoute
   RadioDiscoverRoute: typeof RadioDiscoverRoute
   RadioEddykenzoRoute: typeof RadioEddykenzoRoute
   RadioLiveRoute: typeof RadioLiveRoute
@@ -1803,6 +2025,7 @@ const RadioRouteChildren: RadioRouteChildren = {
   RadioAboutRoute: RadioAboutRoute,
   RadioArtistsRoute: RadioArtistsRoute,
   RadioCopyrightRoute: RadioCopyrightRoute,
+  RadioDisclaimerRoute: RadioDisclaimerRoute,
   RadioDiscoverRoute: RadioDiscoverRoute,
   RadioEddykenzoRoute: RadioEddykenzoRoute,
   RadioLiveRoute: RadioLiveRoute,
@@ -1823,6 +2046,8 @@ const RadioRouteWithChildren = RadioRoute._addFileChildren(RadioRouteChildren)
 
 interface TubeRouteChildren {
   TubeAboutRoute: typeof TubeAboutRoute
+  TubeCopyrightRoute: typeof TubeCopyrightRoute
+  TubeDisclaimerRoute: typeof TubeDisclaimerRoute
   TubePrivacyRoute: typeof TubePrivacyRoute
   TubeTermsRoute: typeof TubeTermsRoute
   TubeIndexRoute: typeof TubeIndexRoute
@@ -1832,6 +2057,8 @@ interface TubeRouteChildren {
 
 const TubeRouteChildren: TubeRouteChildren = {
   TubeAboutRoute: TubeAboutRoute,
+  TubeCopyrightRoute: TubeCopyrightRoute,
+  TubeDisclaimerRoute: TubeDisclaimerRoute,
   TubePrivacyRoute: TubePrivacyRoute,
   TubeTermsRoute: TubeTermsRoute,
   TubeIndexRoute: TubeIndexRoute,
@@ -1843,6 +2070,8 @@ const TubeRouteWithChildren = TubeRoute._addFileChildren(TubeRouteChildren)
 
 interface TvRouteChildren {
   TvAboutRoute: typeof TvAboutRoute
+  TvCopyrightRoute: typeof TvCopyrightRoute
+  TvDisclaimerRoute: typeof TvDisclaimerRoute
   TvPrivacyRoute: typeof TvPrivacyRoute
   TvTermsRoute: typeof TvTermsRoute
   TvIndexRoute: typeof TvIndexRoute
@@ -1850,6 +2079,8 @@ interface TvRouteChildren {
 
 const TvRouteChildren: TvRouteChildren = {
   TvAboutRoute: TvAboutRoute,
+  TvCopyrightRoute: TvCopyrightRoute,
+  TvDisclaimerRoute: TvDisclaimerRoute,
   TvPrivacyRoute: TvPrivacyRoute,
   TvTermsRoute: TvTermsRoute,
   TvIndexRoute: TvIndexRoute,
