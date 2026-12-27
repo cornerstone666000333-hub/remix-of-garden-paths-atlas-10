@@ -34,7 +34,7 @@ function renderAppBar() {
 it('carries the slogan in the top bar', () => {
   renderAppBar();
   const slogan = screen.getByText(BRAND_SLOGAN);
-  expect(slogan.closest('a')).toHaveAttribute('href', '/');
+  expect(slogan.closest('a')).toHaveAttribute('href', '/library');
 });
 
 it('keeps the Library tab active on library pages', () => {
@@ -51,11 +51,11 @@ it('switches the active tab to Entertainment inside Fresh TV', () => {
   expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('data-active', 'false');
 });
 
-it('shows only the Library and Entertainment bottom links', () => {
+it('shows Library, Bookshop and Entertainment bottom links', () => {
   routerMock.pathname = '/';
   render(<AppBottomNav />);
-  expect(screen.getAllByRole('link')).toHaveLength(2);
-  for (const name of ['Library', 'Entertainment']) {
+  expect(screen.getAllByRole('link')).toHaveLength(3);
+  for (const name of ['Library', 'Bookshop', 'Entertainment']) {
     const tab = screen.getByRole('link', { name });
     expect(tab.querySelector('.app-bottom-nav-icon svg')).toBeTruthy();
     expect(tab.querySelector('.app-bottom-nav-label')?.textContent).toBe(name);

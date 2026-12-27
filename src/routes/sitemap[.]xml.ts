@@ -1,3 +1,4 @@
+import { bookshopPaths } from '@/data/bookshop';
 import { createFileRoute } from '@tanstack/react-router';
 import { getRouterInstance } from '@tanstack/react-start';
 import { isSitemapRouteIncluded, publicCatalogPaths, SITEMAP_BASE_URL, sitemapPathForLocation, sitemapStaticPaths, sitemapXML } from '@/lib/sitemap';
@@ -10,7 +11,7 @@ export const Route = createFileRoute('/sitemap.xml')({
   staticData: { sitemap: false },
   server: { handlers: { GET: async () => {
     const router = await getRouterInstance();
-    const entries = sitemapStaticPaths(router).map(path => ({ path }));
+    const entries = [...sitemapStaticPaths(router), ...bookshopPaths()].map(path => ({ path }));
     if (isSitemapRouteIncluded(router.routesById['/$'])) {
       for (const pathname of publicCatalogPaths()) {
         const location = router.buildLocation({ to: '/$', params: { _splat: pathname.slice(1) }, search: () => ({}), hash: '' });

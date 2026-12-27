@@ -20,7 +20,7 @@ export const SideDrawer = memo(function SideDrawer({ mobileOpen, pathname, openP
     <aside id="library-navigation" className="library-sidenav" aria-label="Class navigation">
       <div className="library-sidenav-heading"><span>Library</span><Button variant="source" size="source" className="library-mobile-close library-icon-control" aria-label="Close class menu" onClick={onCloseAndFocus}><X /></Button></div>
       <nav aria-label="Library navigation">
-        <Button asChild variant="source" size="source" className={`library-menu-control library-menu-home ${pathname === '/' ? 'library-menu-active' : ''}`}><a href="/" onClick={onNavigate} aria-current={pathname === '/' ? 'page' : undefined}><Home /><span>Library home</span></a></Button>
+        <Button asChild variant="source" size="source" className={`library-menu-control library-menu-home ${pathname === '/library' ? 'library-menu-active' : ''}`}><a href="/library" onClick={onNavigate} aria-current={pathname === '/library' ? 'page' : undefined}><Home /><span>Library home</span></a></Button>
         <NavTree items={menu} pathname={pathname} openPath={openPath} onToggle={onToggleBranch} onNavigate={onNavigate} />
       </nav>
     </aside>

@@ -52,7 +52,7 @@ export const AppBar = memo(function AppBar({ triggerRef, menuExpanded, installOp
   return <><WoodenTopBar menu={
     <Button ref={triggerRef} variant="source" size="source" className="library-icon-control" aria-label="Toggle class menu" aria-controls="library-navigation" aria-expanded={menuExpanded} onClick={onToggleMenu} title="Class menu"><Menu /></Button>
     } brand={
-    <Button asChild variant="source" size="source" className="library-brand"><Link to="/"><span>FRESH TEACHER'S LIBRARY</span><BrandSlogan className="library-brand-caption" /></Link></Button>
+    <Button asChild variant="source" size="source" className="library-brand"><Link to="/library"><span>FRESH TEACHER'S LIBRARY</span><BrandSlogan className="library-brand-caption" /></Link></Button>
     } actions={<>
       <Button ref={searchTrigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search the library" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} title={`Search the library (${shortcut})`} onPointerEnter={warmSearchOnIntent} onFocus={warmSearchOnIntent} onClick={() => { warmSearch(); onCloseInstall(); setSearchOpen(true); }}><Search /><SearchShortcut /></Button>
       <ThemeToggle />

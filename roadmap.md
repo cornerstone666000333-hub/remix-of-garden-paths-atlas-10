@@ -179,3 +179,15 @@
 - [x] Expand About Us, Disclaimer, Terms of Service and Privacy Policy across the Library and all six Entertainment sections with verified practices.
 - [x] Check all 28 rendered pages and 320px privacy-page readability; section link/export/ad-exclusion tests pass and the build is clean.
 - [ ] Owner review of legal wording before production deployment (requires the owner's review and applicable legal advice).
+
+# Bookshop
+- [ ] Replace only the Bookshop doors and arrow with the my-msg.co/wow reference and verify entrance opening on desktop and phone.
+- [x] Add Library-style glass shelves, category menus, book listings, details and bottom navigation from Nursery to Tertiary.
+- [x] Fix duplicated Bookshop class prefixes; nine focused tests pass. Desktop and 360px phone checks pass for class/category/details navigation, refresh, list/search state, dark theme and Library return; all 17 class menus show five categories. Publishing addresses are included; a full production export was not run.
+- [ ] Replace clearly labelled examples with real stock, covers and prices (waits on owner's catalog); sales remain unavailable.
+
+# Bookshop-first catalog import
+- [ ] Bake all 10 uploaded catalogs into small browse pages, seller search indexes and detail shards.
+- [ ] Replace example cards/details with real catalog metadata, search, seller filtering and pagination.
+- [ ] Make Bookshop the entry point while preserving the free Library and bounded publishing paths.
+- [ ] Verify catalog integrity, search, navigation, phone/desktop appearance and build checks.

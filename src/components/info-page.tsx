@@ -11,7 +11,7 @@ export function infoHead(path: string, title: string, description: string) {
 export function InfoPage({ title, sections }: { title: string; sections: InfoSection[] }) {
   return <article className="info-page">
     <style>{styles}</style>
-    <Link to="/" className="info-page__back">← Back to Library</Link>
+    <Link to="/library" className="info-page__back">← Back to Library</Link>
     <h1>{title}</h1>
     {sections.map(s => <section key={s.heading}>
       <h2>{s.heading}</h2>

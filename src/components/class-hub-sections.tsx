@@ -61,7 +61,7 @@ export function ClassHubSections({ data }: { data: ClassHubData }) {
   const className = titleCase(data.heading.replace(/\s+CLASS$/i, ''));
 
   return <div className="class-sections">
-    <a className="class-sections__back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Library</a>
+    <a className="class-sections__back" href="/library"><ArrowLeft size={16} aria-hidden="true" /> Library</a>
     <h1>{className}</h1>
 
     {topPicks.length > 0 && <nav className="class-sections__picks" aria-label={`${className} top picks`}>
