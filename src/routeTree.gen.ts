@@ -17,6 +17,7 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EntertainmentRouteImport } from './routes/entertainment'
 import { Route as FreshflixRouteImport } from './routes/freshflix'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RadioRouteImport } from './routes/radio'
@@ -25,6 +26,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TubeRouteImport } from './routes/tube'
 import { Route as TvRouteImport } from './routes/tv'
+import { Route as BookshopIndexRouteImport } from './routes/bookshop.index'
+import { Route as BookshopSplatRouteImport } from './routes/bookshop.$'
 import { Route as DocSlugRouteImport } from './routes/doc.$slug'
 import { Route as FreshflixIndexRouteImport } from './routes/freshflix.index'
 import { Route as FreshflixAboutRouteImport } from './routes/freshflix.about'
@@ -147,6 +150,11 @@ const GamesRoute = GamesRouteImport.update({
   path: '/games',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MusicRoute = MusicRouteImport.update({
   id: '/music',
   path: '/music',
@@ -185,6 +193,16 @@ const TubeRoute = TubeRouteImport.update({
 const TvRoute = TvRouteImport.update({
   id: '/tv',
   path: '/tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookshopIndexRoute = BookshopIndexRouteImport.update({
+  id: '/bookshop/',
+  path: '/bookshop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookshopSplatRoute = BookshopSplatRouteImport.update({
+  id: '/bookshop/$',
+  path: '/bookshop/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocSlugRoute = DocSlugRouteImport.update({
@@ -603,6 +621,7 @@ export interface FileRoutesByFullPath {
   '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
+  '/library': typeof LibraryRoute
   '/music': typeof MusicRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/radio': typeof RadioRouteWithChildren
@@ -611,6 +630,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/tube': typeof TubeRouteWithChildren
   '/tv': typeof TvRouteWithChildren
+  '/bookshop/$': typeof BookshopSplatRoute
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -662,6 +682,7 @@ export interface FileRoutesByFullPath {
   '/tv/disclaimer': typeof TvDisclaimerRoute
   '/tv/privacy': typeof TvPrivacyRoute
   '/tv/terms': typeof TvTermsRoute
+  '/bookshop/': typeof BookshopIndexRoute
   '/freshflix/': typeof FreshflixIndexRoute
   '/games/': typeof GamesIndexRoute
   '/music/': typeof MusicIndexRoute
@@ -700,10 +721,12 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/entertainment': typeof EntertainmentRoute
+  '/library': typeof LibraryRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/bookshop/$': typeof BookshopSplatRoute
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -755,6 +778,7 @@ export interface FileRoutesByTo {
   '/tv/disclaimer': typeof TvDisclaimerRoute
   '/tv/privacy': typeof TvPrivacyRoute
   '/tv/terms': typeof TvTermsRoute
+  '/bookshop': typeof BookshopIndexRoute
   '/freshflix': typeof FreshflixIndexRoute
   '/games': typeof GamesIndexRoute
   '/music': typeof MusicIndexRoute
@@ -796,6 +820,7 @@ export interface FileRoutesById {
   '/entertainment': typeof EntertainmentRoute
   '/freshflix': typeof FreshflixRouteWithChildren
   '/games': typeof GamesRouteWithChildren
+  '/library': typeof LibraryRoute
   '/music': typeof MusicRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/radio': typeof RadioRouteWithChildren
@@ -804,6 +829,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/tube': typeof TubeRouteWithChildren
   '/tv': typeof TvRouteWithChildren
+  '/bookshop/$': typeof BookshopSplatRoute
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -855,6 +881,7 @@ export interface FileRoutesById {
   '/tv/disclaimer': typeof TvDisclaimerRoute
   '/tv/privacy': typeof TvPrivacyRoute
   '/tv/terms': typeof TvTermsRoute
+  '/bookshop/': typeof BookshopIndexRoute
   '/freshflix/': typeof FreshflixIndexRoute
   '/games/': typeof GamesIndexRoute
   '/music/': typeof MusicIndexRoute
@@ -897,6 +924,7 @@ export interface FileRouteTypes {
     | '/entertainment'
     | '/freshflix'
     | '/games'
+    | '/library'
     | '/music'
     | '/privacy'
     | '/radio'
@@ -905,6 +933,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tube'
     | '/tv'
+    | '/bookshop/$'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -956,6 +985,7 @@ export interface FileRouteTypes {
     | '/tv/disclaimer'
     | '/tv/privacy'
     | '/tv/terms'
+    | '/bookshop/'
     | '/freshflix/'
     | '/games/'
     | '/music/'
@@ -994,10 +1024,12 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/disclaimer'
     | '/entertainment'
+    | '/library'
     | '/privacy'
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/bookshop/$'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -1049,6 +1081,7 @@ export interface FileRouteTypes {
     | '/tv/disclaimer'
     | '/tv/privacy'
     | '/tv/terms'
+    | '/bookshop'
     | '/freshflix'
     | '/games'
     | '/music'
@@ -1089,6 +1122,7 @@ export interface FileRouteTypes {
     | '/entertainment'
     | '/freshflix'
     | '/games'
+    | '/library'
     | '/music'
     | '/privacy'
     | '/radio'
@@ -1097,6 +1131,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tube'
     | '/tv'
+    | '/bookshop/$'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -1148,6 +1183,7 @@ export interface FileRouteTypes {
     | '/tv/disclaimer'
     | '/tv/privacy'
     | '/tv/terms'
+    | '/bookshop/'
     | '/freshflix/'
     | '/games/'
     | '/music/'
@@ -1189,6 +1225,7 @@ export interface RootRouteChildren {
   EntertainmentRoute: typeof EntertainmentRoute
   FreshflixRoute: typeof FreshflixRouteWithChildren
   GamesRoute: typeof GamesRouteWithChildren
+  LibraryRoute: typeof LibraryRoute
   MusicRoute: typeof MusicRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   RadioRoute: typeof RadioRouteWithChildren
@@ -1197,9 +1234,11 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TubeRoute: typeof TubeRouteWithChildren
   TvRoute: typeof TvRouteWithChildren
+  BookshopSplatRoute: typeof BookshopSplatRoute
   DocSlugRoute: typeof DocSlugRoute
   MoreRepoRoute: typeof MoreRepoRoute
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
+  BookshopIndexRoute: typeof BookshopIndexRoute
   ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
   ApiPublicTestDocumentRoute: typeof ApiPublicTestDocumentRoute
   ApiPublicSongFileNameRoute: typeof ApiPublicSongFileNameRoute
@@ -1264,6 +1303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/music': {
       id: '/music'
       path: '/music'
@@ -1318,6 +1364,20 @@ declare module '@tanstack/react-router' {
       path: '/tv'
       fullPath: '/tv'
       preLoaderRoute: typeof TvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookshop/': {
+      id: '/bookshop/'
+      path: '/bookshop'
+      fullPath: '/bookshop/'
+      preLoaderRoute: typeof BookshopIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookshop/$': {
+      id: '/bookshop/$'
+      path: '/bookshop/$'
+      fullPath: '/bookshop/$'
+      preLoaderRoute: typeof BookshopSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doc/$slug': {
@@ -2097,6 +2157,7 @@ const rootRouteChildren: RootRouteChildren = {
   EntertainmentRoute: EntertainmentRoute,
   FreshflixRoute: FreshflixRouteWithChildren,
   GamesRoute: GamesRouteWithChildren,
+  LibraryRoute: LibraryRoute,
   MusicRoute: MusicRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   RadioRoute: RadioRouteWithChildren,
@@ -2105,9 +2166,11 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TubeRoute: TubeRouteWithChildren,
   TvRoute: TvRouteWithChildren,
+  BookshopSplatRoute: BookshopSplatRoute,
   DocSlugRoute: DocSlugRoute,
   MoreRepoRoute: MoreRepoRoute,
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
+  BookshopIndexRoute: BookshopIndexRoute,
   ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
   ApiPublicTestDocumentRoute: ApiPublicTestDocumentRoute,
   ApiPublicSongFileNameRoute: ApiPublicSongFileNameRoute,

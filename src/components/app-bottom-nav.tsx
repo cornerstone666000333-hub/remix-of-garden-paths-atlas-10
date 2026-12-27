@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { LibraryBig, Clapperboard } from 'lucide-react';
+import { LibraryBig, Clapperboard, ShoppingBag } from 'lucide-react';
 import { themeSectionForPath, type ThemeSection } from '@/lib/theme';
 
 export type AppSection = ThemeSection;
@@ -22,7 +22,8 @@ export function appSection(pathname: string): AppSection {
 }
 
 const tabs = [
-  { section: 'library', to: '/', label: 'Library', Icon: LibraryBig },
+  { section: 'library', to: '/library', label: 'Library', Icon: LibraryBig },
+  { section: 'bookshop', to: '/bookshop', label: 'Bookshop', Icon: ShoppingBag },
   { section: 'entertainment', to: '/entertainment', label: 'Entertainment', Icon: Clapperboard },
 ] as const;
 
@@ -31,7 +32,7 @@ export function AppBottomNav() {
   // state.location is the destination as soon as a navigation starts, so the tab flips on tap.
   const pathname = useRouterState({ select: s => s.location.pathname });
   const pending = useRouterState({ select: s => s.status === 'pending' });
-  const current = pathname === '/entertainment' || appSection(pathname) !== 'library' ? 'entertainment' : 'library';
+  const current = /^\/bookshop(?:\/|$)/.test(pathname) ? 'bookshop' : pathname === '/entertainment' || appSection(pathname) !== 'library' ? 'entertainment' : 'library';
   return (
     <nav className="app-bottom-nav" aria-label="App sections">
       {tabs.map(({ section, to, label, Icon }) => {
