@@ -1,4 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+// Check retained series data without enabling the archive in the live app.
+vi.mock("@/lib/freshflix/catalog-visibility", () => ({
+  MAASOKULUTIMBE_ONLY: false,
+  visibleMovieSources: <T,>(archived: readonly T[], imported: readonly T[]) => [...archived, ...imported],
+}));
 import { episodeUrl, listLugandaSeries } from "@/lib/freshflix/luganda-series";
 
 const show = {

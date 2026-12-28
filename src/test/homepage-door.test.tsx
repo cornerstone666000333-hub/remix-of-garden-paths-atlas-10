@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Route } from '@/routes/index';
+import { Route } from '@/routes/library';
 import christmasSongUrl from '@/assets/xmasong.mp3?url';
 import { LibraryDoorAudio } from '@/components/library-door-audio';
 import { SnowflakeToggle } from '@/components/navigation/snowflake-toggle';

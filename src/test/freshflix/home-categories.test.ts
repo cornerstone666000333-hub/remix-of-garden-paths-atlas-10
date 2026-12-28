@@ -1,14 +1,25 @@
-import { describe, expect, it } from "vitest";
-import rawMovies from "@/data/freshflix/luganda-movies.json";
-import { catalogKey, getVjCatalog, listVjs, releaseCatalogKey, splitByVj } from "@/lib/freshflix/luganda-movies";
+import { describe, expect, it , vi } from "vitest";
+// Retained archive behavior is tested independently of the live outage catalog.
+// catalog-visibility/imported-catalog tests exercise the real imported-only mode.
+vi.mock("@/lib/freshflix/catalog-visibility", () => ({
+  MAASOKULUTIMBE_ONLY: false,
+  visibleMovieSources: <T,>(archived: readonly T[], imported: readonly T[]) => [...archived, ...imported],
+}));
+vi.mock("@/data/freshflix/maasokulutimbe-movies.json", () => ({ default: { translated: [], original: [] } }));
+vi.mock("@/data/freshflix/catalog-summary.json", async () => {
+  const { buildCatalogSummary } = await import("@/lib/freshflix/luganda-movies");
+  return { default: buildCatalogSummary() };
+});
+
+import { catalogKey, getVjCatalog, listVjs, listTranslatedMovies, releaseCatalogKey, splitByVj } from "@/lib/freshflix/luganda-movies";
 import { GENRES, getAllCategories, getCategoryBySlug } from "@/lib/freshflix/categories";
 import { homeRows } from "@/lib/freshflix/media-browsing";
 import type { MediaCardData } from "@/lib/freshflix/tmdb.functions";
 
 describe("Expanded home categories", () => {
   it("counts every VJ's release of a movie separately, including movies without a named VJ", () => {
-    const releases = new Set(rawMovies.map(releaseCatalogKey));
-    expect(releases.size).toBeGreaterThan(new Set(rawMovies.map(catalogKey)).size);
+    const releases = new Set(listTranslatedMovies().map(releaseCatalogKey));
+    expect(releases.size).toBeGreaterThan(new Set(listTranslatedMovies().map(catalogKey)).size);
     expect(getCategoryBySlug("luganda-translated")?.count).toBe(releases.size);
     expect(getVjCatalog("all", 0, 1).total).toBe(releases.size);
   });
@@ -28,7 +39,7 @@ describe("Expanded home categories", () => {
     expect(split).toHaveLength(evilDead.length + 3);
   });
   it("includes every named VJ, even VJs with one translated movie", () => {
-    const names = [...new Set(rawMovies.map((m) => m.vj))].filter((name) => name !== "Luganda Translated").sort();
+    const names = [...new Set(listTranslatedMovies().map((m) => m.vj))].filter((name) => name !== "Luganda Translated").sort();
     expect(listVjs().map((vj) => vj.name).sort()).toEqual(names);
     expect(listVjs().find((vj) => vj.name === "VJ Shao")?.count).toBeGreaterThanOrEqual(1);
     expect(getAllCategories().filter((c) => c.group === "vj").map((c) => c.title).sort()).toEqual(names);

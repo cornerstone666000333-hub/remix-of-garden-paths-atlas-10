@@ -3,6 +3,7 @@
 import { cardBadge, findLugandaStreams, findNonTranslatedStreams, getLugandaCardInfo, getLugandaThumbnail } from "./luganda-movies";
 import type { MediaCardData, MediaDetail } from "./movie-catalog";
 import type { StreamInfo } from "./luganda-shared";
+import { preferredMovieStreams } from "./playback-source";
 
 export function decorateCard<T extends MediaCardData>(m: T): T {
   if (m.badge) return m;
@@ -28,7 +29,7 @@ export function decorateDeep<T>(value: T): T {
   return (isCard(out) ? decorateCard(out) : out) as T;
 }
 
-const trim = (list: { vj: string; href: string }[]): StreamInfo[] => list.map(({ vj, href }) => ({ vj, href }));
+const trim = (list: { vj: string; href: string }[]): StreamInfo[] => preferredMovieStreams(list).map(({ vj, href }) => ({ vj, href }));
 
 /** Playable releases for a detail page, matching the player's translated-then-original order. */
 export function withStreams(d: MediaDetail): MediaDetail {

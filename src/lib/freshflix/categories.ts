@@ -1,5 +1,6 @@
 // A small pre-built summary keeps the full catalog JSON out of the browser bundle.
 import summary from "@/data/freshflix/catalog-summary.json";
+import { MAASOKULUTIMBE_ONLY } from "./catalog-visibility";
 
 export const GENRES: [string, number][] = [
   ["Action Movies", 28],
@@ -111,7 +112,7 @@ const TITLE_ALIASES: Record<string, string> = {
   "trending this week": "trending-now",
 };
 
-const ALL_CATEGORIES: CategoryDef[] = [
+const ALL_CATEGORIES: CategoryDef[] = ([
   {
     slug: "luganda-translated",
     title: "Luganda Translated",
@@ -171,7 +172,7 @@ const ALL_CATEGORIES: CategoryDef[] = [
     group: "genre" as const,
     source: { type: "tmdb-genre" as const, genreId },
   })),
-];
+] satisfies CategoryDef[]).filter((category) => !MAASOKULUTIMBE_ONLY || !["trailer", "featured", "genre"].includes(category.group));
 
 const bySlug = new Map(ALL_CATEGORIES.map((c) => [c.slug, c]));
 const slugByTitle = new Map(ALL_CATEGORIES.map((c) => [c.title.toLowerCase(), c.slug]));

@@ -8,9 +8,6 @@ import capturedCssUrl from '@/styles/captured.css?url';
 import { useRouteStylesheets } from '@/lib/route-stylesheets';
 
 import { bookshopClassKey, GLASS_SHELF_URL, bookshopManifest, bookshopCategories } from '@/data/bookshop';
-import bookshopLeftDoor from '@/assets/bookshop-green-door-left.webp.asset.json';
-import bookshopRightDoor from '@/assets/bookshop-green-door-right.webp.asset.json';
-import bookshopArrow from '@/assets/bookshop-yellow-entry-arrow.png.asset.json';
 
 export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
   useRouteStylesheets([capturedCssUrl]);
@@ -58,14 +55,14 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
   return <><div className={`library-homepage${bookshop ? ' bookshop-homepage' : ''}`}>
     <style>{repairCSS}</style>
     <Button {...doorProps} className={`leftcurtain${doorState}`}>
-      <img src={bookshop ? bookshopLeftDoor.url : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp"} alt="" width={648} height={2256} fetchPriority="high" decoding="async" />
+      <img src={bookshop ? "/site-assets/bookshop-left-door.webp" : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp"} alt="" width={bookshop ? 459 : 648} height={bookshop ? 1600 : 2256} fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rightcurtain${doorState}`}>
-      <img src={bookshop ? bookshopRightDoor.url : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp"} alt="" width={648} height={2256} fetchPriority="high" decoding="async" />
+      <img src={bookshop ? "/site-assets/bookshop-right-door.webp" : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp"} alt="" width={bookshop ? 459 : 648} height={bookshop ? 1600 : 2256} fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rope${doorState}`}>
       <b className="door-instruction">Tap on the door to enter</b>
-      <img className="door-arrow" src={bookshop ? bookshopArrow.url : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp"} alt="" width={bookshop ? 100 : 70} height={bookshop ? 243 : undefined} decoding="async" />
+      <img className="door-arrow" src={bookshop ? "/site-assets/bookshop-entry-arrow.webp" : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp"} alt="" width={bookshop ? 150 : 70} height={bookshop ? 300 : undefined} decoding="async" />
     </Button>
     <div className="container">
       <p className="homepage-instruction">Choose one class from the shelf to continue.</p>

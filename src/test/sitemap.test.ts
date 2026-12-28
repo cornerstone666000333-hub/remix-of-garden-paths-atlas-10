@@ -45,7 +45,8 @@ describe('public library sitemap', () => {
     const paths = freshflixCategoryPaths();
     expect(paths).toContain('/freshflix/category/luganda-translated');
     expect(paths).toContain('/freshflix/category/vj-junior');
-    expect(paths).toContain('/freshflix/category/action-movies');
+    expect(paths).toContain('/freshflix/category/translated-action-movies');
+    expect(paths).not.toContain('/freshflix/category/action-movies');
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toEqual(categorySlugs.map(slug => `/freshflix/category/${slug}`));
     expect(githubPagesPaths()).toEqual(expect.arrayContaining(paths));

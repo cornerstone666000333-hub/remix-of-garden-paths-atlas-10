@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { liveTvCountryCounts } from '../src/lib/freshflix/live-tv';
-import { getVjCatalog, getNonTranslatedCatalog } from '../src/lib/freshflix/luganda-movies';
+import { buildCatalogSummary, getVjCatalog, getNonTranslatedCatalog, listTranslatedMovies, listNonTranslatedMovies, localMovieId } from '../src/lib/freshflix/luganda-movies';
 import radioMetadata from '../src/lib/music/radio-catalog-metadata.json';
 
 // Production builds regenerate this summary; run bun run counts:entertainment for a manual refresh.
@@ -22,4 +22,6 @@ const counts = {
   games: games.total,
 };
 await writeFile('src/data/entertainment-counts.json', JSON.stringify(counts, null, 2) + '\n');
+await writeFile('src/data/freshflix/visible-movie-ids.json', JSON.stringify([...new Set([...listTranslatedMovies(), ...listNonTranslatedMovies()].map(localMovieId))]) + '\n');
+await writeFile('src/data/freshflix/catalog-summary.json', JSON.stringify(buildCatalogSummary(), null, 2) + '\n');
 console.log(counts);

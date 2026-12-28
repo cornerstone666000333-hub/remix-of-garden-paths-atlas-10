@@ -146,6 +146,10 @@ describe("Vidstack playback configuration", () => {
     act(() => forwardError({ code: 4, message: "Unavailable" }));
     expect(onError).toHaveBeenCalledTimes(1);
   });
+  it('automatically routes full movie YouTube links to the YouTube provider', () => {
+    render(<MoviePlayer src="https://www.youtube.com/embed/N502hwrSqPs" title="Full movie" onError={vi.fn()} />);
+    expect(captured.player['src']).toBe('https://www.youtube.com/watch?v=N502hwrSqPs');
+  });
 
   it("offers help after 20 seconds without failing or stopping a slow YouTube trailer", () => {
     vi.useFakeTimers();

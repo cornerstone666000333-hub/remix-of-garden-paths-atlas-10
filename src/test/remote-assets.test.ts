@@ -1,4 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+// Archived series artwork remains restorable during the provider outage.
+vi.mock("@/lib/freshflix/catalog-visibility", () => ({
+  MAASOKULUTIMBE_ONLY: false,
+  visibleMovieSources: <T,>(archived: readonly T[], imported: readonly T[]) => [...archived, ...imported],
+}));
 import { toRemoteAssetUrl } from "@/lib/remote-assets";
 import { listLugandaSeries, seriesCard } from "@/lib/freshflix/luganda-series";
 

@@ -13,6 +13,7 @@ import { selectedStreamIndex, translatorNames, vjSlug } from "@/lib/freshflix/se
 import { AdSenseBanner } from "./AdSenseBanner";
 import { VideoLoader } from "./VideoLoader";
 import { closePageDock, useDockItem } from "@/lib/freshflix/video-dock";
+import { movieFileExtension, youtubeMovieUrl } from "@/lib/freshflix/playback-source";
 
 // Keep the player lazy; available movies begin loading after hydration.
 let playerChunk: Promise<typeof import("./MoviePlayer")> | null = null;
@@ -155,6 +156,8 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
     setSlowLoading(false);
   }, [selectedIndex]);
   const activeStream = streams[streamIndex] ?? streams[0] ?? null;
+  const movieYouTube = activeStream ? youtubeMovieUrl(activeStream.href) : null;
+  const fileExtension = movieFileExtension(activeStream?.href ?? "");
   const showMovie = mode === "movie" && Boolean(activeStream) && !failed;
   const showTrailer = mode === "trailer" && Boolean(d.trailerKey) && !failed;
   // Recovery remains available even if the player chunk itself stalls.
@@ -190,7 +193,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         {showMovie && activeStream ? (
           <PlayerBoundary key={attempt} onError={fail}>
             <Suspense fallback={playerFallback}>
-              <MoviePlayer key={activeStream.href} src={activeStream.href} title={activeStream.vj ? `${d.title} (${activeStream.vj})` : d.title} onError={fail} onSlowLoadingChange={updateSlowLoading} />
+              <MoviePlayer key={activeStream.href} src={activeStream.href} title={activeStream.vj ? `${d.title} (${activeStream.vj})` : d.title} youtube={Boolean(movieYouTube)} onError={fail} onSlowLoadingChange={updateSlowLoading} />
             </Suspense>
           </PlayerBoundary>
         ) : showTrailer ? (
@@ -232,6 +235,9 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
           <Button variant="secondary" size="sm" className="min-h-11" onClick={cancel}>
             <X />Cancel
           </Button>
+          {showMovie && movieYouTube && <Button asChild variant="link" className="min-h-11 whitespace-normal">
+            <a href={movieYouTube} target="_blank" rel="noopener noreferrer"><ExternalLink />Open movie on YouTube</a>
+          </Button>}
           {showTrailer && d.trailerKey && (
           <Button asChild variant="link" className="min-h-11 whitespace-normal">
             <a href={`https://www.youtube.com/watch?v=${encodeURIComponent(d.trailerKey)}`} target="_blank" rel="noopener noreferrer">
@@ -247,12 +253,15 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         <div role="alert" className="absolute inset-0 z-[36] flex flex-col items-center justify-center gap-2 overflow-y-auto bg-background/85 p-3 text-center text-sm text-foreground sm:p-6">
           <p className="flex max-w-lg items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-primary" />
-            {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on FreshFlix." : "This trailer is not yet available on FreshFlix."}
+            {failed ? mode === "trailer" ? "Trailer playback failed. You can try watching on YouTube." : movieYouTube ? "YouTube could not play this movie here. Try opening it on YouTube." : fileExtension === "mkv" || fileExtension === "mov" ? "Your browser may not support this file's video or audio format. Try another version, or download it and open it in VLC." : "Playback failed. Please try again." : mode === "movie" ? "This movie is not yet available on FreshFlix." : "This trailer is not yet available on FreshFlix."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button size="sm" variant="secondary" className="min-h-11" onClick={cancel}>
               <X />Cancel
             </Button>
+            {failed && mode === "movie" && movieYouTube && <Button asChild size="sm" className="min-h-11 whitespace-normal">
+              <a href={movieYouTube} target="_blank" rel="noopener noreferrer"><ExternalLink />Open movie on YouTube</a>
+            </Button>}
             {failed && mode === "trailer" && d.trailerKey && (
               <Button asChild size="sm" className="min-h-11 whitespace-normal">
                 <a href={`https://www.youtube.com/watch?v=${encodeURIComponent(d.trailerKey)}`} target="_blank" rel="noopener noreferrer">
@@ -310,7 +319,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-0">
           <div className="flex flex-wrap items-center gap-2">
             {streams.length > 1 && (
-              <span className="text-sm font-medium text-muted-foreground">Watch by VJ:</span>
+              <span className="text-sm font-medium text-muted-foreground">{d.streamsTranslated === false ? "Choose version:" : "Watch by VJ:"}</span>
             )}
             {streams.length > 1 &&
               streams.map((s, idx) => (
@@ -326,7 +335,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
                     onVjChange?.(vjSlug(s.vj));
                   }}
                 >
-                  {s.vj}
+                  {s.vj || "Original audio"}{streams.some((other, otherIndex) => otherIndex !== idx && other.vj === s.vj) ? ` · Version ${streams.slice(0, idx + 1).filter(other => other.vj === s.vj).length}` : ""}
                 </Button>
               ))}
             {streams.length === 1 && activeStream && mode !== "idle" && (
@@ -336,9 +345,13 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {d.kind === "movie" && (activeStream ? (
+            {d.kind === "movie" && (activeStream ? movieYouTube ? (
+              <Button asChild size="sm" className="min-h-11">
+                <a href={movieYouTube} target="_blank" rel="noopener noreferrer"><ExternalLink />Watch on YouTube</a>
+              </Button>
+            ) : (
               <Button asChild size="sm" className="movie-download-button min-h-11">
-                <a href={activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.mp4`} rel="noreferrer">
+                <a href={activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.${fileExtension}`} rel="noreferrer">
                   <Download />Download Movie
                 </a>
               </Button>
@@ -361,7 +374,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
         </div>
       )}
       {d.kind === "movie" && <p className="mt-2 px-4 text-xs text-muted-foreground sm:px-0">
-        {activeStream ? 'Downloads the selected version.' : 'A download will be available when a full movie source is added.'}
+        {movieYouTube ? 'YouTube movies play here or on YouTube; direct file downloads are not available.' : activeStream ? fileExtension === 'mkv' || fileExtension === 'mov' ? 'Downloads the selected version. If your browser cannot play this format, open the downloaded file in VLC.' : 'Downloads the selected version.' : 'A download will be available when a full movie source is added.'}
       </p>}
     </div>
   );
