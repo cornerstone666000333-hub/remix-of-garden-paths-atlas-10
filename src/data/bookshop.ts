@@ -3,7 +3,7 @@ import manifest from './bookshop-manifest.json';
 export const bookshopManifest = manifest;
 export const sellerName = (id: string) => manifest.sellers.find(seller => seller.id === id)?.name ?? id;
 export const collectionCount = (key: string) => (manifest.collections as Record<string, number>)[key] ?? 0;
-export const GLASS_SHELF_URL = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/ffe78770-4c83-4be7-8699-bd44f1e62547/7897d91f-shelf_glass.webp';
+export const GLASS_SHELF_URL = '/site-assets/bookshop-glass-shelf.webp';
 export const bookshopClasses = [
   { id: 'baby', name: 'Baby Class' }, { id: 'middle', name: 'Middle Class' }, { id: 'top', name: 'Top Class' },
   { id: 'p1', name: 'Primary One' }, { id: 'p2', name: 'Primary Two' }, { id: 'p3', name: 'Primary Three' },

@@ -9,6 +9,7 @@ import { MovieSeekButton } from "./MovieSeekButton";
 import { MiniVideoControls } from "./MiniVideoControls";
 import { VideoMediaSession, VideoPauseListener, useVideoAutoPlay } from "./VideoMediaSession";
 import { MoviePlaybackMenus, moviePlaybackRates } from "./MoviePlaybackMenus";
+import { movieSource, youtubeMovieUrl } from "@/lib/freshflix/playback-source";
 
 // Vidstack's layout uses reactive refs; do not recreate its menu tree on loading updates.
 const MovieControls = memo(function MovieControls() {
@@ -35,12 +36,12 @@ export type MoviePlayerProps = {
 };
 
 export default function MoviePlayer(props: MoviePlayerProps) {
-  return <PersistentVideoSlot selection={{ ...props, kind: "movie", youtube: props.youtube ?? false }} />;
+  return <PersistentVideoSlot selection={{ ...props, kind: "movie", youtube: props.youtube ?? Boolean(youtubeMovieUrl(props.src)) }} />;
 }
 
 export function MoviePlayback({ src, title, youtube = false, onError, onSlowLoadingChange, mini = false, startTime, onTime, overlay }: MoviePlayerProps) {
   const autoPlay = useVideoAutoPlay(src);
-  const source = useMemo<PlayerSrc>(() => youtube ? src : { src, type: /\.m3u8(?:[?#]|$)/i.test(src) ? "application/x-mpegurl" : "video/mp4" }, [src, youtube]);
+  const source = useMemo<PlayerSrc>(() => movieSource(src, youtube), [src, youtube]);
   const time = useRef(0);
   const resumeAt = useRef(startTime);
   const player = useRef<MediaPlayerInstance>(null);

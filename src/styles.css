@@ -1262,8 +1262,6 @@ html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-in
 .entertainment-card-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:5px; }
 .entertainment-card h2 { font-size:19px; font-weight:750; line-height:1.25; margin:0; }
 .entertainment-card p { color:var(--muted-foreground); font-size:14px; line-height:1.45; margin:0; overflow-wrap:anywhere; }
-.entertainment-card-count { display:block; margin-top:7px; color:var(--card-foreground); font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
-.entertainment-card-count strong { font-weight:800; font-variant-numeric:tabular-nums; }
 .entertainment-live { display:inline-flex; align-items:center; gap:4px; color:var(--entertainment-live); font-size:10px; line-height:1.6; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
 .entertainment-live::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; }
 @keyframes entertainment-live-pulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.5); opacity:.6; } }

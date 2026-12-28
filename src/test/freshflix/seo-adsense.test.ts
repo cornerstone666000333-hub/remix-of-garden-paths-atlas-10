@@ -1,4 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
+// Retained archive behavior is tested independently of the live outage catalog.
+// catalog-visibility/imported-catalog tests exercise the real imported-only mode.
+vi.mock("@/lib/freshflix/catalog-visibility", () => ({
+  MAASOKULUTIMBE_ONLY: false,
+  visibleMovieSources: <T,>(archived: readonly T[], imported: readonly T[]) => [...archived, ...imported],
+}));
+vi.mock("@/data/freshflix/maasokulutimbe-movies.json", () => ({ default: { translated: [], original: [] } }));
+vi.mock("@/data/freshflix/catalog-summary.json", async () => {
+  const { buildCatalogSummary } = await import("@/lib/freshflix/luganda-movies");
+  return { default: buildCatalogSummary() };
+});
+
 import { readFileSync } from "node:fs";
 import { ADSENSE_BOOTSTRAP, ADSENSE_CLIENT, ADSENSE_SCRIPT, ADSENSE_SLOTS, queueAd } from "@/lib/freshflix/adsense";
 import { findLugandaStreams } from "@/lib/freshflix/luganda-movies";

@@ -1,4 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+// Exercise retained archive metadata independently of the temporary outage switch.
+vi.mock("@/lib/freshflix/catalog-visibility", () => ({
+  MAASOKULUTIMBE_ONLY: false,
+  visibleMovieSources: <T,>(archived: T[], imported: T[]) => [...archived, ...imported],
+}));
+vi.mock("@/data/freshflix/maasokulutimbe-movies.json", () => ({ default: { translated: [], original: [] } }));
 
 vi.mock("@/data/freshflix/luganda-movies.json", () => ({ default: [{
   title: "A Social Contract", year: 2024, vj: "VJ Junior", href: "https://mobifliks.info/downloadmp4.php?file=social.mp4",

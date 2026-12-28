@@ -4,6 +4,7 @@ import { Button } from "@/components/freshflix/ui/button";
 import { LandscapeCard } from "./LandscapeCard";
 import type { MediaCardData } from "@/lib/freshflix/tmdb.functions";
 import { normalizeMovieTitle } from "@/lib/freshflix/luganda-shared";
+import { MAASOKULUTIMBE_ONLY } from "@/lib/freshflix/catalog-visibility";
 
 const PAGE_SIZE = 30;
 
@@ -25,7 +26,7 @@ export function SeriesCatalog({ all }: { all: MediaCardData[] }) {
       <input type="search" aria-label="Filter series" placeholder="Filter by title or VJ" value={filter}
         onChange={(e) => { setFilter(e.target.value); setPage(0); }}
         className="mt-5 min-h-11 w-full max-w-md rounded-md border border-border bg-background px-3 text-sm text-foreground" />
-      {items.length === 0 ? <p className="mt-10 text-muted-foreground">No series match that name.</p> : (
+      {items.length === 0 ? <p className="mt-10 text-muted-foreground">{MAASOKULUTIMBE_ONLY && all.length === 0 ? "The older series collection is temporarily hidden while its provider is unavailable. Browse the latest movies on FreshFlix instead." : "No series match that name."}</p> : (
         <>
           <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
             {items.slice(start, start + PAGE_SIZE).map((m, i) => <LandscapeCard key={m.id} m={m} grid priority={i < 4} />)}

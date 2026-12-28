@@ -12,6 +12,7 @@ import { LandscapeRow } from "@/components/freshflix/LandscapeCard";
 import { VjFilterBar } from "@/components/freshflix/HomeInfiniteGrid";
 import { PlatformStats, tvStatIcons, type PlatformStat } from '@/components/PlatformStats';
 import catalogSummary from '@/data/freshflix/catalog-summary.json';
+import { MAASOKULUTIMBE_ONLY } from '@/lib/freshflix/catalog-visibility';
 
 export const Route = createFileRoute("/freshflix/")({
   staticData: { sitemap: true },
@@ -64,7 +65,7 @@ function Home() {
   return (
     <div className="pb-20 pt-16">
       <div className="px-4 sm:px-10"><PageAd /></div>
-      <header className="px-4 pt-6 sm:px-10"><h1 className="font-display text-3xl text-foreground">FreshFlix</h1><p className="mt-2 text-muted-foreground">Movies and Luganda translated series</p></header>
+      <header className="px-4 pt-6 sm:px-10"><h1 className="font-display text-3xl text-foreground">FreshFlix</h1><p className="mt-2 text-muted-foreground">{MAASOKULUTIMBE_ONLY ? "Explore our latest movies and Luganda translations" : "Movies and Luganda translated series"}</p></header>
       {lugandaRow && <LandscapeRow title={lugandaRow.title} items={lugandaRow.items} priority />}
       <VjFilterBar vjs={data.vjs} />
       <ProgressiveShelves initialRows={first.rows} heroes={heroes} />

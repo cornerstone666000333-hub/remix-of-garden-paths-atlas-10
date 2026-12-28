@@ -1,5 +1,7 @@
 import rawMovies from "@/data/freshflix/luganda-movies.json";
 import rawNonTranslated from "@/data/freshflix/non-translated-movies.json";
+import importedMovies from "@/data/freshflix/maasokulutimbe-movies.json";
+import { visibleMovieSources } from "./catalog-visibility";
 import { TtlCache } from "./ttl-cache";
 import { metadataImage, type CatalogMetadata } from "./catalog-metadata";
 import {
@@ -21,13 +23,13 @@ export type VjSummary = {
   count: number;
 };
 
-const movies: LugandaMovie[] = (rawMovies as LugandaMovie[]).map((entry) => ({
+const movies: LugandaMovie[] = (visibleMovieSources(rawMovies as LugandaMovie[], importedMovies.translated as LugandaMovie[])).map((entry) => ({
   ...entry, thumbnail: metadataImage(entry.thumbnail, "w500"),
 }));
 
 /** Original-language releases: same shape as translated entries, with no VJ. */
 export type NonTranslatedMovie = Omit<LugandaMovie, "vj"> & { vj?: string };
-const nonTranslated: LugandaMovie[] = (rawNonTranslated as NonTranslatedMovie[])
+const nonTranslated: LugandaMovie[] = visibleMovieSources(rawNonTranslated as NonTranslatedMovie[], importedMovies.original as NonTranslatedMovie[])
   .filter((entry) => entry && entry.title && entry.href)
   .map((entry) => ({ ...entry, vj: "", thumbnail: metadataImage(entry.thumbnail, "w500") }));
 
@@ -319,7 +321,7 @@ export function getGenreCatalog(
   return { items, hasMore: offset + limit < sorted.length, total: sorted.length };
 }
 
-const nonTranslatedSorted = [...nonTranslated].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+const nonTranslatedSorted = uniqueSorted(nonTranslated);
 
 /** Original-language releases, newest first; a genre id narrows the list. */
 export function getNonTranslatedCatalog(genreId: number | null, offset: number, limit: number): { items: LugandaMovie[]; hasMore: boolean; total: number } {
@@ -343,7 +345,10 @@ export function cardBadge(m: { id: number; kind: string; title: string; year: st
 }
 
 /** All original-language releases, for local search. */
-export function listNonTranslatedMovies(): readonly LugandaMovie[] { return nonTranslated; }
+export function listNonTranslatedMovies(): readonly LugandaMovie[] { return nonTranslatedSorted; }
+
+/** Shared by search and browsing so newly imported releases appear on both paths. */
+export function listTranslatedMovies(): readonly LugandaMovie[] { return movies; }
 
 /** The browser-side category summary; must equal src/data/freshflix/catalog-summary.json. */
 export function buildCatalogSummary(): { translatedTotal: number; vjs: VjSummary[] } {

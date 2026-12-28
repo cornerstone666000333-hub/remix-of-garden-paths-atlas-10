@@ -27,6 +27,7 @@ import { metadataImage } from "./catalog-metadata";
 import { decorateDeep, withStreams } from "./card-decor";
 import type { CardBadge, StreamInfo } from "./luganda-shared";
 import type { LugandaSeries } from "./luganda-series";
+import { MAASOKULUTIMBE_ONLY } from "./catalog-visibility";
 
 export type MediaKind = "movie" | "tv";
 export type MediaCardData = {
@@ -166,6 +167,7 @@ export function matchTmdbToLocal(list: MediaCardData[], find: typeof findLuganda
 }
 
 async function buildTmdbShelves(): Promise<{ title: string; items: MediaCardData[] }[]> {
+  if (MAASOKULUTIMBE_ONLY) return [];
   return Promise.all(TMDB_SHELVES.map(async ({ title, path }) => {
     try {
       const pages = await Promise.all(Array.from({ length: TMDB_SHELF_PAGES }, (_, i) =>
@@ -206,6 +208,7 @@ async function trailerShelf(title: string, path: string, params: Record<string, 
 }
 
 async function buildTrailerShelves() {
+  if (MAASOKULUTIMBE_ONLY) return [];
   return Promise.all([
     ...TRAILER_LISTS.map(({ title, path }) => trailerShelf(title, path)),
     ...GENRES.map(([name, genreId]) => trailerShelf(trailerGenreTitle(name), "/discover/movie", {
@@ -368,6 +371,7 @@ export const searchMedia = validated((d) => z.object({ q: z.string().max(100) })
     const translated = await resolveLugandaBatch(localMatches.map(({ movie }) => movie));
     const original = searchNonTranslatedCatalog(query, 24).map(localSearchCard);
     const series = searchLugandaSeries(query, 24);
+    if (MAASOKULUTIMBE_ONLY) return [...translated, ...original];
     let remote: MediaCardData[] = [];
     try {
       const res = await tmdb("/search/multi", { query, include_adult: "false" });
@@ -399,6 +403,11 @@ function localDetail(id: number): MediaDetail {
 export const getLocalDetail = validated((d) => z.object({ id: z.number().int().max(-1) }).parse(d), async ({ data }) => withStreams(localDetail(data.id)));
 
 export const getDetail = validated((d) => z.object({ kind: z.enum(["movie", "tv"]), id: z.number().int().refine((id) => id !== 0) }).parse(d), async ({ data }): Promise<MediaDetail> => {
+    // The active imported collection uses local IDs. Old remote bookmarks must
+    // not fetch metadata or expose remote recommendations during the outage.
+    if (MAASOKULUTIMBE_ONLY && (data.id > 0 || data.kind !== "movie")) {
+      throw new Error("Movie is temporarily hidden from FreshFlix");
+    }
     if (data.id < 0) {
       if (data.kind !== "movie") {
         const show = findLocalSeries(data.id);

@@ -20,3 +20,12 @@ it('does not promise a download when no movie source exists', () => {
   render(<DetailPage d={base} rows={[]} />);
   expect(screen.getByRole('button', { name: 'Download unavailable' })).toBeDisabled();
 });
+it('uses the real MKV extension for the selected file download', () => {
+  render(<DetailPage d={{ ...base, streams: [{ vj: 'VJ Junior', href: 'https://example.com/film.mkv' }] }} rows={[]} />);
+  expect(screen.getByRole('link', { name: 'Download Movie' })).toHaveAttribute('download', 'Sample Film (VJ Junior).mkv');
+});
+it('offers YouTube watching rather than a fake MP4 download for a YouTube movie', () => {
+  render(<DetailPage d={{ ...base, streamsTranslated: false, streams: [{ vj: '', href: 'https://www.youtube.com/watch?v=N502hwrSqPs' }] }} rows={[]} />);
+  expect(screen.queryByRole('link', { name: 'Download Movie' })).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Watch on YouTube' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=N502hwrSqPs');
+});
