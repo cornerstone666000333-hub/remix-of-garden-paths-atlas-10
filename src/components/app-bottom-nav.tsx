@@ -32,7 +32,7 @@ export function AppBottomNav() {
   // state.location is the destination as soon as a navigation starts, so the tab flips on tap.
   const pathname = useRouterState({ select: s => s.location.pathname });
   const pending = useRouterState({ select: s => s.status === 'pending' });
-  const current = /^\/bookshop(?:\/|$)/.test(pathname) ? 'bookshop' : pathname === '/entertainment' || appSection(pathname) !== 'library' ? 'entertainment' : 'library';
+  const current = appSection(pathname) === 'bookshop' ? 'bookshop' : pathname === '/entertainment' || appSection(pathname) !== 'library' ? 'entertainment' : 'library';
   return (
     <nav className="app-bottom-nav" aria-label="App sections">
       {tabs.map(({ section, to, label, Icon }) => {

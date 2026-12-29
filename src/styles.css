@@ -5,7 +5,7 @@
 @import "@vidstack/react/player/styles/default/layouts/video.css";
 @import "./styles/class-hub.css";
 @import "./styles/document-gallery.css";
-@import "./styles/bookshop.css";
+@import "./styles/bookshop/section.css";
 @import "./styles/radio.css";
 @import "./styles/live-tv.css";
 @import "./styles/video-dock.css";
@@ -617,6 +617,7 @@
 .document-detail { max-width:1200px; margin:auto; padding:28px 24px; font-size:18px; line-height:1.6; color:var(--foreground); }
 .document-back { display:inline-flex; align-items:center; gap:8px; font-size:16px; line-height:1.5; color:var(--catalog-link); white-space:normal; text-align:left; margin-bottom:24px; }
 .document-overview { margin-bottom:20px; }
+.document-detail > :is(.document-reader, .document-image-viewer, .document-text-viewer, .bk-cover) + .document-overview { margin-top:24px; }
 .document-viewer { display:block; width:100%; height: min(760px, 80dvh); min-height:400px; border:1px solid var(--catalog-border); background:var(--muted); }
 .document-reader { background:var(--card); border:1px solid var(--catalog-border); }
 .document-reader .document-viewer { border:0; }

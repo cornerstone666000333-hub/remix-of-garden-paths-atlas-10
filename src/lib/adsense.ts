@@ -9,7 +9,7 @@ export function shouldLoadAdsense(enabled: boolean, hostname: string) {
 // Content pages may carry ads. Utility and legal pages must not become ad-only screens.
 export function isAdPage(pathname: string) {
   return !/^\/(?:api|_serverFn)(?:\/|$)/.test(pathname)
-    && !/(?:^|\/)(?:about|privacy|terms|disclaimer|dmca|copyright|cookies|sitemap\.xml|robots\.txt|ads\.txt)(?:\/|$)/.test(pathname);
+    && !/(?:^|\/)(?:about|privacy|privacy-policy|terms|terms-conditions|disclaimer|dmca|copyright|cookies|sitemap\.xml|robots\.txt|ads\.txt)(?:\/|$)/.test(pathname);
 }
 
 export const adsenseBootstrap = `(function(){var enabled=${JSON.stringify(adsenseEnabled)};var allowed=${shouldLoadAdsense.toString()};var page=${isAdPage.toString()};if(!allowed(enabled,window.location.hostname)||!page(window.location.pathname||'/')||document.getElementById('ft-adsense')||document.getElementById('freshflix-adsense'))return;var s=document.createElement('script');s.id='ft-adsense';s.async=true;s.crossOrigin='anonymous';s.src=${JSON.stringify(tracking.adsenseScript)};document.head.appendChild(s);})();`;

@@ -51,6 +51,17 @@ describe('Install card mascot picture', () => {
 });
 
 describe('Install card library sharing', () => {
+  it('stays closed after a swipe and opens on the next completed tap', () => {
+    render(<LibraryShare />);
+    const trigger = screen.getByRole('button', { name: 'Share the Fresh Teacher’s Library' });
+    fireEvent.pointerDown(trigger, { button: 0, pointerType: 'touch' });
+    fireEvent.pointerCancel(trigger, { pointerType: 'touch' });
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    fireEvent.pointerDown(trigger, { button: 0, pointerType: 'touch' });
+    fireEvent.pointerUp(trigger, { button: 0, pointerType: 'touch' });
+    fireEvent.click(trigger);
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+  });
   const openMenu = async () => {
     render(<LibraryShare />);
     const trigger = screen.getByRole('button', { name: 'Share the Fresh Teacher’s Library' });

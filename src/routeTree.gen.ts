@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookshopRouteImport } from './routes/bookshop'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EntertainmentRouteImport } from './routes/entertainment'
@@ -27,7 +28,15 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TubeRouteImport } from './routes/tube'
 import { Route as TvRouteImport } from './routes/tv'
 import { Route as BookshopIndexRouteImport } from './routes/bookshop.index'
-import { Route as BookshopSplatRouteImport } from './routes/bookshop.$'
+import { Route as BookshopAboutRouteImport } from './routes/bookshop.about'
+import { Route as BookshopBlogRouteImport } from './routes/bookshop.blog'
+import { Route as BookshopHelpRouteImport } from './routes/bookshop.help'
+import { Route as BookshopListRouteImport } from './routes/bookshop.list'
+import { Route as BookshopPrivacyPolicyRouteImport } from './routes/bookshop.privacy-policy'
+import { Route as BookshopSellersRouteImport } from './routes/bookshop.sellers'
+import { Route as BookshopShippingReturnsRouteImport } from './routes/bookshop.shipping-returns'
+import { Route as BookshopShopRouteImport } from './routes/bookshop.shop'
+import { Route as BookshopTermsConditionsRouteImport } from './routes/bookshop.terms-conditions'
 import { Route as DocSlugRouteImport } from './routes/doc.$slug'
 import { Route as FreshflixIndexRouteImport } from './routes/freshflix.index'
 import { Route as FreshflixAboutRouteImport } from './routes/freshflix.about'
@@ -87,6 +96,29 @@ import { Route as TvPrivacyRouteImport } from './routes/tv.privacy'
 import { Route as TvTermsRouteImport } from './routes/tv.terms'
 import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
 import { Route as ApiPublicTestDocumentRouteImport } from './routes/api/public/test-document'
+import { Route as BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRouteImport } from './routes/bookshop.post_.discover-the-role-of-academic-bookstores-in-kampala'
+import { Route as BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRouteImport } from './routes/bookshop.post_.discover-the-top-bookshops-kampala-has-to-offer'
+import { Route as BookshopPostDiscoverTopAcademicBookshopsInKampalaRouteImport } from './routes/bookshop.post_.discover-top-academic-bookshops-in-kampala'
+import { Route as BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRouteImport } from './routes/bookshop.post_.discovering-the-best-local-bookshops-in-kampala'
+import { Route as BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRouteImport } from './routes/bookshop.post_.find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+import { Route as BookshopPostGuideToBuyingSchoolSuppliesInUgandaRouteImport } from './routes/bookshop.post_.guide-to-buying-school-supplies-in-uganda'
+import { Route as BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRouteImport } from './routes/bookshop.post_.top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+import { Route as BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRouteImport } from './routes/bookshop.post_.top-tips-for-school-stationery-purchasing-tips-in-uganda'
+import { Route as BookshopPostWhyAcademicBookshopsInKampalaStandOutRouteImport } from './routes/bookshop.post_.why-academic-bookshops-in-kampala-stand-out'
+import { Route as BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRouteImport } from './routes/bookshop.post_.winners-bookshop-is-now-online-and-here-to-stay'
+import { Route as BookshopProductPageBookIdRouteImport } from './routes/bookshop.product-page.$bookId'
+import { Route as BookshopProductPageArrowRegisterRouteImport } from './routes/bookshop.product-page_.arrow-register'
+import { Route as BookshopSellerSellerIdRouteImport } from './routes/bookshop.seller.$sellerId'
+import { Route as BookshopShopAlevelRouteImport } from './routes/bookshop.shop_.alevel'
+import { Route as BookshopShopFaithRouteImport } from './routes/bookshop.shop_.faith'
+import { Route as BookshopShopMoreRouteImport } from './routes/bookshop.shop_.more'
+import { Route as BookshopShopNurseryRouteImport } from './routes/bookshop.shop_.nursery'
+import { Route as BookshopShopPrimaryRouteImport } from './routes/bookshop.shop_.primary'
+import { Route as BookshopShopReferenceRouteImport } from './routes/bookshop.shop_.reference'
+import { Route as BookshopShopSecondaryRouteImport } from './routes/bookshop.shop_.secondary'
+import { Route as BookshopShopStationeryRouteImport } from './routes/bookshop.shop_.stationery'
+import { Route as BookshopShopStoriesRouteImport } from './routes/bookshop.shop_.stories'
+import { Route as BookshopShopUniversityRouteImport } from './routes/bookshop.shop_.university'
 import { Route as FreshflixCategorySlugRouteImport } from './routes/freshflix.category.$slug'
 import { Route as FreshflixEducationSlugRouteImport } from './routes/freshflix.education.$slug'
 import { Route as FreshflixLessonIdRouteImport } from './routes/freshflix.lesson.$id'
@@ -123,6 +155,11 @@ const SplatRoute = SplatRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookshopRoute = BookshopRouteImport.update({
+  id: '/bookshop',
+  path: '/bookshop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CookiesRoute = CookiesRouteImport.update({
@@ -196,14 +233,54 @@ const TvRoute = TvRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookshopIndexRoute = BookshopIndexRouteImport.update({
-  id: '/bookshop/',
-  path: '/bookshop/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => BookshopRoute,
 } as any)
-const BookshopSplatRoute = BookshopSplatRouteImport.update({
-  id: '/bookshop/$',
-  path: '/bookshop/$',
-  getParentRoute: () => rootRouteImport,
+const BookshopAboutRoute = BookshopAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopBlogRoute = BookshopBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopHelpRoute = BookshopHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopListRoute = BookshopListRouteImport.update({
+  id: '/list',
+  path: '/list',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopPrivacyPolicyRoute = BookshopPrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopSellersRoute = BookshopSellersRouteImport.update({
+  id: '/sellers',
+  path: '/sellers',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShippingReturnsRoute = BookshopShippingReturnsRouteImport.update({
+  id: '/shipping-returns',
+  path: '/shipping-returns',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopRoute = BookshopShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopTermsConditionsRoute = BookshopTermsConditionsRouteImport.update({
+  id: '/terms-conditions',
+  path: '/terms-conditions',
+  getParentRoute: () => BookshopRoute,
 } as any)
 const DocSlugRoute = DocSlugRouteImport.update({
   id: '/doc/$slug',
@@ -500,6 +577,139 @@ const ApiPublicTestDocumentRoute = ApiPublicTestDocumentRouteImport.update({
   path: '/api/public/test-document',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute =
+  BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRouteImport.update({
+    id: '/post_/discover-the-role-of-academic-bookstores-in-kampala',
+    path: '/post/discover-the-role-of-academic-bookstores-in-kampala',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute =
+  BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRouteImport.update({
+    id: '/post_/discover-the-top-bookshops-kampala-has-to-offer',
+    path: '/post/discover-the-top-bookshops-kampala-has-to-offer',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute =
+  BookshopPostDiscoverTopAcademicBookshopsInKampalaRouteImport.update({
+    id: '/post_/discover-top-academic-bookshops-in-kampala',
+    path: '/post/discover-top-academic-bookshops-in-kampala',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute =
+  BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRouteImport.update({
+    id: '/post_/discovering-the-best-local-bookshops-in-kampala',
+    path: '/post/discovering-the-best-local-bookshops-in-kampala',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute =
+  BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRouteImport.update(
+    {
+      id: '/post_/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips',
+      path: '/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips',
+      getParentRoute: () => BookshopRoute,
+    } as any,
+  )
+const BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute =
+  BookshopPostGuideToBuyingSchoolSuppliesInUgandaRouteImport.update({
+    id: '/post_/guide-to-buying-school-supplies-in-uganda',
+    path: '/post/guide-to-buying-school-supplies-in-uganda',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute =
+  BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRouteImport.update(
+    {
+      id: '/post_/top-bookshops-in-kampala-your-guide-to-local-literary-treasures',
+      path: '/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures',
+      getParentRoute: () => BookshopRoute,
+    } as any,
+  )
+const BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute =
+  BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRouteImport.update(
+    {
+      id: '/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda',
+      path: '/post/top-tips-for-school-stationery-purchasing-tips-in-uganda',
+      getParentRoute: () => BookshopRoute,
+    } as any,
+  )
+const BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute =
+  BookshopPostWhyAcademicBookshopsInKampalaStandOutRouteImport.update({
+    id: '/post_/why-academic-bookshops-in-kampala-stand-out',
+    path: '/post/why-academic-bookshops-in-kampala-stand-out',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute =
+  BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRouteImport.update({
+    id: '/post_/winners-bookshop-is-now-online-and-here-to-stay',
+    path: '/post/winners-bookshop-is-now-online-and-here-to-stay',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopProductPageBookIdRoute =
+  BookshopProductPageBookIdRouteImport.update({
+    id: '/product-page/$bookId',
+    path: '/product-page/$bookId',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopProductPageArrowRegisterRoute =
+  BookshopProductPageArrowRegisterRouteImport.update({
+    id: '/product-page_/arrow-register',
+    path: '/product-page/arrow-register',
+    getParentRoute: () => BookshopRoute,
+  } as any)
+const BookshopSellerSellerIdRoute = BookshopSellerSellerIdRouteImport.update({
+  id: '/seller/$sellerId',
+  path: '/seller/$sellerId',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopAlevelRoute = BookshopShopAlevelRouteImport.update({
+  id: '/shop_/alevel',
+  path: '/shop/alevel',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopFaithRoute = BookshopShopFaithRouteImport.update({
+  id: '/shop_/faith',
+  path: '/shop/faith',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopMoreRoute = BookshopShopMoreRouteImport.update({
+  id: '/shop_/more',
+  path: '/shop/more',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopNurseryRoute = BookshopShopNurseryRouteImport.update({
+  id: '/shop_/nursery',
+  path: '/shop/nursery',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopPrimaryRoute = BookshopShopPrimaryRouteImport.update({
+  id: '/shop_/primary',
+  path: '/shop/primary',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopReferenceRoute = BookshopShopReferenceRouteImport.update({
+  id: '/shop_/reference',
+  path: '/shop/reference',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopSecondaryRoute = BookshopShopSecondaryRouteImport.update({
+  id: '/shop_/secondary',
+  path: '/shop/secondary',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopStationeryRoute = BookshopShopStationeryRouteImport.update({
+  id: '/shop_/stationery',
+  path: '/shop/stationery',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopStoriesRoute = BookshopShopStoriesRouteImport.update({
+  id: '/shop_/stories',
+  path: '/shop/stories',
+  getParentRoute: () => BookshopRoute,
+} as any)
+const BookshopShopUniversityRoute = BookshopShopUniversityRouteImport.update({
+  id: '/shop_/university',
+  path: '/shop/university',
+  getParentRoute: () => BookshopRoute,
+} as any)
 const FreshflixCategorySlugRoute = FreshflixCategorySlugRouteImport.update({
   id: '/category/$slug',
   path: '/category/$slug',
@@ -616,6 +826,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/bookshop': typeof BookshopRouteWithChildren
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/entertainment': typeof EntertainmentRoute
@@ -630,7 +841,15 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/tube': typeof TubeRouteWithChildren
   '/tv': typeof TvRouteWithChildren
-  '/bookshop/$': typeof BookshopSplatRoute
+  '/bookshop/about': typeof BookshopAboutRoute
+  '/bookshop/blog': typeof BookshopBlogRoute
+  '/bookshop/help': typeof BookshopHelpRoute
+  '/bookshop/list': typeof BookshopListRoute
+  '/bookshop/privacy-policy': typeof BookshopPrivacyPolicyRoute
+  '/bookshop/sellers': typeof BookshopSellersRoute
+  '/bookshop/shipping-returns': typeof BookshopShippingReturnsRoute
+  '/bookshop/shop': typeof BookshopShopRoute
+  '/bookshop/terms-conditions': typeof BookshopTermsConditionsRoute
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -691,6 +910,29 @@ export interface FileRoutesByFullPath {
   '/tv/': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
+  '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala': typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
+  '/bookshop/post/discover-the-top-bookshops-kampala-has-to-offer': typeof BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute
+  '/bookshop/post/discover-top-academic-bookshops-in-kampala': typeof BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute
+  '/bookshop/post/discovering-the-best-local-bookshops-in-kampala': typeof BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute
+  '/bookshop/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips': typeof BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute
+  '/bookshop/post/guide-to-buying-school-supplies-in-uganda': typeof BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute
+  '/bookshop/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures': typeof BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute
+  '/bookshop/post/top-tips-for-school-stationery-purchasing-tips-in-uganda': typeof BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
+  '/bookshop/post/why-academic-bookshops-in-kampala-stand-out': typeof BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute
+  '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
+  '/bookshop/product-page/arrow-register': typeof BookshopProductPageArrowRegisterRoute
+  '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
+  '/bookshop/shop/alevel': typeof BookshopShopAlevelRoute
+  '/bookshop/shop/faith': typeof BookshopShopFaithRoute
+  '/bookshop/shop/more': typeof BookshopShopMoreRoute
+  '/bookshop/shop/nursery': typeof BookshopShopNurseryRoute
+  '/bookshop/shop/primary': typeof BookshopShopPrimaryRoute
+  '/bookshop/shop/reference': typeof BookshopShopReferenceRoute
+  '/bookshop/shop/secondary': typeof BookshopShopSecondaryRoute
+  '/bookshop/shop/stationery': typeof BookshopShopStationeryRoute
+  '/bookshop/shop/stories': typeof BookshopShopStoriesRoute
+  '/bookshop/shop/university': typeof BookshopShopUniversityRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
   '/freshflix/education/$slug': typeof FreshflixEducationSlugRoute
   '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
@@ -726,7 +968,15 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/bookshop/$': typeof BookshopSplatRoute
+  '/bookshop/about': typeof BookshopAboutRoute
+  '/bookshop/blog': typeof BookshopBlogRoute
+  '/bookshop/help': typeof BookshopHelpRoute
+  '/bookshop/list': typeof BookshopListRoute
+  '/bookshop/privacy-policy': typeof BookshopPrivacyPolicyRoute
+  '/bookshop/sellers': typeof BookshopSellersRoute
+  '/bookshop/shipping-returns': typeof BookshopShippingReturnsRoute
+  '/bookshop/shop': typeof BookshopShopRoute
+  '/bookshop/terms-conditions': typeof BookshopTermsConditionsRoute
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -787,6 +1037,29 @@ export interface FileRoutesByTo {
   '/tv': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
+  '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala': typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
+  '/bookshop/post/discover-the-top-bookshops-kampala-has-to-offer': typeof BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute
+  '/bookshop/post/discover-top-academic-bookshops-in-kampala': typeof BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute
+  '/bookshop/post/discovering-the-best-local-bookshops-in-kampala': typeof BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute
+  '/bookshop/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips': typeof BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute
+  '/bookshop/post/guide-to-buying-school-supplies-in-uganda': typeof BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute
+  '/bookshop/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures': typeof BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute
+  '/bookshop/post/top-tips-for-school-stationery-purchasing-tips-in-uganda': typeof BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
+  '/bookshop/post/why-academic-bookshops-in-kampala-stand-out': typeof BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute
+  '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
+  '/bookshop/product-page/arrow-register': typeof BookshopProductPageArrowRegisterRoute
+  '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
+  '/bookshop/shop/alevel': typeof BookshopShopAlevelRoute
+  '/bookshop/shop/faith': typeof BookshopShopFaithRoute
+  '/bookshop/shop/more': typeof BookshopShopMoreRoute
+  '/bookshop/shop/nursery': typeof BookshopShopNurseryRoute
+  '/bookshop/shop/primary': typeof BookshopShopPrimaryRoute
+  '/bookshop/shop/reference': typeof BookshopShopReferenceRoute
+  '/bookshop/shop/secondary': typeof BookshopShopSecondaryRoute
+  '/bookshop/shop/stationery': typeof BookshopShopStationeryRoute
+  '/bookshop/shop/stories': typeof BookshopShopStoriesRoute
+  '/bookshop/shop/university': typeof BookshopShopUniversityRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
   '/freshflix/education/$slug': typeof FreshflixEducationSlugRoute
   '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
@@ -815,6 +1088,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/bookshop': typeof BookshopRouteWithChildren
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/entertainment': typeof EntertainmentRoute
@@ -829,7 +1103,15 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/tube': typeof TubeRouteWithChildren
   '/tv': typeof TvRouteWithChildren
-  '/bookshop/$': typeof BookshopSplatRoute
+  '/bookshop/about': typeof BookshopAboutRoute
+  '/bookshop/blog': typeof BookshopBlogRoute
+  '/bookshop/help': typeof BookshopHelpRoute
+  '/bookshop/list': typeof BookshopListRoute
+  '/bookshop/privacy-policy': typeof BookshopPrivacyPolicyRoute
+  '/bookshop/sellers': typeof BookshopSellersRoute
+  '/bookshop/shipping-returns': typeof BookshopShippingReturnsRoute
+  '/bookshop/shop': typeof BookshopShopRoute
+  '/bookshop/terms-conditions': typeof BookshopTermsConditionsRoute
   '/doc/$slug': typeof DocSlugRoute
   '/freshflix/about': typeof FreshflixAboutRoute
   '/freshflix/disclaimer': typeof FreshflixDisclaimerRoute
@@ -890,6 +1172,29 @@ export interface FileRoutesById {
   '/tv/': typeof TvIndexRoute
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
+  '/bookshop/post_/discover-the-role-of-academic-bookstores-in-kampala': typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
+  '/bookshop/post_/discover-the-top-bookshops-kampala-has-to-offer': typeof BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute
+  '/bookshop/post_/discover-top-academic-bookshops-in-kampala': typeof BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute
+  '/bookshop/post_/discovering-the-best-local-bookshops-in-kampala': typeof BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute
+  '/bookshop/post_/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips': typeof BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute
+  '/bookshop/post_/guide-to-buying-school-supplies-in-uganda': typeof BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute
+  '/bookshop/post_/top-bookshops-in-kampala-your-guide-to-local-literary-treasures': typeof BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute
+  '/bookshop/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda': typeof BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
+  '/bookshop/post_/why-academic-bookshops-in-kampala-stand-out': typeof BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute
+  '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
+  '/bookshop/product-page_/arrow-register': typeof BookshopProductPageArrowRegisterRoute
+  '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
+  '/bookshop/shop_/alevel': typeof BookshopShopAlevelRoute
+  '/bookshop/shop_/faith': typeof BookshopShopFaithRoute
+  '/bookshop/shop_/more': typeof BookshopShopMoreRoute
+  '/bookshop/shop_/nursery': typeof BookshopShopNurseryRoute
+  '/bookshop/shop_/primary': typeof BookshopShopPrimaryRoute
+  '/bookshop/shop_/reference': typeof BookshopShopReferenceRoute
+  '/bookshop/shop_/secondary': typeof BookshopShopSecondaryRoute
+  '/bookshop/shop_/stationery': typeof BookshopShopStationeryRoute
+  '/bookshop/shop_/stories': typeof BookshopShopStoriesRoute
+  '/bookshop/shop_/university': typeof BookshopShopUniversityRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
   '/freshflix/education/$slug': typeof FreshflixEducationSlugRoute
   '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
@@ -919,6 +1224,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/bookshop'
     | '/cookies'
     | '/disclaimer'
     | '/entertainment'
@@ -933,7 +1239,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tube'
     | '/tv'
-    | '/bookshop/$'
+    | '/bookshop/about'
+    | '/bookshop/blog'
+    | '/bookshop/help'
+    | '/bookshop/list'
+    | '/bookshop/privacy-policy'
+    | '/bookshop/sellers'
+    | '/bookshop/shipping-returns'
+    | '/bookshop/shop'
+    | '/bookshop/terms-conditions'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -994,6 +1308,29 @@ export interface FileRouteTypes {
     | '/tv/'
     | '/api/public/movie-data'
     | '/api/public/test-document'
+    | '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala'
+    | '/bookshop/post/discover-the-top-bookshops-kampala-has-to-offer'
+    | '/bookshop/post/discover-top-academic-bookshops-in-kampala'
+    | '/bookshop/post/discovering-the-best-local-bookshops-in-kampala'
+    | '/bookshop/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+    | '/bookshop/post/guide-to-buying-school-supplies-in-uganda'
+    | '/bookshop/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+    | '/bookshop/post/top-tips-for-school-stationery-purchasing-tips-in-uganda'
+    | '/bookshop/post/why-academic-bookshops-in-kampala-stand-out'
+    | '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
+    | '/bookshop/product-page/$bookId'
+    | '/bookshop/product-page/arrow-register'
+    | '/bookshop/seller/$sellerId'
+    | '/bookshop/shop/alevel'
+    | '/bookshop/shop/faith'
+    | '/bookshop/shop/more'
+    | '/bookshop/shop/nursery'
+    | '/bookshop/shop/primary'
+    | '/bookshop/shop/reference'
+    | '/bookshop/shop/secondary'
+    | '/bookshop/shop/stationery'
+    | '/bookshop/shop/stories'
+    | '/bookshop/shop/university'
     | '/freshflix/category/$slug'
     | '/freshflix/education/$slug'
     | '/freshflix/lesson/$id'
@@ -1029,7 +1366,15 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/terms'
-    | '/bookshop/$'
+    | '/bookshop/about'
+    | '/bookshop/blog'
+    | '/bookshop/help'
+    | '/bookshop/list'
+    | '/bookshop/privacy-policy'
+    | '/bookshop/sellers'
+    | '/bookshop/shipping-returns'
+    | '/bookshop/shop'
+    | '/bookshop/terms-conditions'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -1090,6 +1435,29 @@ export interface FileRouteTypes {
     | '/tv'
     | '/api/public/movie-data'
     | '/api/public/test-document'
+    | '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala'
+    | '/bookshop/post/discover-the-top-bookshops-kampala-has-to-offer'
+    | '/bookshop/post/discover-top-academic-bookshops-in-kampala'
+    | '/bookshop/post/discovering-the-best-local-bookshops-in-kampala'
+    | '/bookshop/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+    | '/bookshop/post/guide-to-buying-school-supplies-in-uganda'
+    | '/bookshop/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+    | '/bookshop/post/top-tips-for-school-stationery-purchasing-tips-in-uganda'
+    | '/bookshop/post/why-academic-bookshops-in-kampala-stand-out'
+    | '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
+    | '/bookshop/product-page/$bookId'
+    | '/bookshop/product-page/arrow-register'
+    | '/bookshop/seller/$sellerId'
+    | '/bookshop/shop/alevel'
+    | '/bookshop/shop/faith'
+    | '/bookshop/shop/more'
+    | '/bookshop/shop/nursery'
+    | '/bookshop/shop/primary'
+    | '/bookshop/shop/reference'
+    | '/bookshop/shop/secondary'
+    | '/bookshop/shop/stationery'
+    | '/bookshop/shop/stories'
+    | '/bookshop/shop/university'
     | '/freshflix/category/$slug'
     | '/freshflix/education/$slug'
     | '/freshflix/lesson/$id'
@@ -1117,6 +1485,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/bookshop'
     | '/cookies'
     | '/disclaimer'
     | '/entertainment'
@@ -1131,7 +1500,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/tube'
     | '/tv'
-    | '/bookshop/$'
+    | '/bookshop/about'
+    | '/bookshop/blog'
+    | '/bookshop/help'
+    | '/bookshop/list'
+    | '/bookshop/privacy-policy'
+    | '/bookshop/sellers'
+    | '/bookshop/shipping-returns'
+    | '/bookshop/shop'
+    | '/bookshop/terms-conditions'
     | '/doc/$slug'
     | '/freshflix/about'
     | '/freshflix/disclaimer'
@@ -1192,6 +1569,29 @@ export interface FileRouteTypes {
     | '/tv/'
     | '/api/public/movie-data'
     | '/api/public/test-document'
+    | '/bookshop/post_/discover-the-role-of-academic-bookstores-in-kampala'
+    | '/bookshop/post_/discover-the-top-bookshops-kampala-has-to-offer'
+    | '/bookshop/post_/discover-top-academic-bookshops-in-kampala'
+    | '/bookshop/post_/discovering-the-best-local-bookshops-in-kampala'
+    | '/bookshop/post_/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+    | '/bookshop/post_/guide-to-buying-school-supplies-in-uganda'
+    | '/bookshop/post_/top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+    | '/bookshop/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda'
+    | '/bookshop/post_/why-academic-bookshops-in-kampala-stand-out'
+    | '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay'
+    | '/bookshop/product-page/$bookId'
+    | '/bookshop/product-page_/arrow-register'
+    | '/bookshop/seller/$sellerId'
+    | '/bookshop/shop_/alevel'
+    | '/bookshop/shop_/faith'
+    | '/bookshop/shop_/more'
+    | '/bookshop/shop_/nursery'
+    | '/bookshop/shop_/primary'
+    | '/bookshop/shop_/reference'
+    | '/bookshop/shop_/secondary'
+    | '/bookshop/shop_/stationery'
+    | '/bookshop/shop_/stories'
+    | '/bookshop/shop_/university'
     | '/freshflix/category/$slug'
     | '/freshflix/education/$slug'
     | '/freshflix/lesson/$id'
@@ -1220,6 +1620,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
+  BookshopRoute: typeof BookshopRouteWithChildren
   CookiesRoute: typeof CookiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EntertainmentRoute: typeof EntertainmentRoute
@@ -1234,11 +1635,9 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   TubeRoute: typeof TubeRouteWithChildren
   TvRoute: typeof TvRouteWithChildren
-  BookshopSplatRoute: typeof BookshopSplatRoute
   DocSlugRoute: typeof DocSlugRoute
   MoreRepoRoute: typeof MoreRepoRoute
   NewDocumentsCategoryRoute: typeof NewDocumentsCategoryRoute
-  BookshopIndexRoute: typeof BookshopIndexRoute
   ApiPublicMovieDataRoute: typeof ApiPublicMovieDataRoute
   ApiPublicTestDocumentRoute: typeof ApiPublicTestDocumentRoute
   ApiPublicSongFileNameRoute: typeof ApiPublicSongFileNameRoute
@@ -1266,6 +1665,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookshop': {
+      id: '/bookshop'
+      path: '/bookshop'
+      fullPath: '/bookshop'
+      preLoaderRoute: typeof BookshopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cookies': {
@@ -1368,17 +1774,73 @@ declare module '@tanstack/react-router' {
     }
     '/bookshop/': {
       id: '/bookshop/'
-      path: '/bookshop'
+      path: '/'
       fullPath: '/bookshop/'
       preLoaderRoute: typeof BookshopIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof BookshopRoute
     }
-    '/bookshop/$': {
-      id: '/bookshop/$'
-      path: '/bookshop/$'
-      fullPath: '/bookshop/$'
-      preLoaderRoute: typeof BookshopSplatRouteImport
-      parentRoute: typeof rootRouteImport
+    '/bookshop/about': {
+      id: '/bookshop/about'
+      path: '/about'
+      fullPath: '/bookshop/about'
+      preLoaderRoute: typeof BookshopAboutRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/blog': {
+      id: '/bookshop/blog'
+      path: '/blog'
+      fullPath: '/bookshop/blog'
+      preLoaderRoute: typeof BookshopBlogRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/help': {
+      id: '/bookshop/help'
+      path: '/help'
+      fullPath: '/bookshop/help'
+      preLoaderRoute: typeof BookshopHelpRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/list': {
+      id: '/bookshop/list'
+      path: '/list'
+      fullPath: '/bookshop/list'
+      preLoaderRoute: typeof BookshopListRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/privacy-policy': {
+      id: '/bookshop/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/bookshop/privacy-policy'
+      preLoaderRoute: typeof BookshopPrivacyPolicyRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/sellers': {
+      id: '/bookshop/sellers'
+      path: '/sellers'
+      fullPath: '/bookshop/sellers'
+      preLoaderRoute: typeof BookshopSellersRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shipping-returns': {
+      id: '/bookshop/shipping-returns'
+      path: '/shipping-returns'
+      fullPath: '/bookshop/shipping-returns'
+      preLoaderRoute: typeof BookshopShippingReturnsRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop': {
+      id: '/bookshop/shop'
+      path: '/shop'
+      fullPath: '/bookshop/shop'
+      preLoaderRoute: typeof BookshopShopRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/terms-conditions': {
+      id: '/bookshop/terms-conditions'
+      path: '/terms-conditions'
+      fullPath: '/bookshop/terms-conditions'
+      preLoaderRoute: typeof BookshopTermsConditionsRouteImport
+      parentRoute: typeof BookshopRoute
     }
     '/doc/$slug': {
       id: '/doc/$slug'
@@ -1793,6 +2255,167 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTestDocumentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bookshop/post_/discover-the-role-of-academic-bookstores-in-kampala': {
+      id: '/bookshop/post_/discover-the-role-of-academic-bookstores-in-kampala'
+      path: '/post/discover-the-role-of-academic-bookstores-in-kampala'
+      fullPath: '/bookshop/post/discover-the-role-of-academic-bookstores-in-kampala'
+      preLoaderRoute: typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/discover-the-top-bookshops-kampala-has-to-offer': {
+      id: '/bookshop/post_/discover-the-top-bookshops-kampala-has-to-offer'
+      path: '/post/discover-the-top-bookshops-kampala-has-to-offer'
+      fullPath: '/bookshop/post/discover-the-top-bookshops-kampala-has-to-offer'
+      preLoaderRoute: typeof BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/discover-top-academic-bookshops-in-kampala': {
+      id: '/bookshop/post_/discover-top-academic-bookshops-in-kampala'
+      path: '/post/discover-top-academic-bookshops-in-kampala'
+      fullPath: '/bookshop/post/discover-top-academic-bookshops-in-kampala'
+      preLoaderRoute: typeof BookshopPostDiscoverTopAcademicBookshopsInKampalaRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/discovering-the-best-local-bookshops-in-kampala': {
+      id: '/bookshop/post_/discovering-the-best-local-bookshops-in-kampala'
+      path: '/post/discovering-the-best-local-bookshops-in-kampala'
+      fullPath: '/bookshop/post/discovering-the-best-local-bookshops-in-kampala'
+      preLoaderRoute: typeof BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips': {
+      id: '/bookshop/post_/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+      path: '/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+      fullPath: '/bookshop/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips'
+      preLoaderRoute: typeof BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/guide-to-buying-school-supplies-in-uganda': {
+      id: '/bookshop/post_/guide-to-buying-school-supplies-in-uganda'
+      path: '/post/guide-to-buying-school-supplies-in-uganda'
+      fullPath: '/bookshop/post/guide-to-buying-school-supplies-in-uganda'
+      preLoaderRoute: typeof BookshopPostGuideToBuyingSchoolSuppliesInUgandaRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/top-bookshops-in-kampala-your-guide-to-local-literary-treasures': {
+      id: '/bookshop/post_/top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+      path: '/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+      fullPath: '/bookshop/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures'
+      preLoaderRoute: typeof BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda': {
+      id: '/bookshop/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda'
+      path: '/post/top-tips-for-school-stationery-purchasing-tips-in-uganda'
+      fullPath: '/bookshop/post/top-tips-for-school-stationery-purchasing-tips-in-uganda'
+      preLoaderRoute: typeof BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/why-academic-bookshops-in-kampala-stand-out': {
+      id: '/bookshop/post_/why-academic-bookshops-in-kampala-stand-out'
+      path: '/post/why-academic-bookshops-in-kampala-stand-out'
+      fullPath: '/bookshop/post/why-academic-bookshops-in-kampala-stand-out'
+      preLoaderRoute: typeof BookshopPostWhyAcademicBookshopsInKampalaStandOutRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay': {
+      id: '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay'
+      path: '/post/winners-bookshop-is-now-online-and-here-to-stay'
+      fullPath: '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
+      preLoaderRoute: typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/product-page/$bookId': {
+      id: '/bookshop/product-page/$bookId'
+      path: '/product-page/$bookId'
+      fullPath: '/bookshop/product-page/$bookId'
+      preLoaderRoute: typeof BookshopProductPageBookIdRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/product-page_/arrow-register': {
+      id: '/bookshop/product-page_/arrow-register'
+      path: '/product-page/arrow-register'
+      fullPath: '/bookshop/product-page/arrow-register'
+      preLoaderRoute: typeof BookshopProductPageArrowRegisterRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/seller/$sellerId': {
+      id: '/bookshop/seller/$sellerId'
+      path: '/seller/$sellerId'
+      fullPath: '/bookshop/seller/$sellerId'
+      preLoaderRoute: typeof BookshopSellerSellerIdRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/alevel': {
+      id: '/bookshop/shop_/alevel'
+      path: '/shop/alevel'
+      fullPath: '/bookshop/shop/alevel'
+      preLoaderRoute: typeof BookshopShopAlevelRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/faith': {
+      id: '/bookshop/shop_/faith'
+      path: '/shop/faith'
+      fullPath: '/bookshop/shop/faith'
+      preLoaderRoute: typeof BookshopShopFaithRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/more': {
+      id: '/bookshop/shop_/more'
+      path: '/shop/more'
+      fullPath: '/bookshop/shop/more'
+      preLoaderRoute: typeof BookshopShopMoreRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/nursery': {
+      id: '/bookshop/shop_/nursery'
+      path: '/shop/nursery'
+      fullPath: '/bookshop/shop/nursery'
+      preLoaderRoute: typeof BookshopShopNurseryRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/primary': {
+      id: '/bookshop/shop_/primary'
+      path: '/shop/primary'
+      fullPath: '/bookshop/shop/primary'
+      preLoaderRoute: typeof BookshopShopPrimaryRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/reference': {
+      id: '/bookshop/shop_/reference'
+      path: '/shop/reference'
+      fullPath: '/bookshop/shop/reference'
+      preLoaderRoute: typeof BookshopShopReferenceRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/secondary': {
+      id: '/bookshop/shop_/secondary'
+      path: '/shop/secondary'
+      fullPath: '/bookshop/shop/secondary'
+      preLoaderRoute: typeof BookshopShopSecondaryRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/stationery': {
+      id: '/bookshop/shop_/stationery'
+      path: '/shop/stationery'
+      fullPath: '/bookshop/shop/stationery'
+      preLoaderRoute: typeof BookshopShopStationeryRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/stories': {
+      id: '/bookshop/shop_/stories'
+      path: '/shop/stories'
+      fullPath: '/bookshop/shop/stories'
+      preLoaderRoute: typeof BookshopShopStoriesRouteImport
+      parentRoute: typeof BookshopRoute
+    }
+    '/bookshop/shop_/university': {
+      id: '/bookshop/shop_/university'
+      path: '/shop/university'
+      fullPath: '/bookshop/shop/university'
+      preLoaderRoute: typeof BookshopShopUniversityRouteImport
+      parentRoute: typeof BookshopRoute
+    }
     '/freshflix/category/$slug': {
       id: '/freshflix/category/$slug'
       path: '/category/$slug'
@@ -1949,6 +2572,92 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface BookshopRouteChildren {
+  BookshopAboutRoute: typeof BookshopAboutRoute
+  BookshopBlogRoute: typeof BookshopBlogRoute
+  BookshopHelpRoute: typeof BookshopHelpRoute
+  BookshopListRoute: typeof BookshopListRoute
+  BookshopPrivacyPolicyRoute: typeof BookshopPrivacyPolicyRoute
+  BookshopSellersRoute: typeof BookshopSellersRoute
+  BookshopShippingReturnsRoute: typeof BookshopShippingReturnsRoute
+  BookshopShopRoute: typeof BookshopShopRoute
+  BookshopTermsConditionsRoute: typeof BookshopTermsConditionsRoute
+  BookshopIndexRoute: typeof BookshopIndexRoute
+  BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute: typeof BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute
+  BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute: typeof BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute
+  BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute: typeof BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute
+  BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute: typeof BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute
+  BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute: typeof BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute
+  BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute: typeof BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute
+  BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute: typeof BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute
+  BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute: typeof BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
+  BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute: typeof BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute
+  BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute: typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  BookshopProductPageBookIdRoute: typeof BookshopProductPageBookIdRoute
+  BookshopProductPageArrowRegisterRoute: typeof BookshopProductPageArrowRegisterRoute
+  BookshopSellerSellerIdRoute: typeof BookshopSellerSellerIdRoute
+  BookshopShopAlevelRoute: typeof BookshopShopAlevelRoute
+  BookshopShopFaithRoute: typeof BookshopShopFaithRoute
+  BookshopShopMoreRoute: typeof BookshopShopMoreRoute
+  BookshopShopNurseryRoute: typeof BookshopShopNurseryRoute
+  BookshopShopPrimaryRoute: typeof BookshopShopPrimaryRoute
+  BookshopShopReferenceRoute: typeof BookshopShopReferenceRoute
+  BookshopShopSecondaryRoute: typeof BookshopShopSecondaryRoute
+  BookshopShopStationeryRoute: typeof BookshopShopStationeryRoute
+  BookshopShopStoriesRoute: typeof BookshopShopStoriesRoute
+  BookshopShopUniversityRoute: typeof BookshopShopUniversityRoute
+}
+
+const BookshopRouteChildren: BookshopRouteChildren = {
+  BookshopAboutRoute: BookshopAboutRoute,
+  BookshopBlogRoute: BookshopBlogRoute,
+  BookshopHelpRoute: BookshopHelpRoute,
+  BookshopListRoute: BookshopListRoute,
+  BookshopPrivacyPolicyRoute: BookshopPrivacyPolicyRoute,
+  BookshopSellersRoute: BookshopSellersRoute,
+  BookshopShippingReturnsRoute: BookshopShippingReturnsRoute,
+  BookshopShopRoute: BookshopShopRoute,
+  BookshopTermsConditionsRoute: BookshopTermsConditionsRoute,
+  BookshopIndexRoute: BookshopIndexRoute,
+  BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute:
+    BookshopPostDiscoverTheRoleOfAcademicBookstoresInKampalaRoute,
+  BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute:
+    BookshopPostDiscoverTheTopBookshopsKampalaHasToOfferRoute,
+  BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute:
+    BookshopPostDiscoverTopAcademicBookshopsInKampalaRoute,
+  BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute:
+    BookshopPostDiscoveringTheBestLocalBookshopsInKampalaRoute,
+  BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute:
+    BookshopPostFindQualitySchoolStationeryInUgandaSchoolStationeryShoppingTipsRoute,
+  BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute:
+    BookshopPostGuideToBuyingSchoolSuppliesInUgandaRoute,
+  BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute:
+    BookshopPostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRoute,
+  BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute:
+    BookshopPostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute,
+  BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute:
+    BookshopPostWhyAcademicBookshopsInKampalaStandOutRoute,
+  BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute:
+    BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute,
+  BookshopProductPageBookIdRoute: BookshopProductPageBookIdRoute,
+  BookshopProductPageArrowRegisterRoute: BookshopProductPageArrowRegisterRoute,
+  BookshopSellerSellerIdRoute: BookshopSellerSellerIdRoute,
+  BookshopShopAlevelRoute: BookshopShopAlevelRoute,
+  BookshopShopFaithRoute: BookshopShopFaithRoute,
+  BookshopShopMoreRoute: BookshopShopMoreRoute,
+  BookshopShopNurseryRoute: BookshopShopNurseryRoute,
+  BookshopShopPrimaryRoute: BookshopShopPrimaryRoute,
+  BookshopShopReferenceRoute: BookshopShopReferenceRoute,
+  BookshopShopSecondaryRoute: BookshopShopSecondaryRoute,
+  BookshopShopStationeryRoute: BookshopShopStationeryRoute,
+  BookshopShopStoriesRoute: BookshopShopStoriesRoute,
+  BookshopShopUniversityRoute: BookshopShopUniversityRoute,
+}
+
+const BookshopRouteWithChildren = BookshopRoute._addFileChildren(
+  BookshopRouteChildren,
+)
 
 interface FreshflixRouteChildren {
   FreshflixAboutRoute: typeof FreshflixAboutRoute
@@ -2152,6 +2861,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
+  BookshopRoute: BookshopRouteWithChildren,
   CookiesRoute: CookiesRoute,
   DisclaimerRoute: DisclaimerRoute,
   EntertainmentRoute: EntertainmentRoute,
@@ -2166,11 +2876,9 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   TubeRoute: TubeRouteWithChildren,
   TvRoute: TvRouteWithChildren,
-  BookshopSplatRoute: BookshopSplatRoute,
   DocSlugRoute: DocSlugRoute,
   MoreRepoRoute: MoreRepoRoute,
   NewDocumentsCategoryRoute: NewDocumentsCategoryRoute,
-  BookshopIndexRoute: BookshopIndexRoute,
   ApiPublicMovieDataRoute: ApiPublicMovieDataRoute,
   ApiPublicTestDocumentRoute: ApiPublicTestDocumentRoute,
   ApiPublicSongFileNameRoute: ApiPublicSongFileNameRoute,

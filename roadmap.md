@@ -213,3 +213,24 @@
 
 - [ ] Confirm embedded YouTube playback and all movie codecs on physical devices (requires provider access and owner device checks); direct YouTube watch and download fallbacks are verified.
 - [ ] Verify a complete isolated GitHub Pages export and production playback (requires production publishing; bounded path tests pass).
+
+# Preview-first Library and Bookshop details
+- [x] Move the file preview and book cover before titles, actions and item information; keep package pages without previews intact.
+- [x] Verify phone (360×575) and desktop (1280×1800) first-screen placement; all 16 focused detail/navigation tests pass. Save without publishing. These checks cover placement, not remote PDF completion; the sampled Bookshop cover is the catalog's existing “Photo coming soon” image.
+
+# Deliberate menu taps
+- [x] Investigate Bookshop's tap: Sort by, Seller and Share all open on the next touch tap after a scroll at 360×643; no Bookshop fault reproduced once scrolling settles.
+- [x] Verify Library document Sort by/Share and FreshFlix/Fresh TV navigation on a 360×643 touch screen; correct missing swipe-left close in the independent Fresh TV menu. Focused menu tests pass.
+- [ ] Check the Library-wide share button in the running app (waits on owner's choice to restore an entry point: LibraryShare/InstallCard exist but are not mounted by the current shell). Its swipe-then-tap regression test passes.
+- [x] Save the menu correction in project history without publishing.
+- Separate existing publishing-list check: 16 failures in github-pages.test.ts on this remix, not just the previously reported lesson entry; no publishing/export files changed for the menu request.
+
+# Bookshop detail cleanup
+- [x] Use the existing official WhatsApp glyph for seller enquiries; show author and seller information once and keep one price-confirmation reminder.
+- [ ] Verify desktop and phone details, contact options and focused tests; save without publishing.
+
+# Bookshop SEO and advertising
+- [x] Give all Bookshop content pages unique search/share metadata and structured information; keep catalog loading and sitemap boundaries.
+- [x] Add shared page and eight-item catalog ad slots; exclude legal pages and preserve preview safeguards.
+- [x] Verify focused tests (46 Bookshop tests and 13 ad tests), rendered desktop/phone pages and the latest build checks; metadata, inline/page placements and legal exclusions pass.
+- [ ] Configure the final public address and verify live ads after production deployment (waits on the owner’s address and deployment).
