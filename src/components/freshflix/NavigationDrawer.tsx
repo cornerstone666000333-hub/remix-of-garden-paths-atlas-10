@@ -19,14 +19,15 @@ export function NavigationDrawer() {
   useEffect(() => { setOpen(false); }, [href]);
   const close = () => setOpen(false);
 
-  // Swipe right from the left edge opens the drawer; swipe left closes it.
+  // Swipe left closes the drawer. Only a tap on the menu button opens it.
   useEffect(() => {
+    if (!open) return;
     let startX = 0, startY = 0, tracking = false;
     const onStart = (e: TouchEvent) => {
       const t = e.touches[0];
       if (!t || e.touches.length > 1) return;
       startX = t.clientX; startY = t.clientY;
-      tracking = open || startX <= 24;
+      tracking = true;
     };
     const onEnd = (e: TouchEvent) => {
       if (!tracking) return;
@@ -35,8 +36,7 @@ export function NavigationDrawer() {
       if (!t) return;
       const dx = t.clientX - startX, dy = t.clientY - startY;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (!open && dx > 0) setOpen(true);
-      else if (open && dx < 0) setOpen(false);
+      if (dx < 0) setOpen(false);
     };
     window.addEventListener("touchstart", onStart, { passive: true });
     window.addEventListener("touchend", onEnd, { passive: true });

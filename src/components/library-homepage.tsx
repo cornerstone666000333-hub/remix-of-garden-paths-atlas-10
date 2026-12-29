@@ -7,9 +7,7 @@ import repairCSS from '@/styles/import-repairs.css?raw';
 import capturedCssUrl from '@/styles/captured.css?url';
 import { useRouteStylesheets } from '@/lib/route-stylesheets';
 
-import { bookshopClassKey, GLASS_SHELF_URL, bookshopManifest, bookshopCategories } from '@/data/bookshop';
-
-export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
+export function LibraryHomepage() {
   useRouteStylesheets([capturedCssUrl]);
   const [doorOpen, setDoorOpen] = useState(false);
   const [doorSettled, setDoorSettled] = useState(false);
@@ -17,7 +15,7 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
   // Match SSR on the first render, then restore before the browser paints client navigation.
   useLayoutEffect(() => {
     try {
-      if (sessionStorage.getItem(bookshop ? 'bookshop-door-open' : 'library-door-open') === '1') {
+      if (sessionStorage.getItem('library-door-open') === '1') {
         opened.current = true;
         setDoorOpen(true);
         setDoorSettled(true);
@@ -37,7 +35,7 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
     if (opened.current) return;
     opened.current = true;
     setDoorOpen(true);
-    try { sessionStorage.setItem(bookshop ? 'bookshop-door-open' : 'library-door-open', '1'); } catch { /* Storage unavailable. */ }
+    try { sessionStorage.setItem('library-door-open', '1'); } catch { /* Storage unavailable. */ }
     const audio = document.getElementById('audiocracker');
     if (audio instanceof HTMLAudioElement) {
       audio.removeAttribute('data-early-played');
@@ -48,21 +46,21 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
   const doorState = `${doorOpen ? ' door-open' : ''}${doorSettled ? ' door-settled' : ''}`;
   const doorProps = {
     variant: 'source' as const, size: 'source' as const,
-    'aria-label': bookshop ? 'Open bookshop' : 'Open library', tabIndex: doorOpen ? -1 : 0,
+    'aria-label': 'Open library', tabIndex: doorOpen ? -1 : 0,
     'aria-hidden': doorSettled,
     onClick: openDoor, onTouchStart: absorbTouch, onTouchMove: absorbTouch, onTouchEnd: openDoor,
   };
-  return <><div className={`library-homepage${bookshop ? ' bookshop-homepage' : ''}`}>
+  return <><div className="library-homepage">
     <style>{repairCSS}</style>
     <Button {...doorProps} className={`leftcurtain${doorState}`}>
-      <img src={bookshop ? "/site-assets/bookshop-left-door.webp" : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp"} alt="" width={bookshop ? 459 : 648} height={bookshop ? 1600 : 2256} fetchPriority="high" decoding="async" />
+      <img src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp" alt="" width={648} height={2256} fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rightcurtain${doorState}`}>
-      <img src={bookshop ? "/site-assets/bookshop-right-door.webp" : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp"} alt="" width={bookshop ? 459 : 648} height={bookshop ? 1600 : 2256} fetchPriority="high" decoding="async" />
+      <img src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/44ecd231-8c10-412a-8c5c-30cdc919adcf/d52f1d3e4b7ea8ab.webp" alt="" width={648} height={2256} fetchPriority="high" decoding="async" />
     </Button>
     <Button {...doorProps} className={`rope${doorState}`}>
       <b className="door-instruction">Tap on the door to enter</b>
-      <img className="door-arrow" src={bookshop ? "/site-assets/bookshop-entry-arrow.webp" : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp"} alt="" width={bookshop ? 150 : 70} height={bookshop ? 300 : undefined} decoding="async" />
+      <img className="door-arrow" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/25714b73-7540-4491-a16a-bf60a923c976/243d7d09dd033233.webp" alt="" width={70} decoding="async" />
     </Button>
     <div className="container">
       <p className="homepage-instruction">Choose one class from the shelf to continue.</p>
@@ -76,25 +74,23 @@ export function LibraryHomepage({ bookshop = false }: { bookshop?: boolean }) {
           <div className="bookshelf">
             <div className="covers">
               {shelf.map(([href, src]) => <div className="thumb book-1" key={href}>
-                <Link to={bookshop ? "/bookshop/$" : "/$"} params={{ _splat: bookshop ? bookshopClassKey(href ?? '') : (href ?? '').replace(/^\//, '') }} preload={false} aria-label={`Open ${homepageClassNames[href ?? '']} ${bookshop ? 'bookshop' : 'resources'}`}>
+                <Link to="/$" params={{ _splat: (href ?? '').replace(/^\//, '') }} preload={false} aria-label={`Open ${homepageClassNames[href ?? '']} resources`}>
                   <img src={src} alt={homepageClassNames[href ?? '']} width="1654" height="2339" decoding="async" />
                 </Link>
               </div>)}
             </div>
-            <img className="shelf-img" src={bookshop ? GLASS_SHELF_URL : "https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp"} alt="" width="1000" height="96" decoding="async" />
+            <img className="shelf-img" src="https://pub-7b75faf17883423fb426cb533f205a42.r2.dev/media/d6b9cd8e-7c3a-4252-bba6-23116b3f56e3/36bc42cbc31e7907.webp" alt="" width="1000" height="96" decoding="async" />
           </div>
         </span>)}
         </div>)}
       </div>
-      {doorSettled && !bookshop && <AdBanner placement="catalog" identity="library-home" />}
+      {doorSettled && <AdBanner placement="catalog" identity="library-home" />}
     </div>
   </div>
   <section className="library-intro" aria-labelledby="library-intro-title">
-    <h1 id="library-intro-title">{bookshop ? "Fresh Teacher's Bookshop" : "Fresh Teacher's Platform"}</h1>
-    <p>{bookshop ? "Browse seller catalog books from Nursery to Tertiary, plus general reading, faith books and stationery. View supplied prices and contact the seller to confirm availability. Checkout is not available on this site." : "Explore free lesson notes, past papers, schemes of work and holiday packages for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six. Choose a class from the shelves to find teaching and revision resources."}</p>
-    {bookshop && <nav aria-label="Browse Bookshop categories">{bookshopCategories.map(category => <Link key={category.id} to="/bookshop/$" params={{ _splat: `category/${category.id}` }}>{category.name}</Link>)}</nav>}
+    <h1 id="library-intro-title">Fresh Teacher's Platform</h1>
+    <p>Explore free lesson notes, past papers, schemes of work and holiday packages for Ugandan nursery, primary and secondary schools, from Baby Class to Senior Six. Choose a class from the shelves to find teaching and revision resources.</p>
     <nav aria-label="Explore Fresh Teacher sections">
-      {bookshop && <><Link to="/bookshop/$" params={{ _splat: 'search' }}>Browse all {bookshopManifest.total.toLocaleString()} listings</Link><Link to="/library">Free Library</Link></>}
       <Link to="/radio">Fresh Radio</Link>
       <Link to="/freshflix">Fresh TV</Link>
       <Link to="/games">Fresh Games</Link>

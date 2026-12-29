@@ -173,7 +173,7 @@ function RootComponent() {
       {section === 'library' ? <LibraryShell lightweight={hub}><Outlet /></LibraryShell> : <Outlet />}
       <GlobalMusicPlayer />
       <FloatingVideoDock />
-      <WhatsAppChat />
+      {section !== 'bookshop' && <WhatsAppChat />}
       {section === 'library' && !hub && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />

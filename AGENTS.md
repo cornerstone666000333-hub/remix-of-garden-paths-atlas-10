@@ -97,5 +97,9 @@ use the editor.
 
 ## Bookshop
 - The free Library at /library is the default entrance (/ redirects there, by owner request); Bookshop lives under /bookshop, preserving catalog isolation.
-- Bake owner Bookshop snapshots with scripts/build-bookshop-catalog.py into bounded public/bookshop/data pages and detail shards; the reader shares server asset-binding and browser-file reads to avoid full-catalog imports.
-- Keep Bookshop hub paths shared by sitemap and Pages export; detail URLs use the Pages app shell rather than exporting tens of thousands of HTML pages.
+- Bookshop is the owner's schoolbook-finder app, imported and run as a marketplace: routes in src/routes/bookshop*.tsx, code in src/lib/bookshop, page styles in src/styles/bookshop, files under public/bookshop. The namespace stops its /about, /shop and image paths colliding with the Library's.
+- Bookshop pages inline their captured stylesheet, so it leaves with the page; section.css holds its tokens and shop-only parts. src/components/bookshop/bookshop-shell.tsx supplies the shared WoodenTopBar and SiteFooter with Bookshop title, menu, search and links, so pages carry no header or footer of their own. The section is always light and shows no chat bubble, since enquiries go to sellers.
+- Browse and detail pages read static JSON shards in the browser (ssr: false), never on the server, to keep the 29,000-item catalog out of server memory.
+- Bookshop sellers live in src/lib/bookshop/sellers.ts; scripts/build-bookshop-sellers.py writes seller ids, similar offers and per-seller pages into the catalog JSON, so browsing by seller never loads the whole catalog. Rerun it after catalog changes.
+- Bookshop listings and item pages reuse the Library's document-gallery.css and .document-* styles through src/components/bookshop/book-catalog.tsx and product-detail.tsx, so both sections keep one card design.
+- List Bookshop's fixed pages in githubPagesPaths; book details use the Pages app shell rather than exporting tens of thousands of HTML pages.

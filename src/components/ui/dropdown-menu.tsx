@@ -6,9 +6,65 @@ import { Check, ChevronRight, Circle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-const DropdownMenu = DropdownMenuPrimitive.Root;
+type MenuControl = {
+  toggle: () => void;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+};
 
-const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+const MenuControlContext = React.createContext<MenuControl | null>(null);
+
+function DropdownMenu({
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root>) {
+  const [ownOpen, setOwnOpen] = React.useState(defaultOpen);
+  const open = controlledOpen ?? ownOpen;
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const change = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+  };
+  return (
+    <MenuControlContext.Provider value={{ toggle: () => change(!open), triggerRef }}>
+      <DropdownMenuPrimitive.Root open={open} onOpenChange={change} {...props} />
+    </MenuControlContext.Provider>
+  );
+}
+
+// Radix opens on pointerdown, which is also how a scroll starts on a touch screen.
+// Open on the completed click instead; the browser sends none after a scroll.
+const DropdownMenuTrigger = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>
+>(({ onPointerDown, onClick, ...props }, ref) => {
+  const control = React.useContext(MenuControlContext);
+  const triggerRef = control?.triggerRef;
+  const setRef = React.useCallback(
+    (node: HTMLButtonElement | null) => {
+      if (triggerRef) triggerRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref, triggerRef],
+  );
+  return (
+    <DropdownMenuPrimitive.Trigger
+      ref={setRef}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        event.preventDefault();
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) control?.toggle();
+      }}
+      {...props}
+    />
+  );
+});
+DropdownMenuTrigger.displayName = DropdownMenuPrimitive.Trigger.displayName;
 
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 
@@ -57,10 +113,18 @@ DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayNam
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
+>(({ className, sideOffset = 4, onInteractOutside, ...props }, ref) => {
+  const control = React.useContext(MenuControlContext);
+  return (
   <DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
       ref={ref}
+      onInteractOutside={(event) => {
+        onInteractOutside?.(event);
+        // The trigger's own click closes the menu; dismissing here first would reopen it.
+        if (event.target instanceof Node && control?.triggerRef.current?.contains(event.target))
+          event.preventDefault();
+      }}
       sideOffset={sideOffset}
       className={cn(
         "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
@@ -70,7 +134,8 @@ const DropdownMenuContent = React.forwardRef<
       {...props}
     />
   </DropdownMenuPrimitive.Portal>
-));
+  );
+});
 DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
 
 const DropdownMenuItem = React.forwardRef<

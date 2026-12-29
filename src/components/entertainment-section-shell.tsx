@@ -16,6 +16,7 @@ import { tvCatalogOptions } from '@/lib/live/catalog-options';
 import { searchLiveTvChannels } from '@/lib/freshflix/live-tv';
 import { educationalVideos, filterEducationVideos, educationGroups } from '@/lib/freshflix/educational-videos';
 import { useIsolateFromLibraryStyles } from '@/lib/isolate-library-styles';
+import { isMenuCloseSwipe, type TouchPosition } from '@/lib/menu-swipe';
 
 export type IndependentSection = 'radio' | 'tv' | 'tube';
 const brands = { radio: 'Fresh Radio', tv: 'Fresh TV', tube: 'FreshTube' };
@@ -51,6 +52,7 @@ export function EntertainmentSectionShell({ section, children }: { section: Inde
   const path = useLocation({ select: l => l.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const menuTouch = useRef<TouchPosition | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   useSearchShortcut(() => { setMenuOpen(false); setSearchOpen(true); });
   useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [path]);
@@ -59,7 +61,20 @@ export function EntertainmentSectionShell({ section, children }: { section: Inde
   return <>
     <WoodenTopBar menu={<Sheet open={menuOpen} onOpenChange={setMenuOpen}>
       <SheetTrigger asChild><Button variant="ghost" size="icon" className="library-icon-control" aria-label="Open navigation menu"><Menu /></Button></SheetTrigger>
-      <SheetContent side="left" aria-describedby={undefined} className="overflow-y-auto bg-background text-foreground">
+      <SheetContent side="left" aria-describedby={undefined} className="overflow-y-auto bg-background text-foreground"
+        onTouchStart={event => {
+          const touch = event.touches[0];
+          menuTouch.current = section === 'tv' && event.touches.length === 1 && touch
+            ? { clientX: touch.clientX, clientY: touch.clientY } : null;
+        }}
+        onTouchMove={event => { if (event.touches.length !== 1) menuTouch.current = null; }}
+        onTouchCancel={() => { menuTouch.current = null; }}
+        onTouchEnd={event => {
+          const start = menuTouch.current;
+          menuTouch.current = null;
+          const end = event.changedTouches[0];
+          if (start && end && isMenuCloseSwipe(start, end)) setMenuOpen(false);
+        }}>
         <SheetTitle>{name}</SheetTitle>
         <nav aria-label={`${name} navigation`} className="mt-6 flex flex-col gap-4">
           <SheetClose asChild><Link to={home}>{name} home</Link></SheetClose>

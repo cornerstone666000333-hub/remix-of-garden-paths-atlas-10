@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { useLocation, useRouter } from '@tanstack/react-router';
 import menu from '@/data/navigation/menu.json';
-import { BookshopBar, BookshopDrawer } from '@/components/bookshop-navigation';
 import { AppBar } from '@/components/navigation/app-bar';
 import { SideDrawer } from '@/components/navigation/side-drawer';
 import { activeBranch } from '@/components/navigation/nav-tree';
@@ -10,7 +9,6 @@ import { SiteFooter } from '@/components/site-footer';
 
 export function LibraryShell({ children, lightweight = false }: { children: ReactNode; lightweight?: boolean }) {
   const pathname = useLocation({ select: location => location.pathname });
-  const bookshop = /^\/bookshop(?:\/|$)/.test(pathname);
   const [openPath, setOpenPath] = useState<number[]>(() => activeBranch(menu, pathname));
   const previousPathname = useRef(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -87,8 +85,8 @@ export function LibraryShell({ children, lightweight = false }: { children: Reac
   }, []);
   return <div onClick={interceptLinks} onPointerOver={preloadLink} onTouchStart={preloadLink} className={`library-shell ${mobileOpen ? 'library-mobile-open' : ''} ${desktopClosed ? 'library-desktop-closed' : ''}`}>
     <RouteProgress />
-    {bookshop ? <BookshopBar triggerRef={trigger} menuExpanded={isMobile ? mobileOpen : !desktopClosed} onToggleMenu={toggle} /> : <AppBar preloadSearch={!lightweight} triggerRef={trigger} menuExpanded={isMobile ? mobileOpen : !desktopClosed} installOpen={installOpen} onToggleMenu={toggle} onToggleInstall={toggleInstall} onCloseInstall={closeInstall} />}
-    {(!lightweight || mobileOpen || !desktopClosed) && (bookshop ? <BookshopDrawer mobileOpen={mobileOpen} pathname={pathname} onClose={closeMobile} onCloseAndFocus={closeMobileAndFocus} onNavigate={navigate} /> : <SideDrawer mobileOpen={mobileOpen} pathname={pathname} openPath={openPath} onClose={closeMobile} onCloseAndFocus={closeMobileAndFocus} onToggleBranch={toggleBranch} onNavigate={navigate} />)}
+    <AppBar preloadSearch={!lightweight} triggerRef={trigger} menuExpanded={isMobile ? mobileOpen : !desktopClosed} installOpen={installOpen} onToggleMenu={toggle} onToggleInstall={toggleInstall} onCloseInstall={closeInstall} />
+    {(!lightweight || mobileOpen || !desktopClosed) && <SideDrawer mobileOpen={mobileOpen} pathname={pathname} openPath={openPath} onClose={closeMobile} onCloseAndFocus={closeMobileAndFocus} onToggleBranch={toggleBranch} onNavigate={navigate} />}
     <main className="library-content">{children}<SiteFooter /></main>
   </div>;
 }
