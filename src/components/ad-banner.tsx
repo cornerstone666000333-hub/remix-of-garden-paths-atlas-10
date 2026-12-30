@@ -4,7 +4,7 @@ import tracking from '@/data/site-tracking.json';
 import { adsenseEnabled, ensureAdsenseScript } from '@/lib/adsense';
 import { requestAdOnce, shouldRequestManualAd } from '@/lib/manual-ads';
 
-export function AdBanner({ placement, identity }: { placement: keyof typeof units; identity: string }) {
+export function AdBanner({ placement, identity, eager = false }: { placement: keyof typeof units; identity: string; eager?: boolean }) {
   const element = useRef<HTMLModElement>(null);
   const slot = units[placement];
   useEffect(() => {
@@ -12,7 +12,7 @@ export function AdBanner({ placement, identity }: { placement: keyof typeof unit
     if (!node || !shouldRequestManualAd(adsenseEnabled, location.hostname, slot, location.pathname)) return;
     const script = ensureAdsenseScript();
     if (!script) return;
-    let visible = false;
+    let visible = eager;
     const request = () => {
       if (!shouldRequestManualAd(adsenseEnabled, location.hostname, slot, location.pathname) || !visible || !node.isConnected || node.getBoundingClientRect().width <= 0
         || node.dataset['adsbygoogleStatus'] || node.dataset['adQueued']) return;
@@ -22,7 +22,7 @@ export function AdBanner({ placement, identity }: { placement: keyof typeof unit
         node.dataset['adQueued'] = 'true';
       });
     };
-    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+    const observer = eager || typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);
       request();
     }, { rootMargin: '200px' });
@@ -33,7 +33,7 @@ export function AdBanner({ placement, identity }: { placement: keyof typeof unit
     resize?.observe(node);
     script.addEventListener('load', request);
     return () => { observer?.disconnect(); resize?.disconnect(); script.removeEventListener('load', request); };
-  }, [slot, identity]);
+  }, [slot, identity, eager]);
 
   return <aside className="library-ad" aria-label="Advertisement">
     <p className="library-ad-label">Advertisement</p>

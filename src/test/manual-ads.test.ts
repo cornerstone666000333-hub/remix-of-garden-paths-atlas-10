@@ -14,14 +14,22 @@ describe('manual ad safeguards', () => {
     expect(tracking.adsensePublisher).toBe('ca-pub-8782637659456848');
     expect(new URL(tracking.adsenseScript).searchParams.get('client')).toBe('ca-pub-8782637659456848');
   });
-  it('repeats catalog ads every eight documents, only when more follow', () => {
-    expect(Array.from({ length: 12 }, (_, i) => i).filter(i => showCatalogAd(i, 12))).toEqual([7]);
-    expect(Array.from({ length: 50 }, (_, i) => i).filter(i => showCatalogAd(i, 50))).toEqual([7, 15, 23, 31, 39, 47]);
+  it('repeats catalog ads every six documents, only when more follow', () => {
+    expect(Array.from({ length: 12 }, (_, i) => i).filter(i => showCatalogAd(i, 12))).toEqual([5]);
+    expect(Array.from({ length: 50 }, (_, i) => i).filter(i => showCatalogAd(i, 50))).toEqual([5, 11, 17, 23, 29, 35, 41, 47]);
     expect(showCatalogAd(7, 8)).toBe(false);
     expect(showCatalogAd(15, 16)).toBe(false);
     expect(showCatalogAd(0, 0)).toBe(false);
     expect(showCatalogAd(-1, 12)).toBe(false);
     expect(showCatalogAd(7.5, 12)).toBe(false);
+  });
+  it.each([1, 2, 3, 4, 5, 6])('gives a short list of %i items exactly one trailing ad', count => {
+    expect(Array.from({ length: count }, (_, i) => i).filter(i => showCatalogAd(i, count))).toEqual([count - 1]);
+  });
+  it('avoids duplicate trailing ads and invalid list positions', () => {
+    expect(Array.from({ length: 7 }, (_, i) => i).filter(i => showCatalogAd(i, 7))).toEqual([5]);
+    expect(showCatalogAd(6, 6)).toBe(false);
+    expect(showCatalogAd(0, 1.5)).toBe(false);
   });
   it('never requests manual ads on previews or disabled builds', () => {
     expect(shouldRequestManualAd(true, 'localhost', '1234567890')).toBe(false);

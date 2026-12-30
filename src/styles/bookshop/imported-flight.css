@@ -7,7 +7,9 @@
 @media(max-width:760px){.fl3.go3{height:340vh}.fc2 h2{font-size:12.6vw}.go3 .fc{padding-bottom:128px}.fcb div .btn{flex:1 1 auto}}
 
 /* Keep the hidden renderer measurable while its texture loads. */
-.fl3:not(.go3){height:0;overflow:hidden}
+.fl3:not(.go3){overflow:hidden;background:var(--y);color:var(--n)}
+.fl3.go3 .flight-fallback{display:none}
+.fl3 .fc1 h2{font-size:clamp(32px,6vw,72px);line-height:1.05}
 .fl3:not(.go3) .fp{display:block;position:absolute;top:0;width:100%;height:calc(100svh - var(--hh,116px));visibility:hidden;pointer-events:none}
 /* The shelf already introduces FRESH; keep its flight copy settled at handoff. */
 .fl3 .wn i{animation:none}

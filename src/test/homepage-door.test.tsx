@@ -28,6 +28,13 @@ function mountDoor() {
 }
 
 describe('Homepage door gestures', () => {
+  it('mounts the homepage ad as the door opens, never while closed', () => {
+    const { door } = mountDoor();
+    expect(document.querySelector('.library-ad')).toBeNull();
+    fireEvent.click(door);
+    expect(door).not.toHaveClass('door-settled');
+    expect(document.querySelector('.library-ad')).not.toBeNull();
+  });
   it('stops the festive song and restores the creak when the snowflake is switched off', () => {
     vi.setSystemTime(new Date(2026, 11, 25));
     const { door } = mountDoor();

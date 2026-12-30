@@ -181,7 +181,7 @@
 - [ ] Owner review of legal wording before production deployment (requires the owner's review and applicable legal advice).
 
 # Bookshop
-- [ ] Replace only the Bookshop doors and arrow with the my-msg.co/wow reference and verify entrance opening on desktop and phone.
+- [x] Replace Bookshop class buttons with glass shelves, Library class covers, and the supplied doors and arrow; entry and class navigation verified on desktop and phone. Audible playback remains a real-device check.
 - [x] Add Library-style glass shelves, category menus, book listings, details and bottom navigation from Nursery to Tertiary.
 - [x] Fix duplicated Bookshop class prefixes; nine focused tests pass. Desktop and 360px phone checks pass for class/category/details navigation, refresh, list/search state, dark theme and Library return; all 17 class menus show five categories. Publishing addresses are included; a full production export was not run.
 - [ ] Replace clearly labelled examples with real stock, covers and prices (waits on owner's catalog); sales remain unavailable.
@@ -234,3 +234,32 @@
 - [x] Add shared page and eight-item catalog ad slots; exclude legal pages and preserve preview safeguards.
 - [x] Verify focused tests (46 Bookshop tests and 13 ad tests), rendered desktop/phone pages and the latest build checks; metadata, inline/page placements and legal exclusions pass.
 - [ ] Configure the final public address and verify live ads after production deployment (waits on the owner’s address and deployment).
+
+# Selective ad timing and spacing
+- [x] Request the document action ad immediately; keep lower and catalog ads scroll-triggered.
+- [x] Use six-item catalog spacing and one trailing ad for lists of up to six items.
+- [x] Mount the homepage ad on door opening; 70 focused tests and browser door/session checks pass, with a clean build.
+- [ ] Measure live ad delivery and earnings after deployment (requires production traffic and AdSense reporting).
+
+# Class resource category navigation
+- [x] Group Examinations and Holiday Packages with the other class resource categories and order the jump buttons in a grid.
+- [x] Verify all class destinations and category order across 17 class catalogs (19 tests); every jump scrolls correctly on Nursery, Primary, and Secondary pages at desktop and 360px phone sizes. Build checks pass.
+
+# Portable Bookshop textbook covers
+- [x] Save 42 unique Winners Bookshop homepage thumbnails and the 40-cover atlas as project-owned assets; use the atlas for the animated scroll book only.
+- [x] Change the animated cover to Fresh Textbooks; desktop and 360px phone checks pass, all 44 row thumbnails load, 13 focused tests pass and build is OK. A full production export was not run.
+- [x] Restore the original Readers horizontal carousel; desktop and 360px phone checks confirm all 50 Readers thumbnails load and the separate animation activates with the saved textbook atlas. Seven focused cover tests pass and build is OK.
+
+# Bookshop class-first homepage
+
+- [x] Remove the old welcome area, put classes first and retain the standalone Fresh Textbooks animation.
+- [x] Check desktop and phone class visibility, scrolling animation and original Readers carousel.
+
+# Bookshop entrance refinement
+
+- [x] Remove the red shelf background and move the heading below the shelves; doors fill the first screen edge to edge below the top bar. Desktop and 360×575 phone entry, all 17 classes, class navigation and preserved Readers carousel pass; 12 focused tests and build checks pass.
+
+# Bookshop shelf handoff
+- [x] Match the Library instruction font, remove the heading below the shelves, and update the animation subtext.
+- [x] Verify desktop and 360px phone appearance, fallback and active animation captions; 12 focused tests pass and build is OK.
+- [ ] Fit the opened fallback book title, price and button (waiting for a screenshot identifying the book; current animation fallback has no button).
