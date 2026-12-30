@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const excluded = new Set(['.git', '.lovable', '.workspace', '.site-import', '.import-cache', 'node_modules', '.tanstack', '.nitro', '.output', '.vinxi', '.wrangler', '.vercel', 'dist', 'dist-ssr', '__pycache__', '.pytest_cache']);
+const excluded = new Set(['.git', '.lovable', '.workspace', '.site-import', '.import-cache', '.oj-cache', 'node_modules', '.tanstack', '.nitro', '.output', '.vinxi', '.wrangler', '.vercel', 'dist', 'dist-ssr', '__pycache__', '.pytest_cache']);
 const textExtensions = /\.(tsx?|jsx?|css|json|html|webmanifest|md|svg|txt|xml)$/;
 const assetPattern = /(?:https?:\/\/[^/\s"'<>]+)?(\/__l5e\/assets-v1\/[a-zA-Z0-9-]+\/[^\s"'<>?)\\;]+)/g;
 

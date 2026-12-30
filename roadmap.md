@@ -1,3 +1,10 @@
+# GitHub Pages deployment
+
+- [x] Download all 25 Bookshop reader covers and replace the external Lovable links with optimized local WebP files.
+- [x] Exclude the editor cache from both standalone export tools so stale bundled media cannot block publishing.
+- [ ] Run the focused tests and complete standalone GitHub Pages build.
+- [ ] Sync the fix to Cornerstone, run the deployment workflow, and resolve any remaining failures.
+
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
 # Independent Entertainment sections
