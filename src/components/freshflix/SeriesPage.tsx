@@ -110,7 +110,7 @@ export function SeriesPage({ series }: { series: NonNullable<MediaDetail["series
                     <Play className="fill-current" />Watch
                   </Button>
                   {url ? <Button asChild size="sm" variant="secondary" className="min-h-11">
-                    <a href={url} rel="noopener noreferrer" aria-label={`Download season ${season.season} episode ${ep}`}><Download /></a>
+                    <a href={season.downloads?.[ep - 1] || url} rel="noopener noreferrer" aria-label={`Download season ${season.season} episode ${ep}`}><Download /></a>
                   </Button> : <span className="text-xs text-muted-foreground">Unavailable</span>}
                 </li>
               );

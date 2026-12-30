@@ -12,7 +12,7 @@ export type LugandaCardInfo = {
 };
 
 /** One playable release of a movie, trimmed to what the player needs. */
-export type StreamInfo = { vj: string; href: string };
+export type StreamInfo = { vj: string; href: string; /** Separate download address, when it differs from the player's. */ download?: string };
 
 const BY_VJ_SUFFIX =
   /\s+by\s+(?:vj\s+)?(?:ice\s*p|junior|emmy|kevo|muba|jingo|kevin|mark|lance|ulio)\b.*$/i;

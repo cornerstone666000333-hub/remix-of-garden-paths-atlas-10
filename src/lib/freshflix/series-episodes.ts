@@ -1,7 +1,7 @@
 // Browser-safe series types and episode helpers; no catalog JSON here.
 
 /** `template` overrides the series template for this season; its `{n}` is the episode within the season. */
-export type SeriesSeason = { season: number; episodes: number; template?: string; urls?: string[]; label?: string };
+export type SeriesSeason = { season: number; episodes: number; template?: string; urls?: string[]; downloads?: string[]; label?: string };
 export type LugandaSeries = {
   title: string;
   vj: string;

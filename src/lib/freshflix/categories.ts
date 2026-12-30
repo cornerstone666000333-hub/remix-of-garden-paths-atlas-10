@@ -174,8 +174,17 @@ const ALL_CATEGORIES: CategoryDef[] = ([
   })),
 ] satisfies CategoryDef[]).filter((category) => !MAASOKULUTIMBE_ONLY || !["trailer", "featured", "genre"].includes(category.group));
 
-const bySlug = new Map(ALL_CATEGORIES.map((c) => [c.slug, c]));
-const slugByTitle = new Map(ALL_CATEGORIES.map((c) => [c.title.toLowerCase(), c.slug]));
+/** Movies from the Studio's API connection. Reached from their own home shelf, so menus and the sitemap stay as they are. */
+export const STUDIO_CATEGORY: CategoryDef = {
+  slug: "more-new-movies",
+  title: "More new movies",
+  description: "More full movies to watch and download on FreshFlix.",
+  group: "luganda",
+  source: { type: "tmdb-list", path: "/studio" },
+};
+
+const bySlug = new Map([...ALL_CATEGORIES, STUDIO_CATEGORY].map((c) => [c.slug, c]));
+const slugByTitle = new Map([...ALL_CATEGORIES, STUDIO_CATEGORY].map((c) => [c.title.toLowerCase(), c.slug]));
 
 export function getAllCategories(): CategoryDef[] {
   return ALL_CATEGORIES;

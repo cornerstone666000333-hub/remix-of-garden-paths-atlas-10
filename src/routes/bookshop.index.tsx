@@ -6,11 +6,12 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/bookshop/pages/index.css?raw";
 import flightCSS from "../styles/bookshop/imported-flight.css?raw";
-import atlas from "../assets/bookshop/readers-cover-atlas.webp.asset.json";
 import { readerCovers } from "../lib/bookshop/reader-covers";
 import { sellers } from "../lib/bookshop/sellers";
 import { canRunBookFlight } from "../lib/bookshop/book-flight";
 import catalogueManifest from "../../public/bookshop/catalogue-data/manifest.json";
+
+const atlas = { url: "https://compass-and-collection.lovable.app/__l5e/assets-v1/64b9eff7-b094-45ef-a0ea-1c2a16e2ac80/readers-cover-atlas.webp" };
 
 export const Route = createFileRoute("/bookshop/")({
   head: () => bookshopHead({ path: "/bookshop", title: "Fresh Teacher’s Bookshop, Kampala | School books, novels and stationery online" }),
