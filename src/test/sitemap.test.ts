@@ -80,7 +80,7 @@ describe('public library sitemap', () => {
   });
 });
 it('lists educational collection canonical paths without default search parameters', () => {
-  const root = createRoute({ staticData: { sitemap: false } });
+  const root = createRootRoute({ staticData: { sitemap: false } });
   const collection = createRoute({ getParentRoute: () => root, path:  'tube/education/$slug', staticData: { sitemap: true }, validateSearch: () => ({ q: '', page: 1 }) });
   const router = createRouter({ routeTree: root.addChildren([collection]) });
   const location = router.buildLocation({ to: '/tube/education/$slug', params: { slug: 'all' }, search: { q: '', page: 1 } });
