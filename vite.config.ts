@@ -10,6 +10,8 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // The Studio's one-minute timer. Everything else about the server build stays on the defaults.
+  nitro: { ...({ plugins: ["./src/studio/server/timer.ts"] } as object) },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

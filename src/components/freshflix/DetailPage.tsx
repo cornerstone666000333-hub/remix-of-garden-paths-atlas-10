@@ -351,7 +351,7 @@ function Player({ d, selectedVj, onVjChange }: { d: MediaDetail } & VjSelection)
               </Button>
             ) : (
               <Button asChild size="sm" className="movie-download-button min-h-11">
-                <a href={activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.${fileExtension}`} rel="noreferrer">
+                <a href={activeStream.download ?? activeStream.href} download={`${d.title}${activeStream.vj ? ` (${activeStream.vj})` : ""}.${fileExtension}`} rel="noreferrer">
                   <Download />Download Movie
                 </a>
               </Button>

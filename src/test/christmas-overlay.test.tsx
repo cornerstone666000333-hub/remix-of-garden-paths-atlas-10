@@ -8,6 +8,8 @@ afterEach(() => { cleanup(); setSeasonalEnabled(true); localStorage.clear(); doc
 
 describe('Christmas decoration motion', () => {
   function setup(reduced: boolean, date = new Date(2026, 11, 20)) {
+    // The computer running the test must not decide whether the snow moves.
+    if (!vi.isMockFunction(Object.getOwnPropertyDescriptor(navigator, 'hardwareConcurrency')?.get)) vi.spyOn(navigator, 'hardwareConcurrency', 'get').mockReturnValue(8);
     vi.useFakeTimers();
     vi.setSystemTime(date);
     vi.spyOn(window, 'matchMedia').mockReturnValue({

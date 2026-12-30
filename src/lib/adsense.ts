@@ -8,7 +8,7 @@ export function shouldLoadAdsense(enabled: boolean, hostname: string) {
 
 // Content pages may carry ads. Utility and legal pages must not become ad-only screens.
 export function isAdPage(pathname: string) {
-  return !/^\/(?:api|_serverFn)(?:\/|$)/.test(pathname)
+  return !/^\/(?:api|_serverFn|studio)(?:\/|$)/.test(pathname)
     && !/(?:^|\/)(?:about|privacy|privacy-policy|terms|terms-conditions|disclaimer|dmca|copyright|cookies|sitemap\.xml|robots\.txt|ads\.txt)(?:\/|$)/.test(pathname);
 }
 

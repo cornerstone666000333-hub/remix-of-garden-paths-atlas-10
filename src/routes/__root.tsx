@@ -33,6 +33,7 @@ import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/Music
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
 import { SeasonalOverlay } from '@/components/christmas-overlay';
 import { LibraryDoorAudio } from '@/components/library-door-audio';
+import { startTrafficCounter } from '@/studio/traffic-counter';
 
 function NotFoundComponent() {
   return <NotFoundPage />;
@@ -122,6 +123,8 @@ declare module "@tanstack/react-router" {
 // After a new deploy, old hashed chunks disappear; reload once (per 30s) to fetch the fresh build.
 const staleChunkReloadScript = `(function(){var K='ft-chunk-reload';function r(){try{var t=+sessionStorage.getItem(K)||0;if(Date.now()-t<30000)return;sessionStorage.setItem(K,String(Date.now()));}catch(e){}location.reload();}window.addEventListener('vite:preloadError',function(e){e.preventDefault();r();});window.addEventListener('unhandledrejection',function(e){var m=String(e.reason&&e.reason.message||e.reason||'');if(/Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i.test(m))r();});})();`;
 
+const isStudioPath = (pathname: string) => pathname === '/studio' || pathname.startsWith('/studio/');
+
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   const pathname = useLocation({ select: location => location.pathname });
@@ -140,7 +143,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* One app for the whole site: same manifest and laptop icon in every section. */}
         <link rel="manifest" href={appIdentity.manifest} />
         {/* Imported Library pages still use these icons; Radio and Fresh TV do not. */}
-        {section === 'library' && pathname.replace(/\/$/, '') !== '/entertainment' && <>
+        {section === 'library' && !isStudioPath(pathname) && pathname.replace(/\/$/, '') !== '/entertainment' && <>
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css" />
         </>}
@@ -158,12 +161,20 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+let countView: (() => void) | undefined;
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useLocation({ select: location => location.pathname });
+  useEffect(() => { countView = startTrafficCounter() ?? countView; countView?.(); }, [pathname]);
+  const studio = isStudioPath(pathname);
   const hub = useLocation({ select: location => location.pathname.replace(/\/$/, '') === '/entertainment' });
   const section = useLocation({ select: location => appSection(location.pathname) });
   const entertainment = section === 'television' || section === 'tv' || section === 'tube';
   useLayoutEffect(() => { syncSectionTheme(section); }, [section]);
+
+  // The management Studio has its own screens: no visitor menus, sounds, chat or adverts.
+  if (studio) return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
 
   return (
     <QueryClientProvider client={queryClient}>

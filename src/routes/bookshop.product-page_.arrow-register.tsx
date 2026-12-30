@@ -8,7 +8,7 @@ export const Route = createFileRoute("/bookshop/product-page_/arrow-register")({
     throw redirect({ to: "/bookshop/product-page/$bookId", params: { bookId: "winners-arrow-register" }, statusCode: 301 });
   },
   head: () => bookshopHead({ path: "/bookshop/product-page/arrow-register", title: "Arrow Register | Fresh Teacher’s Bookshop, Kampala" }),
-  staticData: { sitemap: true, importedDocument: { html: { "lang": "en" }, body: {  } } },
+  staticData: { sitemap: false, importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
