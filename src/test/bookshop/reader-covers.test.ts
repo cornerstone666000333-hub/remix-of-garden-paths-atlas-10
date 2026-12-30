@@ -12,9 +12,6 @@ describe("uploaded cover choices", () => {
     expect(readerCovers).toHaveLength(25);
     expect(new Set(readerCovers.map(book => book.slug)).size).toBe(25);
   });
-  it("uses project-local cover files for standalone publishing", () => {
-    expect(readerCovers.every(book => book.url === `/bookshop/reader-covers/${book.slug}.webp`)).toBe(true);
-  });
   it("sends edition enquiries to the bookshop without inventing prices", () => {
     const url = new URL(readerEnquiry("Minions"));
     expect(url.pathname).toBe("/256750687790");

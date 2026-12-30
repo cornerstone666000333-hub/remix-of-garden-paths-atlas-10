@@ -31,7 +31,7 @@ class StandaloneExportTests(unittest.TestCase):
 
     def test_source_export_excludes_credentials_metadata_and_dependencies(self):
         for name in ('.git', '.env', '.env.production', 'node_modules', '.output',
-                     '.workspace', 'secret.pem', '.dev.vars', '.import-cache', '.oj-cache'):
+                     '.workspace', 'secret.pem', '.dev.vars', '.import-cache'):
             self.assertTrue(exporter.excluded(name), name)
         self.assertFalse(exporter.excluded('src'))
 

@@ -11,7 +11,7 @@ import time
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED = {'.git', '.lovable', '.workspace', '.site-import', '.oj-cache', 'node_modules',
+EXCLUDED = {'.git', '.lovable', '.workspace', '.site-import', 'node_modules',
             '.tanstack', '.nitro', '.output', '.vinxi', '.wrangler', 'dist',
             'dist-ssr', '__pycache__', '.pytest_cache', '.import-cache'}
 TEXT_EXTENSIONS = {'.tsx', '.ts', '.js', '.jsx', '.css', '.json', '.html',
