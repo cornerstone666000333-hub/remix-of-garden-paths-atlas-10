@@ -35,7 +35,7 @@ export function DocumentDetail({ data, context }: { data: DocumentData; context:
     <section className="document-overview"><h1>{resourceTitle(data.item)}</h1>
       <div className="dg-card-actions"><DocumentDownload item={data.item} /><DocumentShare item={data.item} /><DocumentPrint item={data.item} /></div>
     </section>
-    <AdBanner key={`${data.slug}-actions`} placement="document" identity={`${data.slug}-actions`} />
+    <AdBanner key={`${data.slug}-actions`} placement="document" identity={`${data.slug}-actions`} eager />
     {isPackage && <p className="document-package-note">This ZIP contains all {data.related.length} files listed below. View or download any single file, or download the complete ZIP above.</p>}
     <DocumentInformation content={content} bytes={bytes} />
     <AdBanner key={`${data.slug}-bottom`} placement="document" identity={`${data.slug}-bottom`} />

@@ -29,6 +29,32 @@ beforeEach(() => {
 afterEach(() => { cleanup(); document.getElementById('ft-adsense')?.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('shared visible ad requests', () => {
+  it('requests an eager document ad immediately and only once', () => {
+    render(<AdBanner placement="document" identity="document-actions" eager />);
+    expect(window.adsbygoogle?.push).toHaveBeenCalledOnce();
+    expect(state.callbacks).toHaveLength(0);
+    act(() => { state.resize[0]?.(); document.getElementById('ft-adsense')?.dispatchEvent(new Event('load')); });
+    expect(window.adsbygoogle?.push).toHaveBeenCalledOnce();
+  });
+  it('keeps the bottom document ad scroll-triggered', () => {
+    render(<AdBanner placement="document" identity="document-bottom" />);
+    expect(window.adsbygoogle?.push).not.toHaveBeenCalled();
+    act(() => state.callbacks[0]?.());
+    expect(window.adsbygoogle?.push).toHaveBeenCalledOnce();
+  });
+  it('waits for width before requesting an eager ad', () => {
+    vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockReturnValue({ width: 0 } as DOMRect);
+    render(<AdBanner placement="document" identity="document-actions" eager />);
+    expect(window.adsbygoogle?.push).not.toHaveBeenCalled();
+    vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockReturnValue({ width: 320 } as DOMRect);
+    act(() => state.resize[0]?.());
+    expect(window.adsbygoogle?.push).toHaveBeenCalledOnce();
+  });
+  it('does not request eager ads in previews', () => {
+    state.enabled = false;
+    render(<AdBanner placement="document" identity="preview-actions" eager />);
+    expect(window.adsbygoogle?.push).not.toHaveBeenCalled();
+  });
   it('queues only near the viewport, once despite observer and script callbacks', () => {
     render(<AdBanner placement="catalog" identity="radio" />);
     expect(window.adsbygoogle?.push).not.toHaveBeenCalled();

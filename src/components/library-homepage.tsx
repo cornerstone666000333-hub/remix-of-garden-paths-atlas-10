@@ -84,7 +84,7 @@ export function LibraryHomepage() {
         </span>)}
         </div>)}
       </div>
-      {doorSettled && <AdBanner placement="catalog" identity="library-home" />}
+      {doorOpen && <AdBanner placement="catalog" identity="library-home" />}
     </div>
   </div>
   <section className="library-intro" aria-labelledby="library-intro-title">
