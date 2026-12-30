@@ -6,7 +6,7 @@ import { gamesCategoryPaths, gamesLandingPaths } from '../lib/games/seo-paths';
 import { githubPagesPaths } from '../../scripts/github-pages-config';
 import { publicCatalogPaths, sitemapStaticPaths, sitemapPathForLocation, sitemapXML } from '../lib/sitemap';
 
-function tegtRouter() {
+function testRouter() {
   const root = createRootRoute({ staticData: { sitemap: false } });
   const index = createRoute({ getParentRoute: () => root, path: '/', staticData: { sitemap: true } });
   const search = createRoute({ getParentRoute: () => root, path: 'search', staticData: { sitemap: false } });
