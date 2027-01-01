@@ -1,6 +1,7 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -30,6 +31,13 @@ const csrfMiddleware = createCsrfMiddleware({
 // requireSupabaseAuth server functions need. Add it by hand only if Lovable Cloud or a
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
+const hasCloudEnv = Boolean(
+  import.meta.env["VITE_SUPABASE_URL"] &&
+    import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
+);
+
 export const startInstance = createStart(() => ({
+  functionMiddleware: [attachSupabaseAuth],
+  ...(hasCloudEnv ? { functionMiddleware: [attachSupabaseAuth] } : {}),
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

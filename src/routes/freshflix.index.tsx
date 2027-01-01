@@ -9,19 +9,20 @@ import { ProgressiveShelves } from "@/components/freshflix/ProgressiveShelves";
 import { validateFeedSearch } from "@/lib/freshflix/feed";
 import { featuredSlides, homeRows } from "@/lib/freshflix/media-browsing";
 import { LandscapeRow } from "@/components/freshflix/LandscapeCard";
-import { VjFilterBar } from "@/components/freshflix/HomeInfiniteGrid";
+import { GenreFilterBar, VjFilterBar } from "@/components/freshflix/HomeInfiniteGrid";
 import { PlatformStats, tvStatIcons, type PlatformStat } from '@/components/PlatformStats';
 import catalogSummary from '@/data/freshflix/catalog-summary.json';
 import { MAASOKULUTIMBE_ONLY } from '@/lib/freshflix/catalog-visibility';
+import { FeaturedMovies } from "@/components/freshflix/FeaturedMovies";
 import { ReelplexiMovies } from '@/components/freshflix/ReelplexiMovies';
 
 export const Route = createFileRoute("/freshflix/")({
   staticData: { sitemap: true },
   validateSearch: validateFeedSearch,
   loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery),
-  head: () => ({
+  head: ({ loaderData }) => ({
     ...freshflixHead({ path: '/freshflix', title: FRESHFLIX_TITLE, description: FRESHFLIX_DESCRIPTION,
-      image: null }),
+      image: featuredSlides(loaderData?.rows ?? [])[0]?.backdrop ?? null }),
     scripts: [{ type: 'application/ld+json', children: jsonLd(freshflixHomeSchema()) }],
   }),
   component: Home,
@@ -64,13 +65,15 @@ function Home() {
   const rows = useMemo(() => homeRows(data.rows, heroes), [data.rows, heroes]);
   const lugandaRow = rows.find((r) => r.title === "Luganda Translated");
   return (
-    <div className="pb-20 pt-16">
+    <div className="freshflix-home pb-20">
+      <FeaturedMovies movies={heroes} />
       <div className="px-4 sm:px-10"><PageAd /></div>
-      <header className="px-4 pt-6 sm:px-10"><h1 className="font-display text-3xl text-foreground">FreshFlix</h1><p className="mt-2 text-muted-foreground">{MAASOKULUTIMBE_ONLY ? "Explore our latest movies and Luganda translations" : "Movies and Luganda translated series"}</p></header>
+      {!heroes.length && <header className="px-4 pt-6 sm:px-10"><h1 className="font-display text-3xl text-foreground">FreshFlix</h1><p className="mt-2 text-muted-foreground">{MAASOKULUTIMBE_ONLY ? "Explore our latest movies and Luganda translations" : "Movies and Luganda translated series"}</p></header>}
       {lugandaRow && <LandscapeRow title={lugandaRow.title} items={lugandaRow.items} priority />}
       <ReelplexiMovies />
+      <GenreFilterBar />
       <VjFilterBar vjs={data.vjs} />
-      <ProgressiveShelves initialRows={first.rows} heroes={heroes} />
+      <ProgressiveShelves initialRows={first.rows} heroes={heroes} explore />
     </div>
   );
 }

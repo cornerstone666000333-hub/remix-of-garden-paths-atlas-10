@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { textbookCoverRows, textbookAtlas } from "../../lib/bookshop/textbook-covers";
 import { rewriteMedia } from "../../../scripts/build_standalone.mjs";
+import textbookAtlasAsset from "../../../public/bookshop/books.webp.asset.json";
 
 describe("portable textbook thumbnails", () => {
   it("keeps both reference rows and all 42 unique covers", () => {
@@ -8,22 +9,29 @@ describe("portable textbook thumbnails", () => {
     expect(new Set(textbookCoverRows.flat().map(cover => cover.url)).size).toBe(42);
   });
 
-  it("keeps thumbnail pointers and the recovered public atlas address", () => {
-    const assets = textbookCoverRows.flat();
-    for (const asset of assets) {
-      expect(asset.project_id).toBeTruthy();
-      expect(asset.url.startsWith("/__l5e/assets-v1/")).toBe(true);
-      expect(asset.size).toBeGreaterThan(0);
+  it("uses public original artwork rather than a foreign project's asset proxy", () => {
+    for (const asset of textbookCoverRows.flat()) {
+      expect(new URL(asset.url).hostname).toBe("static.wixstatic.com");
+      expect(asset.url).not.toContain("/__l5e/");
     }
-    expect(textbookAtlas.url).toBe("https://freshteachers.technology/__l5e/assets-v1/d2ca0008-5fc2-4bed-80fa-844c993f3231/textbook-animation.webp");
   });
 
-  it("allows standalone exports to replace every asset address with a local copy", () => {
+  it("uses the app-owned atlas for the animation instead of cross-origin artwork", () => {
+    expect(textbookAtlas).toEqual(textbookAtlasAsset);
+    expect(textbookAtlas.url).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(textbookAtlas.size).toBeGreaterThan(0);
+  });
+
+  it("keeps public artwork addresses portable in standalone exports", () => {
     for (const asset of textbookCoverRows.flat()) {
-      const local = `/local-media/${asset.asset_id}/${asset.original_filename}`;
-      expect(rewriteMedia(JSON.stringify({ url: asset.url }), new Map([[asset.url, local]])))
-        .toBe(JSON.stringify({ url: local }));
+      expect(rewriteMedia(JSON.stringify({ url: asset.url }), new Map()))
+        .toBe(JSON.stringify({ url: asset.url }));
     }
-    expect(rewriteMedia(JSON.stringify(textbookAtlas), new Map())).toBe(JSON.stringify(textbookAtlas));
+  });
+
+  it("rewrites the owned animation atlas to its exported local file", () => {
+    const exportedPath = "/site-assets/books.webp";
+    expect(rewriteMedia(JSON.stringify({ url: textbookAtlas.url }), new Map([[textbookAtlas.url, exportedPath]])))
+      .toBe(JSON.stringify({ url: exportedPath }));
   });
 });
