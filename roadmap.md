@@ -1,3 +1,21 @@
+# Clickable Shop book animations
+
+- [ ] Link animated textbook thumbnails to their matching catalog details, preserving hover names.
+- [ ] Link horizontal Readers covers to individual details and show names on hover and keyboard focus.
+- [ ] Verify desktop/phone navigation, hover titles and focused tests.
+
+# Shop label and animated book
+
+- [x] Rename only the bottom tab to Shop, retaining the shopping-bag icon and existing catalog.
+- [x] Connect the animated book to the saved app-owned Winners Bookshop artwork.
+- [x] Desktop and phone checks confirm Shop, preserved tab order, original atlas loading and the animated book; 11 cover/animation tests pass and build checks are clean.
+
+# FreshFlix discovery and desktop playback
+
+- [x] Add explicit shelf links, end cards and genre shortcuts; counts use available catalog totals.
+- [x] Enable continuous explore scrolling without skipping the first catalog batch and fit desktop playback within the screen.
+- [x] Desktop/phone catalog links, end cards, genre shortcuts, exploration beyond page three and player sizing pass browser checks; 80 focused tests pass. Live provider playback was not tested.
+
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
 # Independent Entertainment sections
@@ -278,3 +296,33 @@
 - [ ] Request short-lived playback grants on demand without exposing the main key; support static Pages through the published app.
 - [ ] Verify provider mapping, failure handling, browser navigation and build checks.
 - [ ] Verify live provider playback after Reelplexi removes its Cloudflare browser-signature block (current live test returned error 1010).
+
+# Reelplexi movies in FreshFlix
+
+- [x] Signed live connection, movie shelf, search, detail pages, in-page player with recovery, downloads and VJ versions; 15 tests pass, and the video file answers for freshteachers.technology.
+- [x] Second key for the preview address and fresh-teacher.github.io, chosen by the visitor's website address; a real browser played the video as the GitHub site, the preview address and freshteachers.technology.
+- [ ] Publish, so freshteachers.technology serves the GitHub site's requests with the second key; then watch a movie on fresh-teacher.github.io once its own copy includes the Reelplexi pages.
+- [ ] Reelplexi's hosted backup player returns a server error from their side (POST /v1/embed/token → 500); report to their support.
+- [ ] Series, and saving the catalog in Lovable Cloud to spare the monthly request quota (not started).
+- [ ] FreshFlix search page tests fail on a missing useHydrated mock from the earlier merge.
+- [ ] Preview, GitHub site and freshteachers.tech share the key saved as REELPLEXI_PREVIEW_API_KEY (the earlier second key was overwritten and lost). Waiting on the owner: that key's Serverless Crypto Public Key must be this site's public key or empty, and its Allowed Domains need fresh-teacher.github.io, freshteachers.tech and the id-preview address; then re-test playback.
+
+# Making this repository the live GitHub site
+
+- [x] Publishing workflows (deploy to GitHub Pages, Studio updater, sync) and their scripts copied from fresh-teacher.github.io; the full Pages build passes here (5,924 pages, sitemap and media checks OK).
+- [ ] Owner, on GitHub: rename the old repository, rename this one to fresh-teacher.github.io, set Pages source to GitHub Actions, then run "Deploy standalone library to GitHub Pages".
+- [ ] Owner: copy the fresh-tv-studio branch into this repository and repoint Cloudflare if the Studio website should keep updating.
+- [ ] Movie information (TMDB) for the Pages site still comes from garden-paths-movie-atlas.lovable.app; this project has no movie data key of its own.
+
+# Entertainment banner parity
+- [x] Copy the live repository’s FreshFlix logo and featured banners for FreshFlix, Fresh TV, Fresh Radio, FreshTube and Fresh Music; retain Reelplexi and existing catalogs.
+- [x] Verify all five banners at desktop and phone sizes, logo loading, previous/next controls, reduced-motion behavior and layout; nine carousel tests pass and build checks are clean.
+
+# Jobs repository import
+- [x] Import original pages, scoped design and static archive; add Jobs to the bottom navigation.
+- [x] Verify archive search, detail/company/alert navigation, desktop/phone appearance and build checks; 33 focused tests and browser checks pass. The original alert form remains an explicitly labelled preview without email delivery.
+
+# Shared Jobs and Bookshop experience
+- [x] Reorder bottom navigation and give Jobs the wooden header with job-only search and shared footer.
+- [x] Restore shared chat, scroll-to-top, install shortcut, section theme controls and consistent door/decorations.
+- [x] Verify desktop/phone interactions, focused tests and build checks; save changes.
